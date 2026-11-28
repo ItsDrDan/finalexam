@@ -53,6 +53,8 @@ button{font:inherit;cursor:pointer}
 .sq{font-weight:900;font-size:21px;text-align:center;margin:0 0 12px}
 .sbox .opt{cursor:default}.sbox .opt .L.L0{background:#e0675a}.sbox .opt .L.L1{background:#5b9fd3}.sbox .opt .L.L2{background:#e8a33a}.sbox .opt .L.L3{background:#5fae78}
 .kb{display:none}@media (hover:hover) and (pointer:fine){.kb{display:inline}}
+.dbr{display:grid;grid-template-columns:30px 1fr 26px;gap:8px;align-items:center;font-weight:900;margin:4px 0}.dbr .L{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:15px}
+.dbr .L0{background:#e0675a}.dbr .L1{background:#5b9fd3}.dbr .L2{background:#e8a33a}.dbr .L3{background:#5fae78}.dtrack{height:14px;background:#e9eef2;border-radius:999px;overflow:hidden}.dfill{display:block;height:100%;background:#263440;border-radius:999px}
 .sq2{font-weight:900;text-align:center;margin:12px 0 0;font-size:17px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .go{margin-top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-height:68px}
 .two .go small{font-size:13px;font-weight:800;opacity:.9;margin-top:2px}.go.sure{background:#4f9d69}.go.guess{background:#e8a33a}
@@ -123,14 +125,15 @@ async function join(){
  S.net.onConn(ok=>$('conn').classList.toggle('on',!ok));
 }
 
-function draw(){const p=S.pub;clearInterval(S.tick);if(!p||p.phase!=='q'||p.i!==S.lastI||S.ans)closeAsk();
+const qk=p=>p.ik!=null?String(p.ik):String(p.i);
+function draw(){const p=S.pub;clearInterval(S.tick);if(!p||p.phase!=='q'||qk(p)!==S.lastI||S.ans)closeAsk();
  if(!p){$('app').innerHTML=`<h1>👋 The game has ended</h1><p class="sub">Thanks for playing!</p><button class="go" id="again">Join another game</button>`;$('again').onclick=()=>{localStorage.removeItem('cgp-code');S.code='';screenCode()};return}
  if(!S.me||S.me.name==null){const k='join|'+p.mode+'|'+JSON.stringify(p.teams||'');if(S.key===k&&$('nm'))return;S.key=k;return screenJoin()}
  /* redraw only when something this phone shows has changed, so typing a bet is never wiped */
  const mine=(p.sc||{})[p.mode==='team'?String(S.me.team):S.net.uid];
- const k=[p.phase,p.i,p.paused,p.endsAt,p.right,JSON.stringify(mine),p.nP,S.me.team,S.me.name,p.phase==='q'?'':JSON.stringify(S.ans)].join('|');
+ const k=[p.phase,qk(p),p.paused,p.endsAt,p.right,JSON.stringify(mine),p.nP,S.me.team,S.me.name,p.phase==='q'?'':JSON.stringify(S.ans)].join('|');
  if(S.key===k&&$('app').childElementCount&&p.phase!=='q')return;S.key=k;
- if(p.i!==S.lastI){S.lastI=p.i;S.ans=null;watchAns()}
+ if(qk(p)!==S.lastI){S.lastI=qk(p);S.ans=null;watchAns()}
  if(p.phase!==S.lastPhase){if(p.phase==='q')vib(60);if(p.phase==='reveal'&&!S.ans)vib(40);S.lastPhase=p.phase}
  if(p.phase==='reveal'&&p.right!=null&&S.ans){const k='cgp-r-'+S.code,m=JSON.parse(localStorage.getItem(k)||'{}');if(!(p.i in m)){const ok=S.ans.a===p.right;m[p.i]=ok?1:0;localStorage.setItem(k,JSON.stringify(m));
   if(ok)setTimeout(()=>cheer(p,streakNow()),120);else vib(40)}}
@@ -139,11 +142,12 @@ function draw(){const p=S.pub;clearInterval(S.tick);if(!p||p.phase!=='q'||p.i!==
  if(ph==='intro')return screenWait(p.q&&p.q.dbl?'⚡':'👀',p.q&&p.q.dbl?'Double points! Get ready…':'Get ready…');
  if(ph==='q'||ph==='up'||ph==='reveal')return screenQ();
  if(ph==='board')return screenScore();
+ if(ph==='discuss')return screenDiscuss();
  if(ph==='wager')return screenWager();
  if(ph==='end')return screenEnd();
  screenWait('👀','Watch the classroom screen.');
 }
-function watchAns(){if(S.ansUn)S.ansUn();const p=S.pub;S.ansUn=S.net.on(`games/${S.code}/ans/${p.i}/${S.net.uid}`,a=>{S.ans=a;if(S.pub&&S.pub.phase!=='q')draw();else markSel()});
+function watchAns(){if(S.ansUn)S.ansUn();const p=S.pub;S.ansUn=S.net.on(`games/${S.code}/ans/${qk(p)}/${S.net.uid}`,a=>{S.ans=a;if(S.pub&&S.pub.phase!=='q')draw();else markSel()});
  if(S.wagUn)S.wagUn();S.wagUn=S.net.on(`games/${S.code}/wag/${S.net.uid}`,w=>{S.wag=w&&w.v!=null?w.v:null})}
 const teamish=()=>S.pub.mode==='team'||S.pub.mode==='mix';
 function myKey(){return teamish()?String(S.me.team):S.net.uid}
@@ -174,7 +178,7 @@ function screenWait(icon,text){$('app').innerHTML=`${S.pub.phase==='lobby'?'':he
 
 function screenQ(){const p=S.pub,q=p.q||{},open=p.phase==='q',rev=p.phase==='reveal'&&p.right!=null;const mine=S.ans&&S.ans.a;
  const cTag=S.ans&&S.ans.c===1?' 😎 sure':S.ans&&S.ans.c===0?' 🤔 guessing':'';
- const st=open?(S.ans?`🔒 Locked in: <b>${'ABCD'[mine]}</b>${cTag}. Watch the screen.`:'Tap your answer, then lock it in.'):rev?(S.ans?(mine===p.right?`✅ <b>Right!</b>${streakNow()>=3?` 🔥 ${streakNow()} in a row!`:''}`:`❌ Not this time. The answer is <b>${'ABCD'[p.right]}</b>.`):`⏰ No answer sent. The answer is <b>${'ABCD'[p.right]}</b>.`):(S.ans?`⏱️ Time! You answered <b>${'ABCD'[mine]}</b>. Watch the screen.`:'⏱️ Time is up. Watch the screen.');
+ const st=open?(S.ans?`🔒 Locked in: <b>${'ABCD'[mine]}</b>${cTag}. Watch the screen.`:p.round===2?'🗳️ <b>Vote again!</b> Pick the answer you believe now.':'Tap your answer, then lock it in.'):rev?(S.ans?(mine===p.right?`✅ <b>Right!</b>${streakNow()>=3?` 🔥 ${streakNow()} in a row!`:''}`:`❌ Not this time. The answer is <b>${'ABCD'[p.right]}</b>.`):`⏰ No answer sent. The answer is <b>${'ABCD'[p.right]}</b>.`):(S.ans?`⏱️ Time! You answered <b>${'ABCD'[mine]}</b>. Watch the screen.`:'⏱️ Time is up. Watch the screen.');
  const tone=rev?(S.ans&&mine===p.right?'ok':'no'):'';
  $('app').innerHTML=head(open?`<span class="clock" id="clk"></span>`:'')+`<p class="stat ${tone}" id="st">${st}</p>`+
  (q.stem?`<details class="stem"${q.long?'':' open'}><summary>Question</summary><div>${q.stem}</div></details>`:'')+
@@ -185,7 +189,7 @@ function screenQ(){const p=S.pub,q=p.q||{},open=p.phase==='q',rev=p.phase==='rev
  `<div class="opts">${(q.opts||[]).map((h,i)=>{let c='';if(rev){c=i===p.right?'right':(i===mine&&S.ans?'wrong':'dim')}else if(S.ans&&i===mine)c='on';return `<button class="opt ${c}" data-i="${i}" ${open&&!S.ans?'':'disabled'} aria-pressed="${S.ans&&i===mine?'true':'false'}"><span class="L">${'ABCD'[i]}</span><span>${h}</span></button>`}).join('')}</div>`;
  if(open){document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>ask(+b.dataset.i));clock()}
 }
-function markSel(){const mine=S.ans&&S.ans.a;document.querySelectorAll('.opt').forEach(b=>{const on=S.ans&&+b.dataset.i===mine;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(S.ans&&S.pub.phase==='q')b.disabled=true});const st=$('st');if(st&&S.pub.phase==='q')st.innerHTML=S.ans?`🔒 Locked in: <b>${'ABCD'[mine]}</b>${S.ans.c===1?' 😎 sure':S.ans.c===0?' 🤔 guessing':''}. Watch the screen.`:'Tap your answer, then lock it in.'}
+function markSel(){const mine=S.ans&&S.ans.a;document.querySelectorAll('.opt').forEach(b=>{const on=S.ans&&+b.dataset.i===mine;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(S.ans&&S.pub.phase==='q')b.disabled=true});const st=$('st');if(st&&S.pub.phase==='q')st.innerHTML=S.ans?`🔒 Locked in: <b>${'ABCD'[mine]}</b>${S.ans.c===1?' 😎 sure':S.ans.c===0?' 🤔 guessing':''}. Watch the screen.`:S.pub.round===2?'🗳️ <b>Vote again!</b> Pick the answer you believe now.':'Tap your answer, then lock it in.'}
 /* confirm before sending: tap a choice, then lock it in (an answer cannot be changed once locked) */
 function ask(i){if(S.pub.phase!=='q'||S.ans)return;vib(15);closeAsk();const h=((S.pub.q||{}).opts||[])[i]||'',conf=!!(S.pub.q||{}).conf;
  document.querySelectorAll('.opt').forEach(b=>b.classList.toggle('pick',+b.dataset.i===i));
@@ -202,10 +206,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){closeAsk();return}
  const k=e.key.toLowerCase(),sh=$('sheet');
  if(sh){if(k==='s'&&$('lockSure')){$('lockSure').click();e.preventDefault()}else if(k==='g'&&$('lockGuess')){$('lockGuess').click();e.preventDefault()}return}
  if(!S.pub||S.pub.phase!=='q'||S.ans)return;const i='abcd'.indexOf(k)>=0?'abcd'.indexOf(k):'1234'.indexOf(k);if(i>=0&&i<((S.pub.q||{}).opts||[]).length){ask(i);e.preventDefault()}});
-function send(i,c){if(S.pub.phase!=='q')return;vib(40);const v={a:i,t:CGNET.TS};if(c!=null)v.c=c;S.ans={a:i,c};markSel();S.net.set(`games/${S.code}/ans/${S.pub.i}/${S.net.uid}`,v).catch(()=>{const st=$('st');if(st)st.innerHTML='⏱️ Too late: time ran out.'})}
+function send(i,c){if(S.pub.phase!=='q')return;vib(40);const v={a:i,t:CGNET.TS};if(c!=null)v.c=c;S.ans={a:i,c};markSel();S.net.set(`games/${S.code}/ans/${qk(S.pub)}/${S.net.uid}`,v).catch(()=>{const st=$('st');if(st)st.innerHTML='⏱️ Too late: time ran out.'})}
 function clock(){const p=S.pub,el=$('clk');if(!el)return;const f=()=>{const left=p.paused?p.left:Math.max(0,p.endsAt-S.net.now());const s=Math.ceil(left/1000);el.textContent=p.paused?'⏸':s;el.classList.toggle('low',s<=5)};f();S.tick=setInterval(f,250)}
 
 function scoreLine(){const p=S.pub,sc=(p.sc||{})[myKey()];if(!sc)return '';const [score,rank,d]=sc;return `<div class="score"><span class="pill">${d>0?`+${d}`:d<0?d:'+0'} this round</span><span class="pill">Score ${Number(score).toLocaleString()}</span><span class="pill">${rank===1?'🥇 1st':rank===2?'🥈 2nd':rank===3?'🥉 3rd':`#${rank}`} of ${p.nP||'?'}</span></div>`}
+/* Discuss & re-vote: the first vote is shown on the classroom screen; this phone shows its own pick and the class split */
+function screenDiscuss(){const p=S.pub,q=p.q||{},d=p.split,max=d?Math.max(1,...d):1,mine=S.ans&&S.ans.a;
+ $('app').innerHTML=head()+`<div class="big" style="font-size:52px;margin:6px 0 2px">🗣️</div><p class="msg">Talk it over with your team!</p>
+ <p class="note" style="font-size:16px">${S.ans?`You voted <b>${'ABCD'[mine]}</b>. `:''}Nobody has seen the answer yet. Explain your thinking, then you'll vote again and can change your answer.</p>
+ ${d?`<div class="card"><div class="note" style="margin:0 0 6px;text-align:left;font-weight:800">How the class voted</div>${[0,1,2,3].map(i=>`<div class="dbr"><span class="L L${i}">${'ABCD'[i]}</span><span class="dtrack"><span class="dfill" style="width:${d[i]/max*100}%"></span></span><b>${d[i]}</b></div>`).join('')}</div>`:''}
+ ${q.stem?`<details class="stem"${q.long?'':' open'}><summary>Question</summary><div>${q.stem}</div></details>`:''}
+ <div class="opts">${(q.opts||[]).map((h,i)=>`<div class="opt ${S.ans&&i===mine?'on':''}"><span class="L">${'ABCD'[i]}</span><span>${h}</span></div>`).join('')}</div>`}
 function screenScore(){const p=S.pub,sc=(p.sc||{})[myKey()],d=sc?sc[2]:0;
  const tr=p.mode==='mix'&&p.tr&&p.tr[S.me.team],meRight=S.ans&&S.ans.a===p.right;
  const [ic,ms]=tr?(meRight?['🎉','Nice!']:d>0?['🙌','Your team picked you up!']:['💪','Next one!']):(d>0?['🎉','Nice!']:['💪','Next one!']);
@@ -225,7 +236,7 @@ function screenEnd(){const p=S.pub,sc=(p.sc||{})[myKey()];const r=sc?sc[1]:0,top
  $('app').innerHTML=`<h1>🏆 Game over!</h1>
  <div class="podium" aria-label="Top 3">${order.map(k=>{const x=top[k];if(!x)return '';const meTop=sc&&x[3]===r&&((teamy&&t&&x[0]===t.name)||(!teamy&&x[0]===S.me.name));return `<div class="pcol ${meTop?'me':''}" style="--tc:${esc(x[2]||'#5b9fd3')};--d:${k===0?0.9:k===1?0.5:0.2}s"><div class="pn">${esc(x[0])}</div><div class="ps">${Number(x[1]).toLocaleString()}</div><div class="pb" style="--h:${H[Math.min(2,(x[3]||k+1)-1)]}">${medal[(x[3]||k+1)-1]||medal[k]}</div></div>`}).join('')}</div>
  ${sc?`<div class="finish ${r<=3?'top':''}"><div class="fr">${r<=3?medal[r-1]:'🎉'} ${who} finished <b>${r===1?'1st':r===2?'2nd':r===3?'3rd':'#'+r}</b> of ${p.nP||'?'}</div><div class="fs">Final score ${Number(sc[0]).toLocaleString()}${mine.length?` • You got <b>${nr} of ${mine.length}</b> right`:''}</div></div>`:''}`
- +(p.set?`<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(p.set)}">📱 Practice these questions</a><p class="note">Same questions, on your own, with hints and explanations.</p>`:'');
+ +practiceLinks(p,m);
  if(sc&&r<=3&&!S.partied){S.partied=1;party();vib([60,40,60,40,120])}}
 /* right answers in a row, counting back from the latest question this phone saw */
 function streakNow(){const m=JSON.parse(localStorage.getItem('cgp-r-'+S.code)||'{}'),ks=Object.keys(m).map(Number).sort((a,b)=>b-a);let n=0;for(const k of ks){if(m[k])n++;else break}return n}
@@ -236,6 +247,12 @@ function cheer(p,st){const q=p.q||{},dbl=q.dbl,sure=S.ans&&S.ans.c===1;
  const E=dbl?['⚡','✨','⭐','🎉']:mid||big?['🔥','🎉','✨','⭐','🧪']:['🎉','✨','🎊','⭐','🧪','🎈'];
  party(big?60:mid?44:26,E);vib(big?[40,40,40,40,40,40,160]:[30,40,30,40,90]);
  const b=document.createElement('div');b.className='cheer'+(big?' big':'');b.setAttribute('role','status');b.textContent=label+(sure&&(st>=3||dbl)?' 😎':'');document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
+/* "Practice what you missed": a personal set of the questions this phone got wrong or did not answer */
+function practiceLinks(p,m){if(!p.set)return '';const base=String(p.set).split('&set=')[0],ids=p.ids||[];
+ const miss=ids.filter((id,i)=>m[i]!==1),all=`<a class="go alt" style="display:grid;place-items:center;text-decoration:none" href="${esc(p.set)}">📱 Practice all ${ids.length||''} questions</a>`;
+ if(!ids.length)return `<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(p.set)}">📱 Practice these questions</a><p class="note">Same questions, on your own, with hints and explanations.</p>`;
+ if(!miss.length)return `<p class="note" style="font-size:17px">🏆 You got every question right!</p>`+all;
+ return `<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(base+'&set='+miss.join('.'))}">🎯 Practice the ${miss.length} you missed</a><p class="note">Just your misses, with hints and step-by-step explanations.</p>`+all}
 function party(n=36,E=['🎉','✨','🎊','⭐','🧪']){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='party';box.setAttribute('aria-hidden','true');
  for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=E[i%E.length];s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*1.2)+'s';s.style.fontSize=(16+Math.random()*18)+'px';box.appendChild(s)}
  document.body.appendChild(box);setTimeout(()=>box.remove(),4200)}

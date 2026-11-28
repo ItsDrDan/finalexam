@@ -214,6 +214,14 @@ CHEM 3A also has 📄 presets for the printed 30-minute mock finals (Version 1 a
 Keys: Space pause, Enter next step, 1–9 and 0 mark teams, F full screen. A clicker that sends Page Down or → also advances. The game in progress is saved on that computer, so a refresh or ✖ Exit keeps it (Resume on the setup screen). Class Game answers are not sent to the question statistics.
 
 
+### Discuss & re-vote (peer instruction)
+
+After time runs out on a question, the projector offers **🗣️ Discuss & re-vote** next to Reveal. It shows how the class voted (A–D bars, no answer), gives teams 60 seconds to talk (+30 s if needed; phones show "Talk it over with your team!" with their own vote and the class split), then **🗳️ Vote again** (or Enter) opens a shorter second vote. Only the second vote scores. The reveal then shows the shift ("🗣️ After discussion: 25% → 75% right"), and the report, CSV and Google Sheet record the before-discussion % for that question. With whiteboards it works the same way, without the bars. Not offered on the Final Wager question.
+
+### Practice what you missed
+
+At the end, each phone shows **🎯 Practice the N you missed**: a personal practice set with only the questions that phone got wrong or did not answer (hints and step-by-step explanations), plus "Practice all N questions".
+
 ### Sure or guessing? (confidence tap)
 
 With phones, **😎 Sure or guessing?** (on by default under Fun extras) changes the lock-in popup to two buttons: **😎 I'm sure** and **🤔 I'm guessing**. The reveal shows "😎 Sure: 12 (9 right) • 🤔 Guessing: 8 (3 right)" and flags it when several students were **sure but wrong**: a misconception worth a minute. A student who was sure but wrong sees "You were sure on this one" on their phone. The teacher report adds a **⚠️ Sure but wrong** section (likely misconceptions first), a sure/guessing column for each question, and a "Sure but wrong" count for each student. Uncheck it to go back to a single Lock in button.
