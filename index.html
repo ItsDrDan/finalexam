@@ -690,7 +690,8 @@ const state={mode:MODES.some(m=>m.id===ui.mode)?ui.mode:'boss',course:COURSES[ur
  if(t){const ok=t.split(',').map(x=>x.trim()).filter(x=>COURSES[state.course].topics.some(y=>y[0]===x));
   if(ok.length===1)state.topic=ok[0];else if(ok.length>1)state.topic='mix:'+ok.join(',');
   if(ok.length&&!m)state.mode='topic'}
- if(m||t)state.deepScroll=1})();  /* scrolled to the questions after the first draw (the bank file loads first) */
+ const st=(P.get('set')||'').trim();if(/^\d+(\.\d+)*$/.test(st)){state.setReq=[...new Set(st.split('.'))].slice(0,60).map(n=>state.course+'-'+n);state.mode='quick'}
+ if(m||t||st)state.deepScroll=1})();  /* scrolled to the questions after the first draw (the bank file loads first) */
 /* per-question record: R[id]={r,w,last} (first-try results) */
 let R=LS.get('-rec',{})||{};let holdSave=0;const saveR=()=>{if(!holdSave)LS.set('-rec',R)};
 function qver(q){let h=2166136261>>>0;const t=String(q.q)+'|'+q.c.join('|');for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
@@ -777,7 +778,8 @@ function start(){clearInterval(boss.tick);clearInterval(blitz.tick);if(typeof cg
  if(state.mode==='class'){practiceChrome(false);if(typeof classSetup==='function')classSetup();else setTimeout(start,0);return}
  practiceChrome(true);$('newBtn').textContent='New Question ↻';
  if(state.mode==='topic')topicChips();
- if(state.mode==='quick'&&state.dailyReq){state.dailyReq=0;dailyRefresh();const c=state.course,done=DAILY.done[c]||0;const ids=DAILY.sets[c].slice(done);state.quick={list:ids.map(id=>BYID[id]),i:0,score:0,res:[],daily:1,n:5,off:done};$('modeTitle').textContent='🗓️ Daily 5';if(!ids.length){renderDaily();practiceChrome(false);$('qArea').innerHTML=`<div class="fb info" style="margin-top:14px">🗓️ <b>Daily 5 is done for today.</b> Come back tomorrow!</div>`;return}}
+ if(state.mode==='quick'&&state.setReq){const ids=state.setReq;state.setReq=null;state.quick={list:ids.map(id=>BYID[id]).filter(Boolean),i:0,score:0,res:[],set:ids};$('modeTitle').textContent='📱 Class practice set'}
+ else if(state.mode==='quick'&&state.dailyReq){state.dailyReq=0;dailyRefresh();const c=state.course,done=DAILY.done[c]||0;const ids=DAILY.sets[c].slice(done);state.quick={list:ids.map(id=>BYID[id]),i:0,score:0,res:[],daily:1,n:5,off:done};$('modeTitle').textContent='🗓️ Daily 5';if(!ids.length){renderDaily();practiceChrome(false);$('qArea').innerHTML=`<div class="fb info" style="margin-top:14px">🗓️ <b>Daily 5 is done for today.</b> Come back tomorrow!</div>`;return}}
  else if(state.mode==='quick'){state.quick={list:shuf(examPool(state.course)).slice(0,10),i:0,score:0,res:[]};if(C().exams){$('topicRow').innerHTML=examPick('qex');$('topicRow').querySelectorAll('.qex').forEach(b=>b.onclick=()=>{setExam(b.dataset.e);state.quick=null;start()})}}
  next()}
 /* ---------- topic chips ---------- */
@@ -1607,7 +1609,7 @@ const qHTML=q=>noWrapChem(q.q)+structBlock(q.s)+figBlock(q.f);
 const stepList=h=>{const s=String(h).trim();if(!/^1\.\s/.test(s))return null;const parts=s.split(/\s+(?=\d+\.\s)/);if(parts.length<2||parts.some((x,i)=>!x.startsWith((i+1)+'. ')))return null;return '<ol class="steps">'+parts.map(x=>'<li>'+noWrapChem(x.replace(/^\d+\.\s+/,''))+'</li>').join('')+'</ol>'};
 const optHTML=(q,k)=>(String(q.c[k]).startsWith('§')?'':stepList(q.c[k])||noWrapChem(q.c[k]))+(q.cs&&q.cs[k]?`<span class="optmol">${q.cs[k].smi?smiHTML(q.cs[k].smi,q.cs[k].st,0.75):molSVG(q.cs[k],0.8)}</span>`:'');
 function qMeta(q,extra=''){return `<div class="meta">${extra}<span class="chip">${topicIcon(q.course,q.t)} ${esc(topicName(q.course,q.t))}</span>${q.k?'<button type="button" class="chip calc">🧮 Calculator</button>':'<span class="chip">💭 Concept</span>'}<span class="chip lvl">${['','● Easy','●● Medium','●●● Hard'][q.d]||''}</span></div>`}
-function renderQ(){const q=state.q;const quick=state.mode==='quick'?(state.quick.daily?`<span class="chip" style="background:#fff0f5;border-color:#f0c4d3">🗓️ Daily 5 • ${state.quick.off+state.quick.i+1} of 5</span>`:`<span class="chip" style="background:#e5f6ea;border-color:#bfe2c8">⚡ ${state.quick.i+1} of 10 • score ${state.quick.score}</span>`):'';
+function renderQ(){const q=state.q;const quick=state.mode==='quick'?(state.quick.daily?`<span class="chip" style="background:#fff0f5;border-color:#f0c4d3">🗓️ Daily 5 • ${state.quick.off+state.quick.i+1} of 5</span>`:`<span class="chip" style="background:#e5f6ea;border-color:#bfe2c8">${state.quick.set?'📱':'⚡'} ${state.quick.i+1} of ${state.quick.list.length} • score ${state.quick.score}</span>`):'';
  $('qArea').innerHTML=qMeta(q,quick)+`<p class="prompt">${qHTML(q)}</p><div class="options">${state.order.map((k,i)=>`<button class="opt" data-k="${k}" aria-pressed="false"${optAria(q,k,'ABCD'[i])}><span class="L">${'ABCD'[i]}</span><span>${optHTML(q,k)}</span></button>`).join('')}</div>`;
  ['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
  $('qArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(state.done)return;state.sel=+b.dataset.k;$('qArea').querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',String(x===b))})})}
@@ -1640,10 +1642,10 @@ function quickEnd(){const Q=state.quick;practiceChrome(false);$('statRow').class
   $('qArea').innerHTML=`<div class="result"><div style="font-size:54px">🗓️</div><div class="big">${Q.score} / ${Q.list.length}</div><div class="sub">${dailyDone()?'Daily 5 complete! +25 XP'+st:'Daily 5 paused'}</div></div>`+
    `<div class="h3">Today's five</div>`+Q.res.map(([id,ok],i)=>{const q=BYID[id];return `<details class="rev"><summary>${ok?'✅':'❌'} ${Q.off+i+1}. ${esc(topicName(q.course,q.t))}</summary><div class="rb"><p>${qHTML(q)}</p><p class="correct">✔ ${optHTML(q,0)}</p><p>${q.w}</p>${whyHTML(q)}</div></details>`}).join('')+
    `<div class="btnrow" style="grid-template-columns:1fr 1fr"><button class="btn coral" onclick="state.quick=null;start()">⚡ Quick 10</button><button class="btn plain" onclick="goMode('weak')">🩹 Fix my misses</button></div>`;$('newBtn').onclick=()=>{$('newBtn').onclick=newBtn;state.quick=null;start()};return}
- if(Q.score===10){J.perfectQuick++;confetti(90)}J.modes.quick=1;checkBadges();
- $('qArea').innerHTML=`<div class="result"><div class="big">${Q.score} / 10</div><div class="sub">${Q.score>=9?'Boss-level! 🏆':Q.score>=7?'Strong work! 💪':Q.score>=5?'Getting there. Keep training! 🎯':'Train your weak spots and try again. 🩹'}</div></div>`+
-  `<div class="h3">Your 10</div>`+Q.res.map(([id,ok],i)=>{const q=BYID[id];return `<details class="rev"><summary>${ok?'✅':'❌'} ${i+1}. ${esc(topicName(q.course,q.t))}</summary><div class="rb"><p>${qHTML(q)}</p><p class="correct">✔ ${optHTML(q,0)}</p><p>${q.w}</p>${whyHTML(q)}</div></details>`}).join('')+
-  `<div class="btnrow" style="grid-template-columns:1fr 1fr"><button class="btn coral" onclick="state.quick=null;start()">⚡ New Quick 10</button><button class="btn plain" onclick="goMode('weak')">🩹 Fix my misses</button></div>`;
+ const N=Q.list.length,pc=N?Q.score/N:0;if(!Q.set&&Q.score===10){J.perfectQuick++;confetti(90)}else if(Q.set&&N&&Q.score===N)confetti(90);J.modes.quick=1;checkBadges();
+ $('qArea').innerHTML=`<div class="result"><div class="big">${Q.score} / ${N}</div><div class="sub">${pc>=.9?'Boss-level! 🏆':pc>=.7?'Strong work! 💪':pc>=.5?'Getting there. Keep training! 🎯':'Train your weak spots and try again. 🩹'}</div></div>`+
+  `<div class="h3">${Q.set?'Your class set':'Your 10'}</div>`+Q.res.map(([id,ok],i)=>{const q=BYID[id];return `<details class="rev"><summary>${ok?'✅':'❌'} ${i+1}. ${esc(topicName(q.course,q.t))}</summary><div class="rb"><p>${qHTML(q)}</p><p class="correct">✔ ${optHTML(q,0)}</p><p>${q.w}</p>${whyHTML(q)}</div></details>`}).join('')+
+  `<div class="btnrow" style="grid-template-columns:1fr 1fr">${Q.set?`<button class="btn coral" onclick="state.setReq=state.quick.set;state.quick=null;start()">🔁 Try this set again</button>`:`<button class="btn coral" onclick="state.quick=null;start()">⚡ New Quick 10</button>`}<button class="btn plain" onclick="goMode('weak')">🩹 Fix my misses</button></div>`;
  $('newBtn').onclick=()=>{$('newBtn').onclick=newBtn;start()}}
 function newBtn(){if(state.mode==='quick'){const Q=state.quick;if(!state.done){Q.res.push([state.q.id,false]);Q.i++;if(Q.daily)dailyFinish(false)}if(Q.i>=Q.list.length)return quickEnd()}next()}
 function goMode(m){state.mode=m;ui.mode=m;saveUI();buildModes();start();$('practice').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -2025,6 +2027,10 @@ body.cgOn .ddfb-float{display:none!important}body.cgOn .confetti{z-index:950}bod
 #cg .wagg small{color:#5d6d79;font-weight:700;font-size:.7em}
 #cg details.rev{background:#fff;border-radius:14px;padding:.4em .8em;margin:.3em auto;max-width:1100px;width:100%}
 #cg details.rev summary{cursor:pointer;font-weight:800}
+#cg .cgqr{display:flex;gap:1em;align-items:center;max-width:1100px;width:100%;margin:.8em auto;background:#fff;border:3px solid #9a7fc9;border-radius:20px;padding:.7em 1em}
+#cg .cgqr .qrb{flex:none;width:9em;height:9em;background:#fff}#cg .cgqr .qrb svg{width:100%;height:100%;display:block}
+#cg .cgqr .u{font-size:.7em;color:#5d6d79;word-break:break-all}
+#cg .cgqr.zoom{position:fixed;inset:0;margin:0;max-width:none;border:0;border-radius:0;z-index:7;flex-direction:column;justify-content:center;text-align:center;font-size:1.3em}#cg .cgqr.zoom .qrb{width:min(70vh,80vw);height:min(70vh,80vw)}
 #cg .paused{position:absolute;inset:0;background:#263440cc;color:#fff;display:grid;place-items:center;font-size:3em;font-weight:900;z-index:6;cursor:pointer}
 @keyframes cgPop{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 #cg .brow .dl{animation-name:cgFade}
@@ -2043,6 +2049,8 @@ body.cgOn .ddfb-float{display:none!important}body.cgOn .confetti{z-index:950}bod
    a whole team's board is not one student's first try. The game in progress is saved on this device, so a refresh loses nothing. */
 const CG_NAMES=['Protons','Neutrons','Electrons','Catalysts','Isotopes','Mole Patrol','Noble Gases','Free Radicals','Buffers','Covalent Crew','Alkali Metals','Titrators'];
 const CG_COLORS=['#e0675a','#5b9fd3','#e8973a','#4f9d69','#9a7fc9','#d96a9a','#2f9c9a','#c0a020','#7b8794','#b5523b','#4a6fd8','#8a6d3b'];
+/* printed 30-minute mock finals (CHEM 3A Resources/Mock ACS Final 30 min): bank numbers and the printed choice order (original choice index for A–D), so the projector letters match the booklet */
+const CG_MOCKS={'3A':[{id:'m1',name:'Mock Final Version 1',ids:[382, 427, 423, 409, 253, 173, 28, 182, 534, 53, 64, 69, 570, 592, 608, 629, 640, 82, 83, 183, 98, 108, 398, 799, 317],ord:[[1,0,2,3],[1,2,0,3],[1,0,2,3],[0,1,2,3],[2,0,1,3],[0,1,2,3],[1,0,2,3],[1,2,0,3],[0,1,2,3],[1,2,3,0],[3,1,2,0],[1,2,3,0],[1,0,2,3],[0,2,3,1],[1,2,0,3],[2,1,0,3],[1,2,3,0],[2,3,0,1],[1,0,2,3],[3,1,2,0],[1,2,0,3],[0,2,3,1],[0,1,2,3],[0,1,2,3],[1,3,2,0]]},{id:'m2',name:'Mock Final Version 2',ids:[431, 8, 450, 417, 482, 506, 515, 298, 303, 283, 585, 73, 576, 118, 621, 648, 632, 84, 655, 705, 713, 199, 144, 794, 158],ord:[[1,0,2,3],[0,2,3,1],[2,1,3,0],[1,2,3,0],[1,0,3,2],[0,1,2,3],[1,2,3,0],[0,1,2,3],[0,1,2,3],[1,2,3,0],[3,0,1,2],[1,2,3,0],[0,1,2,3],[1,2,3,0],[1,2,0,3],[3,0,1,2],[2,1,0,3],[1,0,2,3],[3,0,1,2],[3,2,0,1],[3,1,0,2],[2,3,0,1],[0,1,2,3],[1,2,0,3],[2,1,0,3]]}]};
 const cg={g:null,tick:null,muted:LS.get('-cgmute',false),setup:LS.get('-cgsetup',null)};
 function cgDefaults(){return {n:15,sec:90,teams:6,names:CG_NAMES.slice(),topic:'all',dbl:true,streak:true,wager:true,boss:true}}
 function cgSet(){if(!cg.setup||cg.setup.v!==1)cg.setup=Object.assign(cgDefaults(),{v:1});return cg.setup}
@@ -2071,6 +2079,7 @@ function classSetup(){clearInterval(cg.tick);const c=state.course,s=cgSet();if(!
   <label><input type="checkbox" id="cgStreak" ${s.streak?'checked':''}><span>🔥 <b>Streak bonus</b><small>3 right in a row: ×1.5 points until a miss.</small></span></label>
   <label><input type="checkbox" id="cgWager" ${s.wager?'checked':''}><span>💰 <b>Final Wager</b><small>Teams bet points on the last question.</small></span></label>
   <label><input type="checkbox" id="cgBoss" ${s.boss?'checked':''}><span>👾 <b>Class vs. Boss</b><small>Every right answer hits the Boss. Can the class knock it out?</small></span></label></div>
+ ${CG_MOCKS[c]?`<p class="tl">📄 Or go over a printed 30-minute mock final</p><p class="tip" style="margin:2px 0 0">All 25 questions in the booklet's order, with the same A–D letters. Uses the teams, seconds and extras above.</p><div class="row">${CG_MOCKS[c].map(m=>`<button class="chipb cgMock" data-m="${m.id}">📄 ${m.name}</button>`).join('')}</div>`:''}
  <div class="btnrow" style="grid-template-columns:1fr"><button class="btn coral" id="cgGo" style="font-size:19px">🎉 Start the Class Game</button></div></div>`;
  const re=()=>{LS.set('-cgsetup',s);classSetup()};
  $('cgTopic').onchange=e=>{s.topic=e.target.value;re()};
@@ -2079,17 +2088,18 @@ function classSetup(){clearInterval(cg.tick);const c=state.course,s=cgSet();if(!
  $('qArea').querySelectorAll('.cgT').forEach(b=>b.onclick=()=>{s.teams=+b.dataset.v;re()});
  $('qArea').querySelectorAll('.cgName').forEach(inp=>inp.oninput=()=>{s.names[+inp.dataset.i]=inp.value;LS.set('-cgsetup',s)});
  [['cgDbl','dbl'],['cgStreak','streak'],['cgWager','wager'],['cgBoss','boss']].forEach(([id,k])=>$(id).onchange=e=>{s[k]=e.target.checked;LS.set('-cgsetup',s)});
+ $('qArea').querySelectorAll('.cgMock').forEach(b=>b.onclick=()=>cgNew(CG_MOCKS[c].find(m=>m.id===b.dataset.m)));
  if($('cgResume'))$('cgResume').onclick=()=>{cg.g=LS.get('-class',null);cgOpen()};
  $('cgGo').onclick=()=>{if(saved&&saved.phase!=='end'&&!cgGo.arm){cgGo.arm=1;$('cgGo').textContent='Start over? The saved game is erased. Tap again';setTimeout(()=>{cgGo.arm=0;if($('cgGo'))$('cgGo').textContent='🎉 Start the Class Game'},4000);return}cgGo.arm=0;cgNew()}}
 function cgGo(){}
-function cgNew(){const s=cgSet(),c=state.course;let pool=shuf(cgPool(c,s.topic));const seen=new Set(),ids=[];
+function cgNew(mock){const s=cgSet(),c=state.course;let pool=mock?[]:shuf(cgPool(c,s.topic));const seen=new Set(),ids=mock?mock.ids.map(n=>c+'-'+n).filter(id=>BYID[id]):[];
  /* spread topics when mixed: take one per topic in turn; never two near-twins (same g tag) */
  const byT={};pool.forEach(q=>(byT[q.t]=byT[q.t]||[]).push(q));const ts=shuf(Object.keys(byT));
- for(let r=0;ids.length<s.n&&ts.some(t=>byT[t].length);r++)for(const t of ts){if(ids.length>=s.n)break;let q;while((q=byT[t].shift())&&q.g&&seen.has(q.g));if(q){if(q.g)seen.add(q.g);ids.push(q.id)}}
+ if(!mock)for(let r=0;ids.length<s.n&&ts.some(t=>byT[t].length);r++)for(const t of ts){if(ids.length>=s.n)break;let q;while((q=byT[t].shift())&&q.g&&seen.has(q.g));if(q){if(q.g)seen.add(q.g);ids.push(q.id)}}
  if(!ids.length){toast('No questions for that topic yet.');return}
  const n=ids.length,last=s.wager&&n>=5?n-1:-1;const dbl=[];if(s.dbl){const cand=shuf([...Array(n).keys()].filter(i=>i>0&&i!==last));dbl.push(...cand.slice(0,Math.max(1,Math.round(n/5))))}
  const teams=Array.from({length:s.teams},(_,i)=>({name:(s.names[i]||CG_NAMES[i]).trim()||CG_NAMES[i],color:CG_COLORS[i],score:0,streak:0,right:0}));
- cg.g={v:1,course:c,topic:s.topic,ids,i:0,sec:s.sec,left:s.sec*1000,opts:{streak:s.streak,boss:s.boss},dbl,wagerAt:last,wagers:{},teams,phase:'intro',marks:[],steal:[],stealMode:false,hist:[],bossMax:Math.max(4,Math.round(n*s.teams*.6)),boss:0,per:[],order:shuf([0,1,2,3]),date:Date.now()};
+ cg.g={v:1,course:c,topic:s.topic,ids,i:0,sec:s.sec,left:s.sec*1000,opts:{streak:s.streak,boss:s.boss},dbl,wagerAt:last,wagers:{},teams,ords:mock&&ids.length===mock.ids.length?mock.ord:null,mock:mock?mock.name:null,phase:'intro',marks:[],steal:[],stealMode:false,hist:[],bossMax:Math.max(4,Math.round(n*s.teams*.6)),boss:0,per:[],order:shuf([0,1,2,3]),date:Date.now()};
  cg.g.boss=cg.g.bossMax;J.modes.class=1;saveJ();cgSave();cgOpen()}
 
 /* ---------- the projector view ---------- */
@@ -2098,7 +2108,7 @@ function cgClose(){clearInterval(cg.tick);cgSave();$('cg').classList.add('hidden
 const cgQ=()=>BYID[cg.g.ids[cg.g.i]];
 const cgIsDbl=()=>cg.g.dbl.includes(cg.g.i),cgIsWager=()=>cg.g.i===cg.g.wagerAt;
 const cgMult=t=>cg.g.opts.streak&&t.streak>=3?1.5:1;
-function cgTop(extra=''){const g=cg.g,q=cgQ();return `<div class="top"><span class="pill">Q ${Math.min(g.i+1,g.ids.length)} / ${g.ids.length}</span>${q&&g.phase!=='end'?`<span class="pill">${topicIcon(q.course,q.t)} ${esc(topicName(q.course,q.t))}</span>`:''}${q&&g.phase!=='end'&&g.phase!=='board'?(cgIsWager()?'<span class="pill wag">💰 Final Wager</span>':`<span class="pill ${cgIsDbl()?'dbl':''}">${cgIsDbl()?'⚡ DOUBLE • 200 pts':'100 pts'}</span>`):''}${extra}<span class="sp"></span>
+function cgTop(extra=''){const g=cg.g,q=cgQ();return `<div class="top">${g.mock?`<span class="pill">📄 ${esc(g.mock.replace('Mock Final ',''))}</span>`:''}<span class="pill">Q ${Math.min(g.i+1,g.ids.length)} / ${g.ids.length}</span>${q&&g.phase!=='end'?`<span class="pill">${topicIcon(q.course,q.t)} ${esc(topicName(q.course,q.t))}</span>`:''}${q&&g.phase!=='end'&&g.phase!=='board'?(cgIsWager()?'<span class="pill wag">💰 Final Wager</span>':`<span class="pill ${cgIsDbl()?'dbl':''}">${cgIsDbl()?'⚡ DOUBLE • 200 pts':'100 pts'}</span>`):''}${extra}<span class="sp"></span>
  <button class="tb" id="cgMute" title="Sound on/off">${cg.muted?'🔇':'🔊'}</button><button class="tb" id="cgFs" title="Full screen (F)">⛶</button><button class="tb" id="cgX" title="Leave (the game is saved)">✖ Exit</button></div>`}
 function cgWireTop(){$('cgMute').onclick=()=>{cg.muted=!cg.muted;LS.set('-cgmute',cg.muted);$('cgMute').textContent=cg.muted?'🔇':'🔊'};$('cgFs').onclick=cgFull;$('cgX').onclick=()=>{if(!cgX.arm){cgX.arm=1;$('cgX').textContent='Tap again';setTimeout(()=>{cgX.arm=0;if($('cgX'))$('cgX').textContent='✖ Exit'},3000);return}cgX.arm=0;cgClose()}}
 function cgX(){}
@@ -2107,7 +2117,7 @@ function cgQBody(reveal){const g=cg.g,q=cgQ();return `<div class="qtext">${qHTML
 function cgDraw(){const g=cg.g;clearInterval(cg.tick);if(!g)return;const el=$('cg');
  if(g.phase==='intro'){ /* wager setup comes before the last question; double points flashes in */
   if(cgIsWager()&&!g.wagerSet){g.phase='wager';return cgDraw()}
-  g.phase='q';g.left=g.sec*1000;g.order=shuf([0,1,2,3]);g.marks=[];g.steal=[];g.stealMode=false;cgSave();
+  g.phase='q';g.left=g.sec*1000;g.order=g.ords?g.ords[g.i].slice():shuf([0,1,2,3]);g.marks=[];g.steal=[];g.stealMode=false;cgSave();
   if(cgIsDbl()){cgDrawQ();el.insertAdjacentHTML('beforeend','<div class="banner dbl fade">⚡ DOUBLE POINTS! ⚡</div>');cgSfx.dbl();confetti(40)}else cgDrawQ();return}
  if(g.phase==='q')return cgDrawQ();
  if(g.phase==='up')return cgDrawUp();
@@ -2174,6 +2184,9 @@ function cgDrawWager(){const g=cg.g;
  $('cg').querySelectorAll('.wagg input').forEach(inp=>inp.oninput=()=>{const i=+inp.dataset.i,cap=Math.max(100,g.teams[i].score);let v=Math.round(+inp.value||0);v=Math.max(0,Math.min(cap,v));g.wagers[i]=v;cgSave()});
  $('cg').querySelectorAll('.wagg input').forEach(inp=>inp.onchange=()=>{inp.value=g.wagers[+inp.dataset.i]??''});
  $('cgWgo').onclick=()=>{$('cg').querySelectorAll('.wagg input').forEach(inp=>{const i=+inp.dataset.i,cap=Math.max(100,g.teams[i].score);g.wagers[i]=Math.max(0,Math.min(cap,Math.round(+inp.value||0)))});g.wagerSet=1;g.phase='intro';cgDraw()}}
+const cgSetURL=g=>{const u=new URL(location.href.split('#')[0]);u.search='';u.searchParams.set('course',g.course);return u.toString()+'&set='+g.ids.map(id=>id.split('-')[1]).join('.')};
+function cgQR(el,url){const draw=()=>{try{const qr=qrcode(0,'M');qr.addData(url);qr.make();el.innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true,alt:'QR code: practice these questions'})}catch(e){el.textContent=''}};
+ if(typeof qrcode==='function')return draw();const sc=document.createElement('script');sc.src='assets/qrcode.js';sc.onload=draw;document.head.appendChild(sc)}
 function cgDrawEnd(){const g=cg.g,R=cgRanked(),top=R.slice(0,3),N=g.per.length,right=g.teams.reduce((s,t)=>s+t.right,0),pct=N?Math.round(right/(N*g.teams.length)*100):0;
  const order=top.length===3?[top[1],top[0],top[2]]:top,H={0:'5.5em',1:'4em',2:'3em'};
  const hard=g.per.map(([id,n])=>({q:BYID[id],n})).filter(x=>x.q).sort((a,b)=>a.n-b.n).slice(0,5).filter(x=>x.n<g.teams.length);
@@ -2181,10 +2194,11 @@ function cgDrawEnd(){const g=cg.g,R=cgRanked(),top=R.slice(0,3),N=g.per.length,r
   <div class="podium">${order.map(x=>{const r=R.indexOf(x);return `<div class="pod" style="--tc:${x.t.color}"><div>${esc(x.t.name)}</div><div style="color:#5d6d79">${x.t.score.toLocaleString()}</div><div class="blk" style="height:${H[r]}">${['🥇','🥈','🥉'][r]}</div></div>`}).join('')}</div>
   <div class="board">${R.slice(3).map(({t},r)=>`<div class="brow" style="--tc:${t.color}"><span class="rk">${r+4}</span><span class="nm">${esc(t.name)}</span><span class="track"><span class="fill" style="width:${Math.max(0,t.score)/Math.max(100,R[0].t.score)*100}%"></span></span><span class="sc">${t.score.toLocaleString()}</span></div>`).join('')}</div>
   ${g.opts.boss?`<p class="h1" style="font-size:1.4em">${g.boss<=0?'👾 The class knocked out the Final Boss! 🎉':`👾 The Boss survived with ${g.boss} HP. Rematch?`}</p>`:''}
+  <div class="cgqr" id="cgQrBox"><div class="qrb" id="cgQr" role="img" aria-label="QR code to practice these questions"></div><div><b>📱 Practice these ${N} questions on your phone</b><br>Scan the code: the same questions, with hints and step-by-step explanations.<div class="u">${esc(cgSetURL(g))}</div><button class="tb" id="cgQrBig" style="margin-top:.4em">⛶ Make the code bigger</button></div></div>
   ${hard.length?`<p style="font-weight:900;text-align:center;margin:.6em 0 .2em">🔍 The toughest questions (review these)</p>`+hard.map(x=>`<details class="rev"><summary>${x.n} of ${g.teams.length} teams • ${esc(topicName(x.q.course,x.q.t))}</summary><div><p>${qHTML(x.q)}</p><p class="correct">✔ ${optHTML(x.q,0)}</p><p>${x.q.w}</p></div></details>`).join(''):''}</div>
   <div class="bar"><button class="big" id="cgAgain">🔁 Play again (same teams)</button><button class="big plain" id="cgDone">Done</button></div>`;
- cgWireTop();confetti(120);
- $('cgAgain').onclick=()=>{cgNew()};$('cgDone').onclick=()=>{cg.g=null;cgSave();cgClose()}}
+ cgWireTop();confetti(120);cgQR($('cgQr'),cgSetURL(g));$('cgQrBig').onclick=()=>{const b=$('cgQrBox');b.classList.toggle('zoom');$('cgQrBig').textContent=b.classList.contains('zoom')?'✖ Back to results':'⛶ Make the code bigger'};
+ $('cgAgain').onclick=()=>{cgNew(g.mock?(CG_MOCKS[g.course]||[]).find(m=>m.name===g.mock):undefined)};$('cgDone').onclick=()=>{cg.g=null;cgSave();cgClose()}}
 /* keyboard for the teacher's clicker or laptop */
 document.addEventListener('keydown',e=>{const g=cg.g;if(!g||$('cg').classList.contains('hidden'))return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;
  const k=e.key;

@@ -46,6 +46,7 @@ Start with your course link, then add any of these, each starting with `&`:
 | `&style=examday` | Exam Day style: directions and a bubble sheet, only the reference sheets the real exam gives, no Boss HP, pace meter or topic labels | `?course=28A&style=examday` |
 | `&mode=weak`, `&mode=quick`, `&mode=blitz` | Weak Spots, Quick 10, or Blitz | `?course=28B&mode=quick` |
 | `&mode=class` | Class Game setup (for the teacher's projector) | `?course=3A&mode=class` |
+| `&set=N.N.N` | A practice set of exactly these questions (bank numbers, up to 60), with hints and explanations. The Class Game end screen makes this link and its QR code for you. | `?course=3A&set=382.427.423` |
 
 `exam`, `len` and `style` open the Boss Battle on their own and can be combined, for example a half-length Organic Midterm in Exam Day style:
 https://itsdrdan.github.io/finalexam/?course=3B&exam=mid&len=half&style=examday
@@ -206,7 +207,9 @@ Open `?course=3A&mode=class` (any course works) on the classroom computer and pr
 2. Turn on the extras you want: ⚡ Double Points (about 1 in 5 questions), 🔥 streak bonus (×1.5 after 3 right in a row), 💰 Final Wager on the last question (bet up to your score, or up to 100 for teams at 100 or less; scores never drop below 0), 👾 Class vs. Boss (every right board hits a shared Boss).
 3. Each team writes A, B, C or D on one whiteboard. When the clock runs out (or you press ✋ Boards up), they hold the boards up.
 4. Press 👀 Reveal: the right answer and its explanation show. Tap the teams that got it (or press 1–9, 0 on the keyboard), then 🏅 Award points. If nobody got it, 🦹 Steal lets one team earn half points by explaining it.
-5. The scoreboard animates after each question; ↩ Undo fixes a mis-tap. The end screen has a podium and the toughest questions to review.
+5. The scoreboard animates after each question; ↩ Undo fixes a mis-tap. The end screen has a podium, the toughest questions to review, and a 📱 QR code students scan to practice the same questions on their phones (⛶ makes it fill the screen).
+
+CHEM 3A also has 📄 presets for the printed 30-minute mock finals (Version 1 and Version 2): all 25 questions in the booklet's order with the same A–D letters, for going over the mock in class.
 
 Keys: Space pause, Enter next step, 1–9 and 0 mark teams, F full screen. A clicker that sends Page Down or → also advances. The game in progress is saved on that computer, so a refresh or ✖ Exit keeps it (Resume on the setup screen). Class Game answers are not sent to the question statistics.
 
