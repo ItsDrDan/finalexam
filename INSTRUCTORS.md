@@ -214,6 +214,10 @@ CHEM 3A also has 📄 presets for the printed 30-minute mock finals (Version 1 a
 Keys: Space pause, Enter next step, 1–9 and 0 mark teams, F full screen. A clicker that sends Page Down or → also advances. The game in progress is saved on that computer, so a refresh or ✖ Exit keeps it (Resume on the setup screen). Class Game answers are not sent to the question statistics.
 
 
+### Sure or guessing? (confidence tap)
+
+With phones, **😎 Sure or guessing?** (on by default under Fun extras) changes the lock-in popup to two buttons: **😎 I'm sure** and **🤔 I'm guessing**. The reveal shows "😎 Sure: 12 (9 right) • 🤔 Guessing: 8 (3 right)" and flags it when several students were **sure but wrong**: a misconception worth a minute. A student who was sure but wrong sees "You were sure on this one" on their phone. The teacher report adds a **⚠️ Sure but wrong** section (likely misconceptions first), a sure/guessing column for each question, and a "Sure but wrong" count for each student. Uncheck it to go back to a single Lock in button.
+
 ### "Why not?" and the teacher report
 
 - **Why not C?** On every reveal, buttons under the explanation (Why not A? / Why not C? …) show the bank's reason that choice is wrong. With phones, each button shows how many picked it, and the most common wrong answer opens by itself ("Most common wrong answer"). With whiteboards, tap the letter you saw most. Phones that picked wrong show their own "Why not?" reason, and every phone can open the explanation.
@@ -222,7 +226,7 @@ Keys: Space pause, Enter next step, 1–9 and 0 mark teams, F full screen. A cli
 
 ### Answering on phones (optional)
 
-On the setup screen, **How do students answer?** offers ✍️ Whiteboards (no phones), 👥 **One phone per team**, or 📱 **Every student's phone**.
+On the setup screen, **How do students answer?** offers ✍️ Whiteboards (no phones), 👥 **One phone per team**, 📱 **Every student's phone**, or 📱👥 **Every phone, in teams** (everyone answers on their own phone and joins a team; a team scores its share of right answers, so 3 of 4 right earns 75 of 100 points, and the reveal shows 3/4 on each team's tile).
 
 - The projector shows a join screen: a QR code, the address **itsdrdan.github.io/finalexam/play** and a 5-letter code. Students scan or type the code. Team phones pick their team; students type a school-friendly nickname (tap a name twice on the projector to remove it). Press **▶ Start the game** when everyone is in; late joiners can still come in.
 - During a question the projector counts "📱 18 / 25 answered". On a phone, tapping a choice opens a **Lock in this answer?** popup (🔒 Lock in, or Pick a different answer); once locked, the answer can't be changed. The clock stops early once everyone has locked in.
