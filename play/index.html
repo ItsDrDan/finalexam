@@ -98,11 +98,15 @@ async function join(){
 
 function draw(){const p=S.pub;clearInterval(S.tick);
  if(!p){$('app').innerHTML=`<h1>👋 The game has ended</h1><p class="sub">Thanks for playing!</p><button class="go" id="again">Join another game</button>`;$('again').onclick=()=>{localStorage.removeItem('cgp-code');S.code='';screenCode()};return}
- if(!S.me||S.me.name==null)return screenJoin();
+ if(!S.me||S.me.name==null){const k='join|'+p.mode+'|'+JSON.stringify(p.teams||'');if(S.key===k&&$('nm'))return;S.key=k;return screenJoin()}
+ /* redraw only when something this phone shows has changed, so typing a bet is never wiped */
+ const mine=(p.sc||{})[p.mode==='team'?String(S.me.team):S.net.uid];
+ const k=[p.phase,p.i,p.paused,p.endsAt,p.right,JSON.stringify(mine),p.nP,S.me.team,S.me.name,p.phase==='q'?'':JSON.stringify(S.ans)].join('|');
+ if(S.key===k&&$('app').childElementCount&&p.phase!=='q')return;S.key=k;
  if(p.i!==S.lastI){S.lastI=p.i;S.ans=null;watchAns()}
  if(p.phase!==S.lastPhase){if(p.phase==='q')vib(60);if(p.phase==='reveal')vib([40,60,40]);S.lastPhase=p.phase}
  const ph=p.phase;
- if(ph==='lobby')return screenWait('✅ You\'re in!','Watch the classroom screen. The first question is coming.');
+ if(ph==='lobby')return screenWait('✅','You\'re in! Watch the classroom screen. The first question is coming.');
  if(ph==='intro')return screenWait(p.q&&p.q.dbl?'⚡':'👀',p.q&&p.q.dbl?'Double points! Get ready…':'Get ready…');
  if(ph==='q'||ph==='up'||ph==='reveal')return screenQ();
  if(ph==='board')return screenScore();

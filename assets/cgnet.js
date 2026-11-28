@@ -7,8 +7,14 @@
    API: CGNET.open() -> Promise<net>; net.uid, net.kind, net.now() (server time), net.set(path,v), net.update(path,obj),
    net.remove(path), net.on(path,cb) -> unsubscribe, net.presence(path), net.onConn(cb). TS = server timestamp marker. */
 (function () {
-  /* Filled in once the Firebase project exists (these values are public by design; the security rules protect the data). */
-  const FB_CONFIG = null;
+  /* Firebase project finalboss-classgame (ItsDrDan account). These values are public by design; tools/firebase-rules.json protects the data. */
+  const FB_CONFIG = {
+    apiKey: 'AIzaSyDoNEPFex_--k2gaL8WxsvdU0NWl-T8yHI',
+    authDomain: 'finalboss-classgame.firebaseapp.com',
+    databaseURL: 'https://finalboss-classgame-default-rtdb.firebaseio.com',
+    projectId: 'finalboss-classgame',
+    appId: '1:530885292709:web:424af71ff16fda19a9d34c'
+  };
   const FB_V = '10.14.1';
   const TS = { '.sv': 'timestamp' };
   const qs = new URLSearchParams(location.search);
@@ -54,7 +60,9 @@
   async function firebase() {
     const base = 'https://www.gstatic.com/firebasejs/' + FB_V + '/';
     const [A, Au, D] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-database.js')]);
-    const app = A.initializeApp(FB_CONFIG, 'cg'), auth = Au.getAuth(app), db = D.getDatabase(app);
+    const app = A.initializeApp(FB_CONFIG, 'cg'), db = D.getDatabase(app);
+    /* ?pid= (testing many phones in one browser): each frame gets its own sign-in that is not kept */
+    const auth = qs.get('pid') ? Au.initializeAuth(app, { persistence: Au.inMemoryPersistence }) : Au.getAuth(app);
     if (auth.authStateReady) await auth.authStateReady();
     const user = auth.currentUser || (await Au.signInAnonymously(auth)).user;
     let offset = 0;

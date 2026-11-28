@@ -213,6 +213,19 @@ CHEM 3A also has 📄 presets for the printed 30-minute mock finals (Version 1 a
 
 Keys: Space pause, Enter next step, 1–9 and 0 mark teams, F full screen. A clicker that sends Page Down or → also advances. The game in progress is saved on that computer, so a refresh or ✖ Exit keeps it (Resume on the setup screen). Class Game answers are not sent to the question statistics.
 
+
+### Answering on phones (optional)
+
+On the setup screen, **How do students answer?** offers ✍️ Whiteboards (no phones), 👥 **One phone per team**, or 📱 **Every student's phone**.
+
+- The projector shows a join screen: a QR code, the address **itsdrdan.github.io/finalexam/play** and a 5-letter code. Students scan or type the code. Team phones pick their team; students type a school-friendly nickname (tap a name twice on the projector to remove it). Press **▶ Start the game** when everyone is in; late joiners can still come in.
+- During a question the projector counts "📱 18 / 25 answered". Phones can change their answer until time runs out, and the clock stops early once everyone has answered.
+- At the reveal each choice shows how many picked it. Team phones mark the teams that got it right (each tile shows the team's letter); you can still tap a team to fix it, for example a team using a whiteboard. With student phones the projector shows "✅ 18 of 25 got it right" and the board shows the top 10; every phone shows its own score and rank.
+- Final Wager bets are made on the phones and capped automatically. At the end every phone gets a link to practice the same questions.
+- **Done** on the results screen deletes the game from the database. **Play again** keeps the same code, so nobody has to rejoin.
+- No accounts and no student records: phones sign in anonymously, and the only thing a student types is a nickname. Answers are readable only by the projector that runs the game.
+- Behind the scenes: a free Firebase project (finalboss-classgame, Spark plan, on the ItsDrDan Google account) with Anonymous sign-in and a Realtime Database. The security rules are in tools/firebase-rules.json; if they ever change, paste the file into Firebase console > Realtime Database > Rules and Publish. If the internet is down, switch the setup back to Whiteboards.
+
 ## What's in it
 
 - 5,556 original multiple-choice questions written in the style of standardized chemistry finals. Not affiliated with or endorsed by any exam publisher.
