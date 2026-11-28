@@ -54,6 +54,8 @@ button{font:inherit;cursor:pointer}
 .sbox .opt{cursor:default}.sbox .opt .L.L0{background:#e0675a}.sbox .opt .L.L1{background:#5b9fd3}.sbox .opt .L.L2{background:#e8a33a}.sbox .opt .L.L3{background:#5fae78}
 .go.alt{background:#fff;color:#263440;border:2px solid #d8e2ea;box-shadow:none;margin-top:8px}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.whyp{background:#fff8ef;border:2px solid #f2c79a;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.4;margin:0 0 10px}
+.expl summary{color:#2f6fa3}
 .stat{background:#fff;border:2px solid #e2e8ee;border-radius:14px;padding:10px 12px;font-weight:800;font-size:17px;margin:0 0 10px;text-align:center}
 .stat.ok{background:#e8f7ec;border-color:#3f9a5c;font-size:22px}.stat.no{background:#fdeceb;border-color:#e9a39b;font-size:19px}
 .big{font-size:64px;text-align:center;margin:18px 0 6px}
@@ -155,6 +157,8 @@ function screenQ(){const p=S.pub,q=p.q||{},open=p.phase==='q',rev=p.phase==='rev
  const tone=rev?(S.ans&&mine===p.right?'ok':'no'):'';
  $('app').innerHTML=head(open?`<span class="clock" id="clk"></span>`:'')+`<p class="stat ${tone}" id="st">${st}</p>`+
  (q.stem?`<details class="stem"${q.long?'':' open'}><summary>Question</summary><div>${q.stem}</div></details>`:'')+
+ (rev&&S.ans&&mine!==p.right&&q.whyx&&q.whyx[mine]?`<div class="whyp"><b>🤔 Why not ${'ABCD'[mine]}?</b> ${q.whyx[mine]}</div>`:'')+
+ (rev&&q.w?`<details class="stem expl"><summary>💡 Explanation</summary><div>${q.w}</div></details>`:'')+
  `<div class="opts">${(q.opts||[]).map((h,i)=>{let c='';if(rev){c=i===p.right?'right':(i===mine&&S.ans?'wrong':'dim')}else if(S.ans&&i===mine)c='on';return `<button class="opt ${c}" data-i="${i}" ${open&&!S.ans?'':'disabled'} aria-pressed="${S.ans&&i===mine?'true':'false'}"><span class="L">${'ABCD'[i]}</span><span>${h}</span></button>`}).join('')}</div>`;
  if(open){document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>ask(+b.dataset.i));clock()}
 }

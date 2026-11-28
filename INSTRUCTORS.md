@@ -214,6 +214,12 @@ CHEM 3A also has 📄 presets for the printed 30-minute mock finals (Version 1 a
 Keys: Space pause, Enter next step, 1–9 and 0 mark teams, F full screen. A clicker that sends Page Down or → also advances. The game in progress is saved on that computer, so a refresh or ✖ Exit keeps it (Resume on the setup screen). Class Game answers are not sent to the question statistics.
 
 
+### "Why not?" and the teacher report
+
+- **Why not C?** On every reveal, buttons under the explanation (Why not A? / Why not C? …) show the bank's reason that choice is wrong. With phones, each button shows how many picked it, and the most common wrong answer opens by itself ("Most common wrong answer"). With whiteboards, tap the letter you saw most. Phones that picked wrong show their own "Why not?" reason, and every phone can open the explanation.
+- **📊 Teacher report** (button on the final results screen): class average, topics weakest first, every question with % right, the A/B/C/D counts and the most common wrong answer with its reason (phones), and each team or student with score, right, answered and the question numbers they missed. ⬇ CSV downloads (questions; teams or students) open in Excel or Google Sheets; 🖨 Print prints it. In student-phone mode the student list starts closed: it shows nicknames, so open it on your own screen, not the projector.
+- The last finished game's report stays on that computer: **📊 Report from the last game** on the Class Game setup page reopens it. Nothing is sent anywhere.
+
 ### Answering on phones (optional)
 
 On the setup screen, **How do students answer?** offers ✍️ Whiteboards (no phones), 👥 **One phone per team**, or 📱 **Every student's phone**.
