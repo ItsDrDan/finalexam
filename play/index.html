@@ -59,7 +59,10 @@ button{font:inherit;cursor:pointer}
 .pu.on{border-color:#d8e2ea;background:#fff;color:#5d6d79;font-size:14px;padding:6px 12px;min-height:0}.pun{color:#5d6d79;font-size:13px;font-weight:700}
 .opt.cut{opacity:.25;text-decoration:line-through;filter:grayscale(1)}
 .mgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.mpick{border:2px solid #e2e8ee;background:#fff;border-radius:12px;font-size:26px;min-height:48px;padding:0}.mpick.on{border-color:#263440;background:#eef6ff;box-shadow:0 0 0 3px #26344022}
-.team .tm{font-size:22px;flex:none}.pcol .pm{display:block;font-size:30px;line-height:1.1}
+.team .tm{font-size:22px;flex:none}.team .tm .mimg{width:34px;height:34px;vertical-align:middle}
+.mimg{width:1.35em;height:1.35em;vertical-align:-.32em;border-radius:50%;object-fit:contain}.pcol .pm .mimg{width:52px;height:52px}
+.mtabs{display:flex;gap:6px;align-items:center;margin-bottom:6px}.mtab{border:2px solid #e2e8ee;background:#fff;border-radius:999px;font:inherit;font-weight:800;min-height:40px;padding:4px 12px}.mtab.on{border-color:#263440;background:#eef6ff}.mnow{margin-left:auto}.mnow .mimg{width:40px;height:40px;vertical-align:middle}
+.mgrid.lc{grid-template-columns:repeat(5,1fr);max-height:300px;overflow-y:auto;padding:2px}.mgrid.lc .mpick{min-height:60px;padding:3px}.mgrid.lc .mpick .mimg{width:100%;height:auto;max-width:64px;aspect-ratio:1;vertical-align:middle}.pcol .pm{display:block;font-size:30px;line-height:1.1}
 .sq2{font-weight:900;text-align:center;margin:12px 0 0;font-size:17px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .go{margin-top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-height:68px}
 .two .go small{font-size:13px;font-weight:800;opacity:.9;margin-top:2px}.go.sure{background:#4f9d69}.go.guess{background:#e8a33a}
@@ -99,6 +102,7 @@ a{color:#2f6fa3;font-weight:800}
 <body>
 <main id="app" aria-live="polite"><h1>🎉 Class Game</h1><p class="sub">Loading…</p></main>
 <div class="conn" id="conn">Reconnecting…</div>
+<script src="../assets/mascots.js"></script>
 <script src="../assets/cgnet.js"></script>
 <script>
 /* The phone side of the Class Game: join with the code on the screen, answer A–D, see your score.
@@ -107,10 +111,13 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const qs=new URLSearchParams(location.search);
 const S={net:null,code:(qs.get('g')||localStorage.getItem('cgp-code')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6),pub:null,me:null,ans:null,wag:null,unsub:[],tick:null,lastI:-1,lastPhase:''};
-const CG_M=['🦊','🐸','🐙','🦄','🐲','🐼','🦁','🐧','🐢','🦖','🦉','🐝','🦈','🐯','🐨','🦩','🧪','⚛️','🔬','🚀','⚡','🔥','💎','🌈'];
-let myM=(()=>{const v=localStorage.getItem('cgp-m');return v!=null&&+v<CG_M.length?+v:Math.floor(Math.random()*CG_M.length)})();
-const mGrid=label=>`<label class="f" style="margin-top:14px">${label}</label><div class="mgrid" role="radiogroup" aria-label="${label}">${CG_M.map((m,i)=>`<button type="button" class="mpick ${i===myM?'on':''}" data-m="${i}" role="radio" aria-checked="${i===myM}" aria-label="Mascot ${m}">${m}</button>`).join('')}</div>`;
-function wireM(){document.querySelectorAll('.mpick').forEach(b=>b.onclick=()=>{myM=+b.dataset.m;localStorage.setItem('cgp-m',myM);document.querySelectorAll('.mpick').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})})}
+/* CG_M, cgMI, cgML, cgMOk come from assets/mascots.js (24 emoji + 60 Lab Crew badges) */
+let myM=(()=>{const v=localStorage.getItem('cgp-m');return v!=null&&cgMOk(v)?+v:CG_M_EMOJI+Math.floor(Math.random()*(CG_M.length-CG_M_EMOJI))})();
+let mTab=myM<CG_M_EMOJI?'e':'lc';
+const mBtns=()=>CG_M.map((_,i)=>i).filter(i=>mTab==='e'?i<CG_M_EMOJI:i>=CG_M_EMOJI).map(i=>`<button type="button" class="mpick ${i===myM?'on':''}" data-m="${i}" role="radio" aria-checked="${i===myM}" aria-label="${esc(cgML(i))}">${cgMI(i)}</button>`).join('');
+const mGrid=label=>`<label class="f" style="margin-top:14px">${label}</label><div class="mtabs" role="tablist"><button type="button" class="mtab ${mTab==='lc'?'on':''}" data-t="lc" role="tab" aria-selected="${mTab==='lc'}">🧪 Lab Crew</button><button type="button" class="mtab ${mTab==='e'?'on':''}" data-t="e" role="tab" aria-selected="${mTab==='e'}">😀 Emoji</button><span class="mnow" aria-live="polite">${cgMI(myM)}</span></div><div class="mgrid ${mTab}" role="radiogroup" aria-label="${label}">${mBtns()}</div>`;
+function wireM(){document.querySelectorAll('.mtab').forEach(b=>b.onclick=()=>{mTab=b.dataset.t;document.querySelectorAll('.mtab').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});const g=document.querySelector('.mgrid');g.className='mgrid '+mTab;g.innerHTML=mBtns();wireM()});
+ document.querySelectorAll('.mpick').forEach(b=>b.onclick=()=>{myM=+b.dataset.m;localStorage.setItem('cgp-m',myM);const n=document.querySelector('.mnow');if(n)n.innerHTML=cgMI(myM);document.querySelectorAll('.mpick').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})})}
 const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 function screenCode(err){
@@ -130,9 +137,11 @@ async function join(){
  S.unsub.push(S.net.on(`games/${S.code}/pub`,pub=>{
   if(!pub){if(first){first=false;localStorage.removeItem('cgp-code');return screenCode(`No game with code ${S.code}. Check the screen and try again.`)}S.pub=null;return draw()}
   first=false;localStorage.setItem('cgp-code',S.code);S.pub=pub;draw()}));
- S.unsub.push(S.net.on(`games/${S.code}/players/${S.net.uid}`,me=>{S.me=me;draw()}));
+ S.unsub.push(S.net.on(`games/${S.code}/players/${S.net.uid}`,me=>{S.me=me;
+  /* back on a page that had already joined (reload, rejoin): mark this phone online again */
+  if(me&&me.name&&!S.onPath){S.onPath=`games/${S.code}/players/${S.net.uid}/on`;S.net.presence(S.onPath).catch(()=>{})}draw()}));
  S.unsub.push(S.net.on(`games/${S.code}/cut/${S.net.uid}`,c=>{S.cut=c;if(S.pub&&S.pub.phase==='q')draw()}));
- S.net.onConn(ok=>$('conn').classList.toggle('on',!ok));
+ S.net.onConn(ok=>{$('conn').classList.toggle('on',!ok);if(ok&&S.onPath)S.net.presence(S.onPath).catch(()=>{})});
 }
 
 const qk=p=>p.ik!=null?String(p.ik):String(p.i);
@@ -162,12 +171,12 @@ function watchAns(){if(S.ansUn)S.ansUn();const p=S.pub;S.ansUn=S.net.on(`games/$
 const teamish=()=>S.pub.mode==='team'||S.pub.mode==='mix';
 function myKey(){return teamish()?String(S.me.team):S.net.uid}
 function myTeam(){const p=S.pub;return teamish()&&p.teams?p.teams[S.me.team]:null}
-function head(extra=''){const p=S.pub,t=myTeam();return `<div class="top"><span class="pill">Q ${Math.min((p.i|0)+1,p.n)} / ${p.n}</span>${p.q&&p.q.dbl&&p.phase!=='board'?'<span class="pill dbl">⚡ Double</span>':''}${p.q&&p.q.wager&&p.phase!=='board'?'<span class="pill dbl">💰 Wager</span>':''}<span class="sp"></span>${extra}</div><p class="note" style="margin:0 0 8px;text-align:left">${t?`${t.m!=null&&CG_M[t.m]&&p.mode==='team'?CG_M[t.m]+' ':S.me.m!=null&&CG_M[S.me.m]?CG_M[S.me.m]+' ':''}Team <b style="color:${esc(t.color)}">${esc(t.name)}</b>${p.mode==='mix'&&S.me.name?` • <b>${esc(S.me.name)}</b>`:''}`:`${S.me.m!=null&&CG_M[S.me.m]?CG_M[S.me.m]+' ':''}<b>${esc(S.me.name)}</b>`}</p>`}
+function head(extra=''){const p=S.pub,t=myTeam();return `<div class="top"><span class="pill">Q ${Math.min((p.i|0)+1,p.n)} / ${p.n}</span>${p.q&&p.q.dbl&&p.phase!=='board'?'<span class="pill dbl">⚡ Double</span>':''}${p.q&&p.q.wager&&p.phase!=='board'?'<span class="pill dbl">💰 Wager</span>':''}<span class="sp"></span>${extra}</div><p class="note" style="margin:0 0 8px;text-align:left">${t?`${cgMOk(t.m)&&p.mode==='team'?cgMI(t.m)+' ':cgMOk(S.me.m)?cgMI(S.me.m)+' ':''}Team <b style="color:${esc(t.color)}">${esc(t.name)}</b>${p.mode==='mix'&&S.me.name?` • <b>${esc(S.me.name)}</b>`:''}`:`${cgMOk(S.me.m)?cgMI(S.me.m)+' ':''}<b>${esc(S.me.name)}</b>`}</p>`}
 
 function screenJoin(){const p=S.pub;
  if(p.mode==='team'||p.mode==='mix'){const mix=p.mode==='mix';
   $('app').innerHTML=`<h1>👥 Pick your team</h1><p class="sub">Game ${esc(S.code)}. ${mix?'Everyone answers on their own phone. Your team scores its share of right answers.':'Only one phone per team is needed. If teammates join too, the last answer sent counts for the team.'}</p>
-  <div class="teams">${(p.teams||[]).map((t,i)=>`<button class="team" data-i="${i}" style="--tc:${esc(t.color)}">${t.m!=null&&CG_M[t.m]?`<span class="tm">${CG_M[t.m]}</span>`:'<span class="dot"></span>'}${esc(t.name)}</button>`).join('')}</div>
+  <div class="teams">${(p.teams||[]).map((t,i)=>`<button class="team" data-i="${i}" style="--tc:${esc(t.color)}">${cgMOk(t.m)?`<span class="tm">${cgMI(t.m)}</span>`:'<span class="dot"></span>'}${esc(t.name)}</button>`).join('')}</div>
   <label class="f" for="nm" style="margin-top:14px">${mix?'Nickname (school-friendly)':'Your first name (optional)'}</label><input id="nm" type="text" maxlength="16" autocomplete="off" value="${esc(localStorage.getItem('cgp-name')||'')}">
   ${mGrid(mix?'Your mascot':'Pick a mascot for your team (optional)')}
   <button class="go" id="go" disabled>Join ▸</button>`;wireM();
@@ -182,7 +191,7 @@ function screenJoin(){const p=S.pub;
  const nm=$('nm');if(nm&&!nm.value)setTimeout(()=>nm.focus(),50);
 }
 async function enter(me){const path=`games/${S.code}/players/${S.net.uid}`;
- try{localStorage.setItem('cgp-m',myM);await S.net.update(path,{name:me.name,team:me.team,m:myM,t:CGNET.TS});S.net.presence(path+'/on')}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="err">That did not go through. Try again.</div>`)}}
+ try{localStorage.setItem('cgp-m',myM);await S.net.update(path,{name:me.name,team:me.team,m:myM,t:CGNET.TS});S.onPath=path+'/on';S.net.presence(S.onPath)}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="err">That did not go through. Try again.</div>`)}}
 
 function screenWait(icon,text){$('app').innerHTML=`${S.pub.phase==='lobby'?'':head()}<div class="big">${icon}</div><p class="msg">${esc(text)}</p>${myTeam()?`<p class="note">${S.pub.mode==='mix'?'You\'re on team':'Answering for team'} <b>${esc(myTeam().name)}</b>.</p>`:''}${S.pub.phase==='lobby'?`<p class="note">Wrong team or name? <a href="#" id="redo">Change it</a></p>`:''}`;
  if($('redo'))$('redo').onclick=e=>{e.preventDefault();S.net.update(`games/${S.code}/players/${S.net.uid}`,{name:null,team:null})}}
@@ -257,7 +266,7 @@ function screenEnd(){const p=S.pub,sc=(p.sc||{})[myKey()];const r=sc?sc[1]:0,top
  const order=top.length===3?[1,0,2]:top.map((x,i)=>i),H=['130px','100px','78px'],medal=['🥇','🥈','🥉'];
  const who=teamy?(t?`Team <b style="color:${esc(t.color)}">${esc(t.name)}</b>`:'Your team'):'You';
  $('app').innerHTML=`<h1>🏆 Game over!</h1>
- <div class="podium" aria-label="Top 3">${order.map(k=>{const x=top[k];if(!x)return '';const meTop=sc&&x[3]===r&&((teamy&&t&&x[0]===t.name)||(!teamy&&x[0]===S.me.name));return `<div class="pcol ${meTop?'me':''}" style="--tc:${esc(x[2]||'#5b9fd3')};--d:${k===0?0.9:k===1?0.5:0.2}s"><div class="pn">${x[4]!=null&&CG_M[x[4]]?`<span class="pm">${CG_M[x[4]]}</span>`:''}${esc(x[0])}</div><div class="ps">${Number(x[1]).toLocaleString()}</div><div class="pb" style="--h:${H[Math.min(2,(x[3]||k+1)-1)]}">${medal[(x[3]||k+1)-1]||medal[k]}</div></div>`}).join('')}</div>
+ <div class="podium" aria-label="Top 3">${order.map(k=>{const x=top[k];if(!x)return '';const meTop=sc&&x[3]===r&&((teamy&&t&&x[0]===t.name)||(!teamy&&x[0]===S.me.name));return `<div class="pcol ${meTop?'me':''}" style="--tc:${esc(x[2]||'#5b9fd3')};--d:${k===0?0.9:k===1?0.5:0.2}s"><div class="pn">${cgMOk(x[4])?`<span class="pm">${cgMI(x[4])}</span>`:''}${esc(x[0])}</div><div class="ps">${Number(x[1]).toLocaleString()}</div><div class="pb" style="--h:${H[Math.min(2,(x[3]||k+1)-1)]}">${medal[(x[3]||k+1)-1]||medal[k]}</div></div>`}).join('')}</div>
  ${sc?`<div class="finish ${r<=3?'top':''}"><div class="fr">${r<=3?medal[r-1]:'🎉'} ${who} finished <b>${r===1?'1st':r===2?'2nd':r===3?'3rd':'#'+r}</b> of ${p.nP||'?'}</div><div class="fs">Final score ${Number(sc[0]).toLocaleString()}${mine.length?` • You got <b>${nr} of ${mine.length}</b> right`:''}</div></div>`:''}`
  +practiceLinks(p,m);
  if(sc&&r<=3&&!S.partied){S.partied=1;party();vib([60,40,60,40,120])}}

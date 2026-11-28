@@ -209,7 +209,7 @@ Open **https://itsdrdan.github.io/finalexam/class/?course=3A** (any course works
 4. Press 👀 Reveal: the right answer and its explanation show. Tap the teams that got it (or press 1–9, 0 on the keyboard), then 🏅 Award points. If nobody got it, 🦹 Steal lets one team earn half points by explaining it.
 5. The scoreboard animates after each question; ↩ Undo fixes a mis-tap. The end screen has a podium, the toughest questions to review, and a 📱 QR code students scan to practice the same questions on their phones (⛶ makes it fill the screen).
 
-CHEM 3A also has 📄 presets for the printed 30-minute mock finals (Version 1 and Version 2): all 25 questions in the booklet's order with the same A–D letters, for going over the mock in class.
+Every course has 📄 presets for its printed mock exams (Version 1 and Version 2), with all the questions in the booklet's order and the same A–D letters, for going over a mock in class. The mocks are half of the real exam at the same pace: CHEM 3A 25 questions in 30 minutes; CHEM 3B an Organic Midterm and a Biochem Final, 25 in 30 each; CHEM 1A, 1B, 28A and 28B 35 questions in 55 minutes (the 28B mock is half first-term questions from the 28A bank, like the full-year final). Booklets, print copies and instructor keys are in each course's Resources folder on the teacher's computer, not in this repo; the build scripts are in CHEM 3A Resources/Mock ACS Final 30 min/build/.
 
 Keys: Space pause, Enter next step, 1–9 and 0 mark teams, F full screen. A clicker that sends Page Down or → also advances. The game in progress is saved on that computer, so a refresh or ✖ Exit keeps it (Resume on the setup screen). Class Game answers are not sent to the question statistics.
 
@@ -232,7 +232,7 @@ At the end, each phone shows **🎯 Practice the N you missed**: a personal prac
 
 ### Mascots and lobby music
 
-- **Mascots**: every team has a mascot emoji (🦊 🐸 🐙 …). On the setup page, tap a team's mascot to change it. With one phone per team, the phone that joins picks the team's mascot; with student phones, each student picks their own when joining. Mascots show on the team tiles, scoreboard, podium and phones.
+- **Mascots**: 60 **Lab Crew** badges (cute animals and lab gear, in assets/crew/) plus 24 emoji. On the setup page, tap a team's mascot to open the picker. With one phone per team, the phone that joins picks the team's mascot; with student phones, each student picks their own when joining. Mascots show on the team tiles, scoreboard, podium and phones.
 - **Lobby music**: an upbeat loop plays on the projector while students join and stops when the game starts. **🎵 Music on/off** in the lobby's top bar turns it off (remembered), and 🔊 mutes everything.
 
 ### Power-ups
@@ -266,6 +266,7 @@ On the setup screen, **How do students answer?** offers ✍️ Whiteboards (no p
 - At the reveal each choice shows how many picked it. Team phones mark the teams that got it right (each tile shows the team's letter); you can still tap a team to fix it, for example a team using a whiteboard. With student phones the projector shows "✅ 18 of 25 got it right" and the board shows the top 10; every phone shows its own score and rank.
 - Final Wager bets are made on the phones and capped automatically. At the end every phone shows a **podium** (top 3 rising in, ties share a medal, the phone's own spot outlined), then its own finish ("You finished 4th of 28 • You got 7 of 10 right"), with confetti for a top-3 finish, and a link to practice the same questions.
 - During the game, the **📱 Join: CODE** button in the top bar (or the **J** key) shows the QR code again for late arrivals; press it again, ✓ Back to the game, or Esc to close it. The clock keeps running behind it. A phone that drops out (dead battery, closed browser) goes straight back in by opening the same link on the same phone, with its score and locked answer kept.
+- **Auto-disconnect**: a projector or phone page goes offline by itself 12 hours after it connects (a "Reconnect" bar appears), and a tab left in the background for an hour goes offline until it is opened again. Forgotten tabs can't hold any of the free plan's 100 connections. A game in progress is never affected.
 - **Done** on the results screen deletes the game from the database. **Play again** keeps the same code, so nobody has to rejoin.
 - No accounts and no student records: phones sign in anonymously, and the only thing a student types is a nickname. Answers are readable only by the projector that runs the game.
 - Behind the scenes: a free Firebase project (finalboss-classgame, Spark plan, on the ItsDrDan Google account) with Anonymous sign-in and a Realtime Database. The security rules are in tools/firebase-rules.json; if they ever change, paste the file into Firebase console > Realtime Database > Rules and Publish. If the internet is down, switch the setup back to Whiteboards.
