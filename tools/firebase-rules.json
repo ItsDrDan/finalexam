@@ -72,6 +72,30 @@
             ".read": "auth != null && auth.uid === $uid"
           }
         },
+        "rq": {
+          ".read": "auth != null && data.parent().child('host').val() === auth.uid",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('host').exists()",
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          }
+        },
+        "rauth": {
+          ".read": "auth != null && data.parent().child('host').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "rp": {
+          ".read": "auth != null && data.parent().child('rauth').child(auth.uid).val() === true"
+        },
+        "cmd": {
+          ".read": "auth != null && data.parent().child('host').val() === auth.uid",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('rauth').child($uid).val() === true",
+            ".validate": "newData.hasChildren(['k', 't']) && newData.child('k').isString() && newData.child('k').val().length <= 40 && newData.child('t').val() === now"
+          }
+        },
         "$other": {
           ".validate": false
         }

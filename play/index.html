@@ -59,6 +59,9 @@ button{font:inherit;cursor:pointer}
 .pu.on{border-color:#d8e2ea;background:#fff;color:#5d6d79;font-size:14px;padding:6px 12px;min-height:0}.pun{color:#5d6d79;font-size:13px;font-weight:700}
 .opt.cut{opacity:.25;text-decoration:line-through;filter:grayscale(1)}
 .mgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.mpick{border:2px solid #e2e8ee;background:#fff;border-radius:12px;font-size:26px;min-height:48px;padding:0}.mpick.on{border-color:#263440;background:#eef6ff;box-shadow:0 0 0 3px #26344022}
+.pill.tbp{background:#263440;color:#ffd36b}.pill.ragep{background:#e0675a;color:#fff}
+.cheer.bdg small{font-size:14px;font-weight:700;opacity:.85}
+.bdgs .bdr{display:grid;grid-template-columns:34px auto 1fr;gap:8px;align-items:baseline;padding:4px 0;border-top:1px solid #eef2f5;font-size:17px}.bdgs .bdr span{font-size:24px}.bdgs .bdr small{color:#5d6d79;text-align:right}
 .team .tm{font-size:22px;flex:none}.team .tm .mimg{width:34px;height:34px;vertical-align:middle}
 .mimg{width:1.35em;height:1.35em;vertical-align:-.32em;border-radius:50%;object-fit:contain}.pcol .pm .mimg{width:52px;height:52px}
 .mtabs{display:flex;gap:6px;align-items:center;margin-bottom:6px}.mtab{border:2px solid #e2e8ee;background:#fff;border-radius:999px;font:inherit;font-weight:800;min-height:40px;padding:4px 12px}.mtab.on{border-color:#263440;background:#eef6ff}.mnow{margin-left:auto}.mnow .mimg{width:40px;height:40px;vertical-align:middle}
@@ -148,6 +151,7 @@ const qk=p=>p.ik!=null?String(p.ik):String(p.i);
 function draw(){const p=S.pub;clearInterval(S.tick);if(!p||p.phase!=='q'||qk(p)!==S.lastI||S.ans)closeAsk();
  if(!p){$('app').innerHTML=`<h1>👋 The game has ended</h1><p class="sub">Thanks for playing!</p><button class="go" id="again">Join another game</button>`;$('again').onclick=()=>{localStorage.removeItem('cgp-code');S.code='';screenCode()};return}
  if(!S.me||S.me.name==null){const k='join|'+p.mode+'|'+JSON.stringify(p.teams||'');if(S.key===k&&$('nm'))return;S.key=k;return screenJoin()}
+ checkBadges(p);
  /* redraw only when something this phone shows has changed, so typing a bet is never wiped */
  const mine=(p.sc||{})[p.mode==='team'?String(S.me.team):S.net.uid];
  const k=[p.phase,qk(p),p.paused,p.endsAt,p.right,JSON.stringify(mine),p.nP,S.me.team,S.me.name,p.phase==='q'?'':JSON.stringify(S.ans)].join('|');
@@ -157,6 +161,9 @@ function draw(){const p=S.pub;clearInterval(S.tick);if(!p||p.phase!=='q'||qk(p)!
  if(p.phase==='reveal'&&p.right!=null&&S.ans){const k='cgp-r-'+S.code,m=JSON.parse(localStorage.getItem(k)||'{}');if(!(p.i in m)){const ok=S.ans.a===p.right;m[p.i]=ok?1:0;localStorage.setItem(k,JSON.stringify(m));
   if(ok)setTimeout(()=>cheer(p,streakNow()),120);else vib(40)}}
  const ph=p.phase;
+ if(p.q&&p.q.tb&&(ph==='intro'||ph==='q'||ph==='up')){
+  if(!inTb())return screenWait('⚔️',`Tie-breaker for first place: ${(p.q.tbn||[]).join(' vs ')}. Watch the screen!`);
+  if(ph==='intro')return screenWait('⚔️','Sudden death! The first right answer wins.')}
  if(ph==='lobby')return screenWait('✅','You\'re in! Watch the classroom screen. The first question is coming.');
  if(ph==='intro')return screenWait(p.q&&p.q.dbl?'⚡':'👀',p.q&&p.q.dbl?'Double points! Get ready…':'Get ready…');
  if(ph==='q'||ph==='up'||ph==='reveal')return screenQ();
@@ -169,9 +176,10 @@ function draw(){const p=S.pub;clearInterval(S.tick);if(!p||p.phase!=='q'||qk(p)!
 function watchAns(){if(S.ansUn)S.ansUn();const p=S.pub;S.ansUn=S.net.on(`games/${S.code}/ans/${qk(p)}/${S.net.uid}`,a=>{S.ans=a;if(S.pub&&S.pub.phase!=='q')draw();else markSel()});
  if(S.wagUn)S.wagUn();S.wagUn=S.net.on(`games/${S.code}/wag/${S.net.uid}`,w=>{S.wag=w&&w.v!=null?w.v:null})}
 const teamish=()=>S.pub.mode==='team'||S.pub.mode==='mix';
+const inTb=()=>{const p=S.pub,t=p.q&&p.q.tb;return !!t&&t.includes(p.mode==='solo'?S.net.uid:String(S.me.team))};
 function myKey(){return teamish()?String(S.me.team):S.net.uid}
 function myTeam(){const p=S.pub;return teamish()&&p.teams?p.teams[S.me.team]:null}
-function head(extra=''){const p=S.pub,t=myTeam();return `<div class="top"><span class="pill">Q ${Math.min((p.i|0)+1,p.n)} / ${p.n}</span>${p.q&&p.q.dbl&&p.phase!=='board'?'<span class="pill dbl">⚡ Double</span>':''}${p.q&&p.q.wager&&p.phase!=='board'?'<span class="pill dbl">💰 Wager</span>':''}<span class="sp"></span>${extra}</div><p class="note" style="margin:0 0 8px;text-align:left">${t?`${cgMOk(t.m)&&p.mode==='team'?cgMI(t.m)+' ':cgMOk(S.me.m)?cgMI(S.me.m)+' ':''}Team <b style="color:${esc(t.color)}">${esc(t.name)}</b>${p.mode==='mix'&&S.me.name?` • <b>${esc(S.me.name)}</b>`:''}`:`${cgMOk(S.me.m)?cgMI(S.me.m)+' ':''}<b>${esc(S.me.name)}</b>`}</p>`}
+function head(extra=''){const p=S.pub,t=myTeam();return `<div class="top">${p.q&&p.q.tb?'<span class="pill tbp">⚔️ Tie-breaker</span>':`<span class="pill">Q ${Math.min((p.i|0)+1,p.n)} / ${p.n}</span>`}${p.q&&p.q.rage&&p.phase!=='board'?'<span class="pill ragep">👾 Boss rage</span>':''}${p.q&&p.q.dbl&&p.phase!=='board'?'<span class="pill dbl">⚡ Double</span>':''}${p.q&&p.q.wager&&p.phase!=='board'?'<span class="pill dbl">💰 Wager</span>':''}<span class="sp"></span>${extra}</div><p class="note" style="margin:0 0 8px;text-align:left">${t?`${cgMOk(t.m)&&p.mode==='team'?cgMI(t.m)+' ':cgMOk(S.me.m)?cgMI(S.me.m)+' ':''}Team <b style="color:${esc(t.color)}">${esc(t.name)}</b>${p.mode==='mix'&&S.me.name?` • <b>${esc(S.me.name)}</b>`:''}`:`${cgMOk(S.me.m)?cgMI(S.me.m)+' ':''}<b>${esc(S.me.name)}</b>`}</p>`}
 
 function screenJoin(){const p=S.pub;
  if(p.mode==='team'||p.mode==='mix'){const mix=p.mode==='mix';
@@ -198,7 +206,7 @@ function screenWait(icon,text){$('app').innerHTML=`${S.pub.phase==='lobby'?'':he
 
 function screenQ(){const p=S.pub,q=p.q||{},open=p.phase==='q',rev=p.phase==='reveal'&&p.right!=null;const mine=S.ans&&S.ans.a;
  const cTag=S.ans&&S.ans.c===1?' 😎 sure':S.ans&&S.ans.c===0?' 🤔 guessing':'';
- const st=open?(S.ans?`🔒 Locked in: <b>${'ABCD'[mine]}</b>${cTag}. Watch the screen.`:p.round===2?'🗳️ <b>Vote again!</b> Pick the answer you believe now.':'Tap your answer, then lock it in.'):rev?(S.ans?(mine===p.right?`✅ <b>Right!</b>${streakNow()>=3?` 🔥 ${streakNow()} in a row!`:''}`:`❌ Not this time. The answer is <b>${'ABCD'[p.right]}</b>.`):`⏰ No answer sent. The answer is <b>${'ABCD'[p.right]}</b>.`):(S.ans?`⏱️ Time! You answered <b>${'ABCD'[mine]}</b>. Watch the screen.`:'⏱️ Time is up. Watch the screen.');
+ const st=open?(S.ans?`🔒 Locked in: <b>${'ABCD'[mine]}</b>${cTag}. Watch the screen.`:p.round===2?'🗳️ <b>Vote again!</b> Pick the answer you believe now.':q.tb?'⚔️ <b>First right answer wins!</b> Tap, then lock it in.':'Tap your answer, then lock it in.'):rev?(S.ans?(mine===p.right?`✅ <b>Right!</b>${streakNow()>=3?` 🔥 ${streakNow()} in a row!`:''}`:`❌ Not this time. The answer is <b>${'ABCD'[p.right]}</b>.`):`⏰ No answer sent. The answer is <b>${'ABCD'[p.right]}</b>.`):(S.ans?`⏱️ Time! You answered <b>${'ABCD'[mine]}</b>. Watch the screen.`:'⏱️ Time is up. Watch the screen.');
  const tone=rev?(S.ans&&mine===p.right?'ok':'no'):'';
  $('app').innerHTML=head(open?`<span class="clock" id="clk"></span>`:'')+`<p class="stat ${tone}" id="st">${st}</p>`+
  (q.stem?`<details class="stem"${q.long?'':' open'}><summary>Question</summary><div>${q.stem}</div></details>`:'')+
@@ -221,7 +229,7 @@ function usePU(k){const p=S.pub;if(!p||p.phase!=='q'||S.ans)return;
  if(k==='dd'&&!confirm('🎲 Double Down on this question?\nRight: 2× points. Wrong: you lose the points instead.\nYou only get one per game.'))return;
  if(k==='dd'){S.dd=S.dd||{};S.dd[p.i]=1}vib(30);
  S.net.set(`games/${S.code}/pu/${S.net.uid}`,{i:String(p.i),k,t:CGNET.TS}).then(()=>{if(k==='5050'){const b=$('pu5050');if(b){b.disabled=true;b.textContent='✂️ Removing…'}}else draw()}).catch(()=>{})}
-function markSel(){const mine=S.ans&&S.ans.a;document.querySelectorAll('.opt').forEach(b=>{const on=S.ans&&+b.dataset.i===mine;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(S.ans&&S.pub.phase==='q')b.disabled=true});const st=$('st');if(st&&S.pub.phase==='q')st.innerHTML=S.ans?`🔒 Locked in: <b>${'ABCD'[mine]}</b>${S.ans.c===1?' 😎 sure':S.ans.c===0?' 🤔 guessing':''}. Watch the screen.`:S.pub.round===2?'🗳️ <b>Vote again!</b> Pick the answer you believe now.':'Tap your answer, then lock it in.'}
+function markSel(){const mine=S.ans&&S.ans.a;document.querySelectorAll('.opt').forEach(b=>{const on=S.ans&&+b.dataset.i===mine;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(S.ans&&S.pub.phase==='q')b.disabled=true});const st=$('st');if(st&&S.pub.phase==='q')st.innerHTML=S.ans?`🔒 Locked in: <b>${'ABCD'[mine]}</b>${S.ans.c===1?' 😎 sure':S.ans.c===0?' 🤔 guessing':''}. Watch the screen.`:S.pub.round===2?'🗳️ <b>Vote again!</b> Pick the answer you believe now.':(S.pub.q||{}).tb?'⚔️ <b>First right answer wins!</b> Tap, then lock it in.':'Tap your answer, then lock it in.'}
 /* confirm before sending: tap a choice, then lock it in (an answer cannot be changed once locked) */
 function ask(i){if(S.pub.phase!=='q'||S.ans)return;vib(15);closeAsk();const h=((S.pub.q||{}).opts||[])[i]||'',conf=!!(S.pub.q||{}).conf;
  document.querySelectorAll('.opt').forEach(b=>b.classList.toggle('pick',+b.dataset.i===i));
@@ -251,7 +259,8 @@ function screenDiscuss(){const p=S.pub,q=p.q||{},d=p.split,max=d?Math.max(1,...d
  <div class="opts">${(q.opts||[]).map((h,i)=>`<div class="opt ${S.ans&&i===mine?'on':''}"><span class="L">${'ABCD'[i]}</span><span>${h}</span></div>`).join('')}</div>`}
 function screenScore(){const p=S.pub,sc=(p.sc||{})[myKey()],d=sc?sc[2]:0;
  const tr=p.mode==='mix'&&p.tr&&p.tr[S.me.team],meRight=S.ans&&S.ans.a===p.right;
- const [ic,ms]=tr?(meRight?['🎉','Nice!']:d>0?['🙌','Your team picked you up!']:['💪','Next one!']):(d>0?['🎉','Nice!']:['💪','Next one!']);
+ const tb=p.q&&p.q.tb&&inTb();
+ const [ic,ms]=tb?(d>0?['🏆','You won the tie-breaker!']:meRight?['⚡','Right, but someone was faster!']:['⚔️','Not this time.']):tr?(meRight?['🎉','Nice!']:d>0?['🙌','Your team picked you up!']:['💪','Next one!']):(d>0?['🎉','Nice!']:['💪','Next one!']);
  $('app').innerHTML=head()+`<div class="big">${ic}</div><p class="msg">${ms}</p>${tr?`<p class="note" style="font-size:17px">${S.ans?(meRight?'✅ You got it.':'❌ You missed this one.'):'⏰ You did not answer.'} Your team: <b>${tr[0]} of ${tr[1]}</b> right.</p>`:''}${scoreLine()}<p class="note">Watch the screen for the next question.</p>`}
 function screenWager(){const p=S.pub,sc=(p.sc||{})[myKey()],score=sc?sc[0]:0,cap=Math.max(100,score);
  $('app').innerHTML=head()+`<h1>💰 Final Wager</h1><p class="sub">Bet points on the last question. Right wins the bet, wrong loses it. Your score never drops below 0.</p>
@@ -268,8 +277,14 @@ function screenEnd(){const p=S.pub,sc=(p.sc||{})[myKey()];const r=sc?sc[1]:0,top
  $('app').innerHTML=`<h1>🏆 Game over!</h1>
  <div class="podium" aria-label="Top 3">${order.map(k=>{const x=top[k];if(!x)return '';const meTop=sc&&x[3]===r&&((teamy&&t&&x[0]===t.name)||(!teamy&&x[0]===S.me.name));return `<div class="pcol ${meTop?'me':''}" style="--tc:${esc(x[2]||'#5b9fd3')};--d:${k===0?0.9:k===1?0.5:0.2}s"><div class="pn">${cgMOk(x[4])?`<span class="pm">${cgMI(x[4])}</span>`:''}${esc(x[0])}</div><div class="ps">${Number(x[1]).toLocaleString()}</div><div class="pb" style="--h:${H[Math.min(2,(x[3]||k+1)-1)]}">${medal[(x[3]||k+1)-1]||medal[k]}</div></div>`}).join('')}</div>
  ${sc?`<div class="finish ${r<=3?'top':''}"><div class="fr">${r<=3?medal[r-1]:'🎉'} ${who} finished <b>${r===1?'1st':r===2?'2nd':r===3?'3rd':'#'+r}</b> of ${p.nP||'?'}</div><div class="fs">Final score ${Number(sc[0]).toLocaleString()}${mine.length?` • You got <b>${nr} of ${mine.length}</b> right`:''}</div></div>`:''}`
- +practiceLinks(p,m);
+ +badgeList(p)+practiceLinks(p,m);
  if(sc&&r<=3&&!S.partied){S.partied=1;party();vib([60,40,60,40,120])}}
+/* badges (worked out on the classroom computer): keyed by this phone (student phones) or its team (team phones) */
+const BDG={fire:['🔥','On fire','5 right in a row'],sure:['😎','Called it','5 right answers marked sure'],ice:['🧊','Ice cold','right on a guess'],fast:['⚡','Quick draw','first right answer in the class'],clutch:['🎯','Clutch','right on the Final Wager'],perfect:['💯','Perfect game','every question right'],comeback:['🦸','Comeback','from last place to the top 3']};
+function myBadges(p){return ((p.bd||{})[p.mode==='team'?String(S.me.team):S.net.uid]||[]).filter(c=>BDG[c])}
+function checkBadges(p){if(!S.me||S.me.name==null)return;const k='cgp-b-'+S.code,seen=JSON.parse(localStorage.getItem(k)||'[]'),now=myBadges(p),fresh=now.filter(c=>!seen.includes(c));if(!fresh.length)return;
+ localStorage.setItem(k,JSON.stringify(now));fresh.forEach((c,i)=>setTimeout(()=>{const b=document.createElement('div');b.className='cheer big bdg';b.setAttribute('role','status');b.innerHTML=`<small>🏅 New badge</small><br>${BDG[c][0]} ${BDG[c][1]}`;document.body.appendChild(b);party(30,[BDG[c][0],'✨','⭐']);vib([30,40,30,40,90]);setTimeout(()=>b.remove(),2600)},1400+i*2800))}
+function badgeList(p){const b=myBadges(p);if(!b.length)return '';return `<div class="card bdgs"><div class="note" style="margin:0 0 6px;text-align:left;font-weight:800">🏅 ${p.mode==='team'?'Your team&#39;s':'Your'} badges</div>${b.map(c=>`<div class="bdr"><span>${BDG[c][0]}</span><b>${BDG[c][1]}</b><small>${BDG[c][2]}</small></div>`).join('')}</div>`}
 /* right answers in a row, counting back from the latest question this phone saw */
 function streakNow(){const m=JSON.parse(localStorage.getItem('cgp-r-'+S.code)||'{}'),ks=Object.keys(m).map(Number).sort((a,b)=>b-a);let n=0;for(const k of ks){if(m[k])n++;else break}return n}
 /* a right answer: confetti, a badge and a happy buzz. Bigger for Double Points and streaks; "Called it!" for sure-and-right */

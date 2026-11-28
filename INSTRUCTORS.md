@@ -243,6 +243,25 @@ With phones, **⚡ Power-ups** (on by default under Fun extras) gives each team 
 
 Power-ups must be used before the answer is locked in. The Firebase rules allow the two new paths (games/<code>/pu and /cut); tools/firebase-rules.json is the published copy.
 
+### 🎮 Teacher remote (run the game from your phone)
+
+Tap **🎮 Remote** in the top bar (or press **R**). A QR code appears: scan it with **your** phone. The classroom computer then shows "A phone wants to run this game" with **✓ Allow** and **✖ No**; tap Allow once. Your phone now has the same buttons as the screen (Start, Boards up / Stop the clock, Reveal, Award points, Next, Discuss & re-vote, Undo, Pause, +30 s), lets you tap the teams that got it, shows the question with its answer (**Hide** covers the answer) and the clock, and can show the join code or turn on Projector view.
+- It works with whiteboards too (it makes a small game record just for the remote) and with every phone mode.
+- A student who photographs the QR code gets nothing unless you tap Allow. A phone you decline stays declined for that game. **Disconnect remotes** (in the 🎮 Remote box) removes every remote; scan again to reconnect.
+- After a page reload or **Play again**, your phone reconnects without asking again. **Done** on the results screen deletes the remote's record.
+
+### ⚔️ Tie-breaker
+
+If two or more teams (or students) are tied for **first place** after the last question, the Next button becomes **⚔️ Tie-breaker!**: one sudden-death question (from the course bank, not in the game) for the tied teams only. Whiteboards: tap the **first** tied team to show the right answer. Phones: the first right answer wins automatically (other phones see "Tie-breaker for first place… watch the screen"). The winner gets **+50**. If nobody gets it, you can run another (up to 3); after that the tie stands. Tie-breakers do not count in the report, the badges or the Boss.
+
+### 🏅 Badges
+
+Students (phones) or teams (whiteboards, team phones) earn badges during the game: 🔥 **On fire** (5 right in a row), 😎 **Called it** (5 right answers marked sure), 🧊 **Ice cold** (right on a guess), ⚡ **Quick draw** (first right answer in the class), 🎯 **Clutch** (right on the Final Wager), 💯 **Perfect game** (every question right, 5+ questions) and 🦸 **Comeback** (last place after question 3 or later, then a top-3 finish; 4+ teams). New badges are announced on the scoreboard ("🔥 Ava: On fire") and pop up on that student's phone; the results screen lists every badge, and each phone shows its own. Badges are worked out again from the game record after every question, so **Undo** removes them too.
+
+### 👾 Boss rage
+
+With the Final Boss on, once the class knocks the Boss down to **25% HP or less**, it gets enraged: the screen turns red, every question left is **double points** (and does double damage to the Boss), and phones show 👾 Boss rage. It does not apply to the Final Wager or a tie-breaker, and it ends when the Boss is knocked out.
+
 ### Sure or guessing? (confidence tap)
 
 With phones, **😎 Sure or guessing?** (on by default under Fun extras) changes the lock-in popup to two buttons: **😎 I'm sure** and **🤔 I'm guessing**. The reveal shows "😎 Sure: 12 (9 right) • 🤔 Guessing: 8 (3 right)" and flags it when several students were **sure but wrong**: a misconception worth a minute. A student who was sure but wrong sees "You were sure on this one" on their phone. The teacher report adds a **⚠️ Sure but wrong** section (likely misconceptions first), a sure/guessing column for each question, and a "Sure but wrong" count for each student. Uncheck it to go back to a single Lock in button.
@@ -269,6 +288,7 @@ On the setup screen, **How do students answer?** offers ✍️ Whiteboards (no p
 - **Auto-disconnect**: a projector or phone page goes offline by itself 12 hours after it connects (a "Reconnect" bar appears), and a tab left in the background for an hour goes offline until it is opened again. Forgotten tabs can't hold any of the free plan's 100 connections. A game in progress is never affected.
 - **Done** on the results screen deletes the game from the database. **Play again** keeps the same code, so nobody has to rejoin.
 - No accounts and no student records: phones sign in anonymously, and the only thing a student types is a nickname. Answers are readable only by the projector that runs the game.
+- The remote uses four more paths (rq, rauth, rp, cmd under games/<code>), already in the published rules.
 - Behind the scenes: a free Firebase project (finalboss-classgame, Spark plan, on the ItsDrDan Google account) with Anonymous sign-in and a Realtime Database. The security rules are in tools/firebase-rules.json; if they ever change, paste the file into Firebase console > Realtime Database > Rules and Publish. If the internet is down, switch the setup back to Whiteboards.
 
 ## What's in it

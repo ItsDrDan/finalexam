@@ -1966,6 +1966,18 @@ fetchBanks([state.course]).then(()=>{buildModes();buildCourses();refs();renderJ(
 .cgmaspick .mp .mimg{width:44px;height:44px;vertical-align:middle}.cgmaspick .mp.on{border-color:#263440;box-shadow:0 0 0 3px #26344022}.cgmaspick .mp[disabled]{opacity:.3;cursor:default}
 .cgteams .dot{width:14px;height:14px;border-radius:50%;background:var(--tc);flex:none}
 .cgteams input{border:0;font:inherit;font-weight:800;width:100%;min-height:32px;background:transparent}
+#cg.rage{background:linear-gradient(135deg,#ffe9e5,#fff3f0 50%,#ffe2e2);box-shadow:inset 0 0 0 .3em #e0675a;animation:cgRage 1.4s ease-in-out infinite}
+@keyframes cgRage{50%{box-shadow:inset 0 0 0 .3em #e0675a,inset 0 0 2.2em #e0675a77}}
+@media (prefers-reduced-motion:reduce){#cg.rage{animation:none}}
+#cg .pill.ragep{background:#e0675a;color:#fff}#cg .pill.tbp{background:#263440;color:#ffd36b}
+#cg .banner.rageb{background:linear-gradient(90deg,#b8322a,#e0675a);color:#fff;text-align:center;white-space:normal;line-height:1.15}#cg .banner.rageb small{font-size:.45em;display:block}
+#cg .banner.tbb{background:linear-gradient(90deg,#263440,#4a3a6a);color:#ffd36b}
+#cg .bdgl{text-align:center;background:#fff8e6;border:2px solid #f2c35b;border-radius:14px;padding:.3em .8em;margin:.3em auto .5em;max-width:1100px;font-weight:700}
+#cg .bdge{background:#fff8e6;border:2px solid #f2c35b;border-radius:14px;padding:.5em .9em;margin:.6em auto;max-width:1100px}#cg .bdge>div{margin:.2em 0}#cg .bdge .bi{display:inline-block;width:1.6em}#cg .bdge small{color:#5d6d79}
+#cgRemAsks{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:10px;max-width:94vw}
+.cgremask{background:#fff;border:3px solid #263440;border-radius:18px;padding:14px 18px;box-shadow:0 20px 60px #0005;display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:94vw;font-size:18px}
+.cgremask span{color:#5d6d79}
+.cgremask button{border:0;border-radius:14px;font:inherit;font-weight:900;min-height:48px;padding:6px 18px;cursor:pointer;background:#eef2f5;color:#263440}.cgremask button[data-ok]{background:#4f9d69;color:#fff}
 .cgseason{border:2px solid #f2c35b;background:#fffaf0;border-radius:14px;padding:10px 12px;margin:8px 0}.ssr{display:grid;grid-template-columns:2em 1fr auto;gap:2px 8px;align-items:center;padding:4px 0;border-top:1px solid #f3e3bd}.ssr small{grid-column:2/4;color:#5d6d79}
 #cg .seasonl{text-align:center;background:#fffaf0;border:2px solid #f2c35b;border-radius:14px;padding:.35em .8em;margin:.5em auto 0;max-width:1100px;font-weight:800}#cg .seasonl small{color:#5d6d79;font-weight:700}
 .cgrm{margin:6px 0 4px}.cgrm .btn{width:100%}
@@ -2187,17 +2199,19 @@ function cgNew(mock){const cgPrev=cg.g;const s=cgSet(),c=state.course;let pool=m
  const n=ids.length,last=s.wager&&n>=5?n-1:-1;const dbl=[];if(s.dbl){const cand=shuf([...Array(n).keys()].filter(i=>i>0&&i!==last));dbl.push(...cand.slice(0,Math.max(1,Math.round(n/5))))}
  const teams=Array.from({length:s.teams},(_,i)=>({name:(s.names[i]||CG_NAMES[i]).trim()||CG_NAMES[i],color:CG_COLORS[i],m:(s.mas||[])[i]??i,score:0,streak:0,right:0}));
  cg.g={v:1,section:(s.section||'').trim(),course:c,topic:s.topic,ids,i:0,sec:s.sec,left:s.sec*1000,opts:{streak:s.streak,boss:s.boss,conf:s.conf!==false,pu:s.pu!==false&&!!s.how&&s.how!=='boards'},puUsed:{},ddNow:{},cutNow:{},dbl,wagerAt:last,wagers:{},teams,ords:mock&&ids.length===mock.ids.length?mock.ord:null,mock:mock?mock.name:null,phase:'intro',marks:[],steal:[],stealMode:false,hist:[],bossMax:Math.max(4,Math.round(n*s.teams*.6)),boss:0,per:[],order:shuf([0,1,2,3]),date:Date.now()};
- cg.g.boss=cg.g.bossMax;if(mock)cg.g.mockDef={id:mock.id,name:mock.name,ids:mock.ids,ord:mock.ord};if(s.how&&s.how!=='boards'&&window.CGNET&&CGNET.ready)cgNetNew(cg.g,s,cgPrev);J.modes.class=1;saveJ();cgSave();cgOpen()}
+ cg.g.boss=cg.g.bossMax;if(cgPrev&&cgPrev.rtok){cg.g.rtok=cgPrev.rtok;cg.g.rok=cgPrev.rok||{};if(!cg.g.net&&cgPrev.rcode&&!cgPrev.net)cg.g.rcode=cgPrev.rcode;else if(cgPrev.rcode&&!cgPrev.net)cgRemEnd(cgPrev)}if(mock)cg.g.mockDef={id:mock.id,name:mock.name,ids:mock.ids,ord:mock.ord};if(s.how&&s.how!=='boards'&&window.CGNET&&CGNET.ready)cgNetNew(cg.g,s,cgPrev);J.modes.class=1;saveJ();cgSave();cgOpen()}
 
 /* ---------- the projector view ---------- */
-function cgOpen(){const el=$('cg');el.classList.remove('hidden');document.body.classList.add('cgOn');document.body.style.overflow='hidden';if(cg.g&&cg.g.net&&window.cgNetAttach)cgNetAttach();cgDraw()}
+function cgOpen(){const el=$('cg');el.classList.remove('hidden');document.body.classList.add('cgOn');document.body.style.overflow='hidden';if(cg.g&&cg.g.net&&window.cgNetAttach)cgNetAttach();cgDraw();if(cg.g&&cg.g.rtok&&window.cgRemOn)cgRemOn()}
 function cgClose(){clearInterval(cg.tick);cgMusic.stop();if($('cgJoinOv'))$('cgJoinOv').remove();cgSave();$('cg').classList.add('hidden');$('cg').innerHTML='';document.body.classList.remove('cgOn');document.body.style.overflow='';classSetup()}
 const cgQ=()=>BYID[cg.g.ids[cg.g.i]];
-const cgIsDbl=()=>cg.g.dbl.includes(cg.g.i),cgIsWager=()=>cg.g.i===cg.g.wagerAt;
+/* double points: the picked questions, plus every question after the Boss gets enraged (v84; not the wager or a tie-breaker) */
+const cgIsTb=()=>!!(cg.g.tb&&cg.g.i===cg.g.tb.at&&cg.g.phase!=='end'),cgIsRage=()=>!!(cg.g.rage>0&&cg.g.i>=cg.g.rage&&cg.g.boss>0&&!cgIsTb()&&cg.g.i!==cg.g.wagerAt);
+const cgIsDbl=()=>!cgIsTb()&&(cg.g.dbl.includes(cg.g.i)||cgIsRage()),cgIsWager=()=>cg.g.i===cg.g.wagerAt;
 const cgMult=t=>cg.g.opts.streak&&t.streak>=3?1.5:1;
-function cgTop(extra=''){const g=cg.g,q=cgQ();return `<div class="top">${g.mock?`<span class="pill">${g.mockDef&&g.mockDef.id==='rematch'?'🔁':'📄'} ${esc(g.mock.replace('Mock Final ',''))}</span>`:''}<span class="pill">Q ${Math.min(g.i+1,g.ids.length)} / ${g.ids.length}</span>${q&&g.phase!=='end'&&g.phase!=='lobby'?`<span class="pill">${topicIcon(q.course,q.t)} ${esc(topicName(q.course,q.t))}</span>`:''}${q&&g.phase!=='end'&&g.phase!=='board'&&g.phase!=='lobby'?(cgIsWager()?'<span class="pill wag">💰 Final Wager</span>':`<span class="pill ${cgIsDbl()?'dbl':''}">${cgIsDbl()?'⚡ DOUBLE • 200 pts':'100 pts'}</span>`):''}${extra}<span class="sp"></span>
- ${g.net&&g.phase!=='lobby'?`<button class="tb" id="cgJoinBtn" title="Show the join code so students can join or rejoin (J)">📱 Join: ${g.net.code}</button>`:''}<button class="tb" id="cgMute" title="Sound on/off">${cg.muted?'🔇':'🔊'}</button><button class="tb ${cg.proj?'on':''}" id="cgFs" title="Projector view: big text, full screen (F)" aria-pressed="${cg.proj?'true':'false'}">🖥️ ${cg.proj?'Projector on':'Projector'}</button><button class="tb" id="cgX" title="Leave (the game is saved)">✖ Exit</button></div>`}
-function cgWireTop(){if($('cgJoinBtn'))$('cgJoinBtn').onclick=cgJoinPop;$('cgMute').onclick=()=>{cg.muted=!cg.muted;LS.set('-cgmute',cg.muted);$('cgMute').textContent=cg.muted?'🔇':'🔊';if(cg.muted)cgMusic.stop();else if(cg.g&&cg.g.phase==='lobby')cgMusic.start()};$('cgFs').onclick=cgFull;$('cgX').onclick=()=>{if(!cgX.arm){cgX.arm=1;$('cgX').textContent='Tap again';setTimeout(()=>{cgX.arm=0;if($('cgX'))$('cgX').textContent='✖ Exit'},3000);return}cgX.arm=0;cgClose()}}
+function cgTop(extra=''){const g=cg.g,q=cgQ();return `<div class="top">${g.mock?`<span class="pill">${g.mockDef&&g.mockDef.id==='rematch'?'🔁':'📄'} ${esc(g.mock.replace('Mock Final ',''))}</span>`:''}${cgIsTb()?`<span class="pill tbp">⚔️ Tie-breaker: ${g.tb.teams.map(i=>esc(g.teams[i].name)).join(' vs ')}</span>`:`<span class="pill">Q ${Math.min(g.i+1,g.ids.length-(g.tb?g.tb.n:0))} / ${g.ids.length-(g.tb?g.tb.n:0)}</span>`}${cgIsRage()&&g.phase!=='end'?'<span class="pill ragep">👾 Boss rage</span>':''}${q&&g.phase!=='end'&&g.phase!=='lobby'?`<span class="pill">${topicIcon(q.course,q.t)} ${esc(topicName(q.course,q.t))}</span>`:''}${q&&g.phase!=='end'&&g.phase!=='board'&&g.phase!=='lobby'?(cgIsWager()?'<span class="pill wag">💰 Final Wager</span>':(cgIsTb()?'<span class="pill tbp">First right answer wins</span>':`<span class="pill ${cgIsDbl()?'dbl':''}">${cgIsDbl()?'⚡ DOUBLE • 200 pts':'100 pts'}</span>`)):''}${extra}<span class="sp"></span>
+ ${g.net&&g.phase!=='lobby'?`<button class="tb" id="cgJoinBtn" title="Show the join code so students can join or rejoin (J)">📱 Join: ${g.net.code}</button>`:''}<button class="tb ${window.cgR&&cgR.n?'on':''}" id="cgRemBtn" title="Run the game from your phone (R)">🎮 Remote${window.cgR&&cgR.n?' ✓':''}</button><button class="tb" id="cgMute" title="Sound on/off">${cg.muted?'🔇':'🔊'}</button><button class="tb ${cg.proj?'on':''}" id="cgFs" title="Projector view: big text, full screen (F)" aria-pressed="${cg.proj?'true':'false'}">🖥️ ${cg.proj?'Projector on':'Projector'}</button><button class="tb" id="cgX" title="Leave (the game is saved)">✖ Exit</button></div>`}
+function cgWireTop(){if($('cgJoinBtn'))$('cgJoinBtn').onclick=cgJoinPop;if($('cgRemBtn'))$('cgRemBtn').onclick=cgRemPop;$('cgMute').onclick=()=>{cg.muted=!cg.muted;LS.set('-cgmute',cg.muted);$('cgMute').textContent=cg.muted?'🔇':'🔊';if(cg.muted)cgMusic.stop();else if(cg.g&&cg.g.phase==='lobby')cgMusic.start()};$('cgFs').onclick=cgFull;$('cgX').onclick=()=>{if(!cgX.arm){cgX.arm=1;$('cgX').textContent='Tap again';setTimeout(()=>{cgX.arm=0;if($('cgX'))$('cgX').textContent='✖ Exit'},3000);return}cgX.arm=0;cgClose()}}
 function cgX(){}
 function cgFull(){cgProj(!cg.proj);if(cg.g&&!$('cg').classList.contains('hidden')){const b=$('cgFs');if(b){b.classList.toggle('on',cg.proj);b.setAttribute('aria-pressed',cg.proj);b.textContent='🖥️ '+(cg.proj?'Projector on':'Projector')}}else if(state.mode==='class')classSetup()}
 /* Projector view: bigger text everywhere in the Class Game, plus full screen when the browser allows it.
@@ -2209,12 +2223,14 @@ function cgProj(on){cg.proj=!!on;LS.set('-cgproj',cg.proj);document.body.classLi
   if(!rq)tell();else if(p&&p.catch)p.catch(tell)}
  else if(!cg.proj&&fsEl){try{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}}}
 function cgQBody(reveal){const g=cg.g,q=cgQ();return `<div class="qtext">${qHTML(q)}</div><div class="opts">${g.order.map((k,i)=>`<div class="opt ${reveal?(k===0?'right':'dim'):''}"><span class="L">${'ABCD'[i]}</span><span>${optHTML(q,k)}</span>${reveal&&g.dist?`<span class="cnt" title="answers">${g.dist[i]}</span>`:''}</div>`).join('')}</div>`}
-function cgDraw(){const g=cg.g;clearInterval(cg.tick);if(!g)return;const el=$('cg');
+function cgDraw(){const g=cg.g;clearInterval(cg.tick);if(!g)return;const el=$('cg');el.classList.toggle('rage',g.phase!=='end'&&g.phase!=='lobby'&&cgIsRage());
  if(g.phase==='lobby')return cgDrawLobby();cgMusic.stop();
  if(g.phase==='intro'){ /* wager setup comes before the last question; double points flashes in */
   if(cgIsWager()&&!g.wagerSet){g.phase='wager';cgSave();return cgDraw()}
-  g.phase='q';g.left=g.sec*1000;g.round=1;g.ddNow={};g.cutNow={};g.r1=null;g.order=g.ords?g.ords[g.i].slice():shuf([0,1,2,3]);g.marks=[];g.tl=null;g.dist=null;g.whyI=null;g.frac=null;g.mem=null;g.rc=null;g.pa=null;g.tcf=null;g.conf=null;g.steal=[];g.stealMode=false;cgSave();
-  if(cgIsDbl()){cgDrawQ();el.insertAdjacentHTML('beforeend','<div class="banner dbl fade">⚡ DOUBLE POINTS! ⚡</div>');cgSfx.dbl();confetti(40)}else cgDrawQ();return}
+  g.phase='q';g.left=g.sec*1000;g.round=1;g.ddNow={};g.cutNow={};g.r1=null;g.order=g.ords?g.ords[g.i].slice():shuf([0,1,2,3]);g.marks=[];g.tl=null;g.dist=null;g.whyI=null;g.frac=null;g.mem=null;g.rc=null;g.pa=null;g.tcf=null;g.conf=null;g.fast=null;g.steal=[];g.stealMode=false;cgSave();
+  if(cgIsTb()){cgDrawQ();el.insertAdjacentHTML('beforeend','<div class="banner tbb fade">⚔️ SUDDEN DEATH! ⚔️</div>');cgSfx.dbl()}
+  else if(cgIsRage()&&!g.dbl.includes(g.i)){cgDrawQ();el.insertAdjacentHTML('beforeend','<div class="banner rageb fade">👾 BOSS RAGE • DOUBLE!</div>');cgSfx.buzz()}
+  else if(cgIsDbl()){cgDrawQ();el.insertAdjacentHTML('beforeend','<div class="banner dbl fade">⚡ DOUBLE POINTS! ⚡</div>');cgSfx.dbl();confetti(40)}else cgDrawQ();return}
  if(g.phase==='q')return cgDrawQ();
  if(g.phase==='up')return cgDrawUp();
  if(g.phase==='discuss')return cgDrawDiscuss();
@@ -2234,7 +2250,7 @@ function cgDrawQ(){const g=cg.g;
   if(s!==lastS){lastS=s;if(s<=5&&s>0)cgSfx.tick();if(s%5===0)cgSave()}if(g.left<=0)cgBoardsUp()},200)}
 function cgPause(){const g=cg.g;if(g.phase!=='q')return;g.paused=!g.paused;cgSave();cgDrawQ()}
 function cgBoardsUp(){const g=cg.g;clearInterval(cg.tick);g.left=Math.max(0,g.left);g.paused=false;g.phase='up';cgSave();cgSfx.buzz();cgDrawUp()}
-function cgDrawUp(){const g=cg.g,canRe=g.round!==2&&!cgIsWager();
+function cgDrawUp(){const g=cg.g,canRe=g.round!==2&&!cgIsWager()&&!cgIsTb();
  $('cg').innerHTML=cgTop()+`<div class="body">${cgQBody(false)}</div><div class="bar">${canRe?`<button class="big gold" id="cgDisc" title="Show how the class voted, let teams talk, then vote again">🗣️ Discuss &amp; re-vote</button>`:''}<button class="big blue" id="cgRev">👀 Reveal the answer</button></div><div class="banner">${g.net?'⏱️ TIME\'S UP!':'✋ BOARDS UP!'}</div>`;
  cgWireTop();fitSvgText&&fitSvgText($('cg'));$('cgRev').onclick=cgReveal;if($('cgDisc'))$('cgDisc').onclick=cgDiscuss}
 /* Discuss & re-vote (peer instruction): show the class split without the answer, teams talk, then a second, shorter vote.
@@ -2264,9 +2280,9 @@ function cgReveal(){if(cg.g.net)cgNetMark();cg.g.phase='reveal';cgSave();cgSfx.d
 function cgPts(t){const g=cg.g;if(cgIsWager())return +(g.wagers[g.teams.indexOf(t)]||0);return Math.round((cgIsDbl()?200:100)*cgMult(t))}
 function cgDrawReveal(){const g=cg.g,q=cgQ(),wag=cgIsWager();
  $('cg').innerHTML=cgTop()+`<div class="body rev">${cgQBody(true)}<div class="why">✅ <b>${optHTML(q,0)}</b><br>${q.w}</div>${cgShiftLine()}${cgConfLine()}${cgWhyNot()}
-  ${g.net&&g.net.how==='solo'?cgSoloRev():`<p class="cgnote" style="margin-top:.8em">${g.frac?`✅ <b>${g.rc.reduce((a,b)=>a+b,0)} of ${g.mem.reduce((a,b)=>a+b,0)}</b> students got it right. Each team scores its share (3 of 4 right = 75 points)`:g.stealMode?'🦹 <b>Steal:</b> tap the team that explains the answer best. A steal earns half points.':(g.net?'Phones marked the teams that got it right. Tap a team to change it':'Tap every team whose board shows the right letter')+(wag?' (wrong boards lose their wager).':'.')}</p>
+  ${cgIsTb()?cgTbRev():g.net&&g.net.how==='solo'?cgSoloRev():`<p class="cgnote" style="margin-top:.8em">${g.frac?`✅ <b>${g.rc.reduce((a,b)=>a+b,0)} of ${g.mem.reduce((a,b)=>a+b,0)}</b> students got it right. Each team scores its share (3 of 4 right = 75 points)`:g.stealMode?'🦹 <b>Steal:</b> tap the team that explains the answer best. A steal earns half points.':(g.net?'Phones marked the teams that got it right. Tap a team to change it':'Tap every team whose board shows the right letter')+(wag?' (wrong boards lose their wager).':'.')}</p>
   <div class="tiles">${g.teams.map((t,i)=>{const on=g.stealMode?g.steal.includes(i):g.marks.includes(i);const m=!wag&&!g.stealMode&&cgMult(t)>1?' 🔥':'';return `<button class="tile ${g.stealMode?'steal':''} ${on?'on':''}" data-i="${i}" style="--tc:${t.color}" aria-pressed="${on}"><span class="n">${(i+1)%10}</span>${cgTN(t)}${m}${g.tl&&g.tl[i]!=null?`<span class="tla">${'ABCD'[g.tl[i]]}</span>`:''}${g.frac?`<span class="tla">${g.rc[i]}/${g.mem[i]}</span>`:''}${g.ddNow&&g.ddNow[String(i)]&&g.net&&g.net.how==='team'?' 🎲':''}<span class="chk">${on?'✓':''}</span></button>`}).join('')}</div>`}</div>
-  <div class="bar">${!wag&&!(g.net&&(g.net.how==='solo'||g.net.how==='mix'))?`<button class="big plain" id="cgAll">✓ Everyone</button>`:''}${!wag&&!g.marks.length&&!(g.net&&(g.net.how==='solo'||g.net.how==='mix'))?`<button class="big gold" id="cgSteal">${g.stealMode?'↩ No steal':'🦹 Nobody? Steal!'}</button>`:''}<button class="big green" id="cgAward">🏅 Award points</button></div>`;
+  <div class="bar">${!wag&&!cgIsTb()&&!(g.net&&(g.net.how==='solo'||g.net.how==='mix'))?`<button class="big plain" id="cgAll">✓ Everyone</button>`:''}${!wag&&!cgIsTb()&&!g.marks.length&&!(g.net&&(g.net.how==='solo'||g.net.how==='mix'))?`<button class="big gold" id="cgSteal">${g.stealMode?'↩ No steal':'🦹 Nobody? Steal!'}</button>`:''}<button class="big green" id="cgAward">🏅 Award points</button></div>`;
  cgWireTop();fitSvgText&&fitSvgText($('cg'));
  if(!g.frac)$('cg').querySelectorAll('.tile').forEach(b=>b.onclick=()=>cgMark(+b.dataset.i));
  if($('cgAll'))$('cgAll').onclick=()=>{g.stealMode=false;g.steal=[];g.marks=g.marks.length===g.teams.length?[]:g.teams.map((_,i)=>i);cgSave();cgDrawReveal()};
@@ -2279,9 +2295,10 @@ function cgWhyNot(){const g=cg.g,q=cgQ();if(!q||!q.x)return '';const right=g.ord
  const L=[0,1,2,3].filter(i=>i!==right&&q.x[g.order[i]]);if(!L.length)return '';
  const auto=g.whyI==null&&pick!=null;
  return `<div class="whynot"><div class="wnrow"><span class="wnl">🤔</span>${L.map(i=>`<button class="tb wn ${i===pick?'on':''}" data-i="${i}" aria-pressed="${i===pick}">Why not ${'ABCD'[i]}?${g.dist?` <small>${g.dist[i]} picked</small>`:''}</button>`).join('')}</div>${pick!=null?`<div class="wnbox">${auto?'<span class="wntag">Most common wrong answer</span> ':''}<b>Why not ${'ABCD'[pick]}?</b> ${q.x[g.order[pick]]}</div>`:''}</div>`}
-function cgMark(i){const g=cg.g;if(g.phase!=='reveal'||i>=g.teams.length)return;const a=g.stealMode?g.steal:g.marks;const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);cgSave();cgDrawReveal()}
-function cgAward(){const g=cg.g,wag=cgIsWager();g.hist.push(JSON.stringify({teams:g.teams,boss:g.boss,per:g.per,rep:g.rep||[],marks:g.marks,steal:g.steal,stealMode:g.stealMode}));
- (g.rep=g.rep||[]).push({id:g.ids[g.i],order:g.order.slice(),dist:g.dist||null,tl:g.tl?g.tl.slice():null,cf:g.tcf?g.tcf.slice():null,pa:g.pa||null,frac:g.frac?g.frac.slice():null,mem:g.mem?g.mem.slice():null,rc:g.rc?g.rc.slice():null,conf:g.conf||null,r1:g.r1&&g.r1.pct!=null?g.r1:null,marks:g.marks.slice(),steal:g.stealMode?g.steal.slice():[],n:g.teams.length,dbl:!!cgIsDbl(),wag:!!wag});
+function cgMark(i){const g=cg.g;if(g.phase!=='reveal'||i>=g.teams.length)return;if(cgIsTb()){if(!g.tb.teams.includes(i))return;g.marks=g.marks[0]===i?[]:[i];cgSave();return cgDrawReveal()}const a=g.stealMode?g.steal:g.marks;const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);cgSave();cgDrawReveal()}
+function cgAward(){const g=cg.g,wag=cgIsWager();g.hist.push(JSON.stringify({teams:g.teams,boss:g.boss,per:g.per,rep:g.rep||[],marks:g.marks,steal:g.steal,stealMode:g.stealMode,rage:g.rage||0}));
+ if(cgIsTb()){g.delta=g.teams.map(()=>0);g.hitNow=0;g.bNew=[];g.tb.win=g.marks.length===1?g.marks[0]:null;if(g.tb.win!=null){g.teams[g.tb.win].score+=50;g.delta[g.tb.win]=50;cgSfx.win();confetti(60)}g.phase='board';cgSave();return cgDrawBoard(true)}
+ (g.rep=g.rep||[]).push({id:g.ids[g.i],fast:g.fast??null,order:g.order.slice(),dist:g.dist||null,tl:g.tl?g.tl.slice():null,cf:g.tcf?g.tcf.slice():null,pa:g.pa||null,frac:g.frac?g.frac.slice():null,mem:g.mem?g.mem.slice():null,rc:g.rc?g.rc.slice():null,conf:g.conf||null,r1:g.r1&&g.r1.pct!=null?g.r1:null,marks:g.marks.slice(),steal:g.stealMode?g.steal.slice():[],n:g.teams.length,dbl:!!cgIsDbl(),wag:!!wag});
  g.delta=g.teams.map(()=>0);let hits=0;
  g.teams.forEach((t,i)=>{const ok=g.marks.includes(i),st=g.stealMode&&g.steal.includes(i);
   if(g.frac&&!wag){const p=Math.round((cgIsDbl()?200:100)*(g.frac[i]||0)*cgMult(t));g.delta[i]=p;t.score+=p;if(ok){t.right++;t.streak++;hits++}else t.streak=0;return}
@@ -2292,22 +2309,29 @@ function cgAward(){const g=cg.g,wag=cgIsWager();g.hist.push(JSON.stringify({team
   else{if(wag){const p=Math.min(+(g.wagers[i]||0),Math.max(0,t.score));g.delta[i]=-p;t.score-=p}t.streak=0}});
  g.per.push([g.ids[g.i],g.marks.length]);
  g.hitNow=0;if(g.opts.boss){const d=hits*(cgIsDbl()?2:1);g.hitNow=Math.min(g.boss,d);g.boss=Math.max(0,g.boss-d)}
+ /* Boss rage: at 25% HP or less, every question after this one is double points */
+ g.rageNew=0;if(g.opts.boss&&!(g.rage>0)&&g.boss>0&&g.boss<=g.bossMax*.25&&g.i<g.ids.length-1){g.rage=g.i+1;g.rageNew=1}
+ /* ranks after this question (for the Comeback badge) and any badges just earned */
+ g.rep[g.rep.length-1].rk=g.teams.map(t=>1+g.teams.filter(u=>u.score>t.score).length);
+ {const before=g.bdg||{};g.bdg=cgBadgeCalc(g,false);g.bNew=cgBadgeDiff(before,g.bdg)}
  g.phase='board';cgSave();if(hits)cgSfx.ding();if(g.hitNow)setTimeout(cgSfx.hit,500);cgDrawBoard(true)}
 function cgBossHTML(){const g=cg.g;if(!g.opts.boss)return '';const f=g.boss/g.bossMax;return `<div class="bossrow"><div class="fbInst" id="cgBoss" data-face="${g.boss<=0?'ko':f<=.3?'low':'n'}">${fbSVG('C',(g.date>>3)%VESSELS.length)}</div><div style="flex:1"><div style="display:flex;justify-content:space-between;font-weight:900"><span>👾 The Final Boss</span><span>${g.boss<=0?'K.O.! 🏆':`HP ${g.boss} / ${g.bossMax}`}</span></div><div class="bhp"><div class="bhpf" id="cgBhp" style="width:${(Math.min(1,(g.boss+(g.hitNow||0))/g.bossMax)*100).toFixed(1)}%"></div></div><div class="cgnote" style="text-align:left">Every right board hits the Boss${g.hitNow?` • <b>−${g.hitNow} this round</b>`:''}</div></div></div>`}
 function cgBossAnim(){const g=cg.g,b=$('cgBhp'),m=$('cgBoss');if(!b)return;const hp=m&&m.querySelector('.fbHp');const f=Math.max(0,g.boss/g.bossMax);if(hp)hp.setAttribute('width',(63*f).toFixed(1));
  requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.width=(f*100).toFixed(1)+'%'}));if(g.hitNow&&m&&g.boss>0){m.dataset.face='hit';const d=m.querySelector('.fbDmg');if(d)d.textContent='-'+g.hitNow;m.classList.add('fb-dmg','fb-hit');setTimeout(()=>{m.classList.remove('fb-dmg','fb-hit');m.dataset.face=f<=.3?'low':'n'},900)}}
 function cgRanked(){return cg.g.teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.score-a.t.score||a.i-b.i)}
-function cgDrawBoard(fresh){const g=cg.g,lastQ=g.i>=g.ids.length-1,max=Math.max(100,...g.teams.map(t=>t.score));const nxt=lastQ?'🏆 Final results':(g.i+1===g.wagerAt?'💰 Final Wager ▸':'Next question ▸');
+function cgDrawBoard(fresh){const g=cg.g,lastQ=g.i>=g.ids.length-1,max=Math.max(100,...g.teams.map(t=>t.score));const tbNext=lastQ&&cgTbTied()&&!(g.tb&&g.tb.n>=3)&&cgTbPick();const nxt=lastQ?(tbNext?'⚔️ Tie-breaker! ▸':'🏆 Final results'):(g.i+1===g.wagerAt?'💰 Final Wager ▸':'Next question ▸');
+ $('cg').classList.toggle('rage',g.rage>0&&g.boss>0&&g.i+1>=g.rage&&!lastQ&&!cgIsTb());
  const solo=g.net&&g.net.how==='solo';const rows=cgRanked().slice(0,solo?10:99).map(({t,i},r)=>{const d=fresh&&g.delta?g.delta[i]:0;const before=t.score-d;return `<div class="brow" style="--tc:${t.color}"><span class="rk">${['🥇','🥈','🥉'][r]||r+1}</span><span class="nm">${cgTN(t)}${cgMult(t)>1?' <span class="flame">🔥×1.5</span>':''}</span><span class="track"><span class="fill" data-w="${Math.max(0,t.score)/max*100}" style="width:${Math.max(0,fresh?before:t.score)/max*100}%"></span>${d?`<span class="dl ${d<0?'neg':''}">${d>0?'+':''}${d}</span>`:''}</span><span class="sc">${t.score.toLocaleString()}</span></div>`}).join('');
  const nR=g.per.length?g.per[g.per.length-1][1]:0;
- $('cg').innerHTML=cgTop()+`<div class="body"><div class="h1">📊 Scoreboard</div><p class="sub">${nR} of ${g.teams.length} ${solo?'players':'teams'} got question ${g.i+1}${g.stealMode&&g.steal.length?' • 🦹 a steal!':''}</p><div class="board">${rows}</div>${solo&&g.teams.length>10?`<p class="cgnote">…and ${g.teams.length-10} more. Everyone sees their own score and rank on their phone.</p>`:''}${cgBossHTML()}</div>
+ $('cg').innerHTML=cgTop()+`<div class="body"><div class="h1">📊 Scoreboard</div><p class="sub">${cgIsTb()?(g.tb.win!=null?`⚔️ <b>${esc(g.teams[g.tb.win].name)}</b> wins the tie-breaker (+50)!`:'⚔️ Nobody got the tie-breaker.'):`${nR} of ${g.teams.length} ${solo?'players':'teams'} got question ${g.i+1}${g.stealMode&&g.steal.length?' • 🦹 a steal!':''}`}</p>${cgBadgeLine(g.bNew)}<div class="board">${rows}</div>${solo&&g.teams.length>10?`<p class="cgnote">…and ${g.teams.length-10} more. Everyone sees their own score and rank on their phone.</p>`:''}${cgBossHTML()}</div>
   <div class="bar"><button class="big plain" id="cgUndo">↩ Undo this round</button><button class="big blue" id="cgNext">${nxt}</button></div>`;
  cgWireTop();
  if(fresh){requestAnimationFrame(()=>requestAnimationFrame(()=>$('cg').querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')))}
  if(fresh)cgBossAnim();else{const b=$('cgBhp');if(b)b.style.width=(g.boss/g.bossMax*100).toFixed(1)+'%'}
+ if(fresh&&g.rageNew){setTimeout(()=>{$('cg').insertAdjacentHTML('beforeend','<div class="banner rageb fade">👾 THE BOSS IS ENRAGED!<br><small>Every question left is DOUBLE POINTS</small></div>');cgSfx.buzz();g.rageNew=0;cgSave()},900)}
  if(fresh&&g.opts.boss&&g.boss<=0&&g.hitNow){setTimeout(()=>{$('cg').insertAdjacentHTML('beforeend','<div class="banner dbl fade">👾 BOSS K.O.!</div>');cgSfx.win();confetti(80)},700)}
- $('cgUndo').onclick=()=>{const h=JSON.parse(g.hist.pop()||'null');if(!h)return;Object.assign(g,{teams:h.teams,boss:h.boss,per:h.per,rep:h.rep,marks:h.marks,steal:h.steal,stealMode:h.stealMode,phase:'reveal'});cgSave();cgDrawReveal()};
- $('cgNext').onclick=()=>{g.delta=null;g.hitNow=0;if(lastQ){g.phase='end';cgSave();cgSfx.win();return cgDrawEnd()}g.i++;g.phase='intro';cgDraw()}}
+ $('cgUndo').onclick=()=>{const h=JSON.parse(g.hist.pop()||'null');if(!h)return;Object.assign(g,{teams:h.teams,boss:h.boss,per:h.per,rep:h.rep,marks:h.marks,steal:h.steal,stealMode:h.stealMode,rage:h.rage||0,rageNew:0,bNew:[],phase:'reveal'});if(g.tb)g.tb.win=null;g.bdg=cgBadgeCalc(g,false);cgSave();cgDrawReveal()};
+ $('cgNext').onclick=()=>{g.delta=null;g.hitNow=0;g.bNew=[];if(lastQ){if(tbNext&&cgTbStart(tbNext))return;{const before=g.bdg||{};g.bdg=cgBadgeCalc(g,true);g.bEnd=cgBadgeDiff(before,g.bdg)}g.phase='end';cgSave();cgSfx.win();return cgDrawEnd()}g.i++;g.phase='intro';cgDraw()}}
 function cgDrawWager(){const g=cg.g;if(g.net&&g.net.how==='solo')return cgDrawWagerSolo();
  $('cg').innerHTML=cgTop()+`<div class="body"><div class="h1">💰 Final Wager</div><p class="sub">The last question is coming. Each team writes a bet on its board: right <b>wins</b> it, wrong <b>loses</b> it.<br>Bet anything from 0 up to your score (teams at 100 or less can bet up to 100; a score never drops below 0).</p>
   <div class="wagg">${g.teams.map((t,i)=>{const cap=Math.max(100,t.score);return `<label style="--tc:${t.color}">${cgTN(t)}<small>score ${t.score.toLocaleString()} • max bet ${cap.toLocaleString()}</small><input type="number" inputmode="numeric" min="0" max="${cap}" step="10" data-i="${i}" value="${g.wagers[i]??''}" placeholder="0"></label>`}).join('')}</div></div>
@@ -2325,13 +2349,14 @@ function cgDrawEnd(){const g=cg.g,R=cgRanked(),top=R.slice(0,3),N=g.per.length,r
  $('cg').innerHTML=cgTop()+`<div class="body"><div class="h1">🏆 ${esc(R[0].t.name)} win${R[0].t.name.endsWith('s')?'':'s'}!</div><p class="sub">Class average ${pct}% right • ${N} questions • ${g.teams.length} ${g.net&&g.net.how==='solo'?'players':'teams'}</p><div id="cgSeasonEnd"></div>
   <div class="podium">${order.map(x=>{const r=R.indexOf(x);return `<div class="pod" style="--tc:${x.t.color}"><div>${cgTN(x.t)}</div><div style="color:#5d6d79">${x.t.score.toLocaleString()}</div><div class="blk" style="height:${H[r]}">${['🥇','🥈','🥉'][r]}</div></div>`}).join('')}</div>
   <div class="board">${R.slice(3,g.net&&g.net.how==='solo'?10:99).map(({t},r)=>`<div class="brow" style="--tc:${t.color}"><span class="rk">${r+4}</span><span class="nm">${cgTN(t)}</span><span class="track"><span class="fill" style="width:${Math.max(0,t.score)/Math.max(100,R[0].t.score)*100}%"></span></span><span class="sc">${t.score.toLocaleString()}</span></div>`).join('')}</div>
+  ${cgBadgeEnd(g)}
   ${g.opts.boss?`<p class="h1" style="font-size:1.4em">${g.boss<=0?'👾 The class knocked out the Final Boss! 🎉':`👾 The Boss survived with ${g.boss} HP. Rematch?`}</p>`:''}
   <div class="cgqr" id="cgQrBox"><div class="qrb" id="cgQr" role="img" aria-label="QR code to practice these questions"></div><div><b>📱 Practice these ${N} questions on your phone</b><br>Scan the code: the same questions, with hints and step-by-step explanations.<div class="u">${esc(cgSetURL(g))}</div><button class="tb" id="cgQrBig" style="margin-top:.4em">⛶ Make the code bigger</button></div></div>
   ${hard.length?`<p style="font-weight:900;text-align:center;margin:.6em 0 .2em">🔍 The toughest questions (review these)</p>`+hard.map(x=>`<details class="rev"><summary>${x.n} of ${g.teams.length} teams • ${esc(topicName(x.q.course,x.q.t))}</summary><div><p>${qHTML(x.q)}</p><p class="correct">✔ ${optHTML(x.q,0)}</p><p>${x.q.w}</p></div></details>`).join(''):''}</div>
   <div class="bar"><button class="big" id="cgAgain">🔁 Play again (same teams)</button><button class="big blue" id="cgRepBtn">📊 Teacher report</button><button class="big plain" id="cgDone">Done</button></div>`;
  cgWireTop();confetti(120);cgQR($('cgQr'),cgSetURL(g));$('cgQrBig').onclick=()=>{const b=$('cgQrBox');b.classList.toggle('zoom');$('cgQrBig').textContent=b.classList.contains('zoom')?'✖ Back to results':'⛶ Make the code bigger'};
  try{LS.set('-cglast',JSON.parse(JSON.stringify(g,(k,v)=>k==='hist'?undefined:v)))}catch(e){}cgSheetSend(g);cgSeasonAdd(g);{const el=$('cgSeasonEnd');if(el)el.innerHTML=cgSeasonLine(g.course,g.section,g)}$('cgRepBtn').onclick=()=>cgReport(g);
- $('cgAgain').onclick=()=>{cgNew(g.mockDef||(g.mock?(CG_MOCKS[g.course]||[]).find(m=>m.name===g.mock):undefined))};$('cgDone').onclick=()=>{if(g.net)cgNetEnd(g);cg.g=null;cgSave();cgClose()}}
+ $('cgAgain').onclick=()=>{cgNew(g.mockDef||(g.mock?(CG_MOCKS[g.course]||[]).find(m=>m.name===g.mock):undefined))};$('cgDone').onclick=()=>{if(g.net)cgNetEnd(g);cgRemEnd(g);cg.g=null;cgSave();cgClose()}}
 /* projector auto-fit: biggest text that still fits the screen, never smaller than the normal view */
 function cgFit(){const el=$('cg');if(!el||el.classList.contains('hidden'))return;el.style.fontSize='';if(!cg.proj)return;const b=el.querySelector('.body');if(!b)return;
  const base=20;let px=parseFloat(getComputedStyle(el).fontSize);
@@ -2344,6 +2369,8 @@ document.addEventListener('keydown',e=>{const g=cg.g;if(!g||$('cg').classList.co
  const k=e.key;
  if(k==='f'||k==='F'){cgFull();e.preventDefault();return}
  if((k==='j'||k==='J')&&g.net){cgJoinPop();e.preventDefault();return}
+ if(k==='r'||k==='R'){cgRemPop();e.preventDefault();return}
+ if(k==='Escape'&&$('cgRemOv')){cgRemPop();e.preventDefault();return}
  if(k==='Escape'&&$('cgJoinOv')){cgJoinPop();e.preventDefault();return}
  if(k===' '&&g.phase==='q'){cgPause();e.preventDefault();return}
  if(/^[0-9]$/.test(k)&&g.phase==='reveal'){cgMark(k==='0'?9:+k-1);e.preventDefault();return}
@@ -2377,6 +2404,8 @@ function cgPub(){const g=cg.g;if(!g||!g.net||!cgN.net)return;cgNetWatchAns();
  const sc={};g.teams.forEach((t,i)=>{const k=g.net.how==='solo'?t.pid:String(i);if(k)sc[k]=[t.score,rank[i],g.delta?g.delta[i]||0:0]});
  const p={mode:g.net.how,phase:ph,i:g.i,ik:cgAK(),round:g.round||1,n:g.ids.length,nP:g.teams.length,sc,course:g.course,q:{dbl:!!cgIsDbl(),wager:!!cgIsWager()}};
  if(g.net.how==='team'||g.net.how==='mix')p.teams=g.teams.map(t=>({name:t.name,color:t.color,m:t.m??null}));
+ if(cgIsTb()){p.q.tb=g.tb.teams.map(i=>g.net.how==='solo'?g.teams[i].pid:String(i));p.q.tbn=g.tb.teams.map(i=>g.teams[i].name)}
+ if(cgIsRage())p.q.rage=1;if(g.bdg&&Object.keys(g.bdg).length)p.bd=g.bdg;
  p.q.conf=!!(g.opts&&g.opts.conf);
  if(g.opts&&g.opts.pu){p.q.pu=1;p.q.dd=g.net.how!=='mix'&&!cgIsWager()?1:0;const u=g.puUsed||{};p.pu={};Object.keys(u).forEach(k=>{p.pu[k]=[u[k].f!=null?1:0,u[k].d!=null?1:0]})}
  if(g.frac&&(ph==='reveal'||ph==='board'))p.tr=g.teams.map((t,i)=>[g.rc[i]||0,g.mem[i]||0]);
@@ -2426,7 +2455,14 @@ function cgNetMark(){const g=cg.g,right=g.order.indexOf(0);g.stealMode=false;g.s
  else{const f=cgNetTeamFull();g.tl=f.a;g.tcf=f.c;g.dist=[0,0,0,0];f.a.forEach((a,i)=>{if(a!=null&&a>=0&&a<4){g.dist[a]++;tally(a,f.c[i])}});
   g.marks=f.a.map((a,i)=>a===right?i:-1).filter(i=>i>=0);
   if(g.net.how==='solo'){g.pa={};g.teams.forEach((t,i)=>{if(f.a[i]!=null)g.pa[t.pid]=[i,f.a[i],f.c[i]]})}}
- g.conf=(g.opts&&g.opts.conf)&&(cs.sure+cs.guess)?cs:null}
+ g.conf=(g.opts&&g.opts.conf)&&(cs.sure+cs.guess)?cs:null;
+ const f=cgFirstRight();g.fast=f?f.key:null;if(cgIsTb()){g.frac=null;g.marks=f&&f.ti!=null?[f.ti]:[]}}
+/* the first phone to send the right answer: {key: who earns Quick Draw (uid, or team index on team phones), ti: team index};
+   in a tie-breaker, only the tied teams count */
+function cgFirstRight(){const g=cg.g,right=g.order.indexOf(0),A=cgN.ans,P=cgN.players;let best=null;
+ Object.keys(A).forEach(uid=>{const a=A[uid];if(!a||a.a!==right||typeof a.t!=='number')return;
+  const ti=g.net.how==='solo'?g.teams.findIndex(t=>t.pid===uid):(P[uid]&&P[uid].team!=null?+P[uid].team:-1);if(ti<0||!g.teams[ti])return;
+  if(cgIsTb()&&!g.tb.teams.includes(ti))return;if(!best||a.t<best.t)best={t:a.t,ti,key:g.net.how==='team'?String(ti):uid}});return best}
 /* "😎 Sure: 12 (9 right) • 🤔 Guessing: 8 (3 right)", and a flag when several were sure but wrong */
 function cgConfLine(){const g=cg.g,c=g.conf;if(!c)return '';const sw=c.sure-c.sureR,tot=c.sure+c.guess;
  return `<div class="confl"><span>😎 Sure: <b>${c.sure}</b> <small>(${c.sureR} right)</small></span><span>🤔 Guessing: <b>${c.guess}</b> <small>(${c.guessR} right)</small></span></div>${sw>=2&&sw>=tot*.2?`<div class="confw">⚠️ <b>${sw} ${g.net.how==='team'?'teams were':'were'} sure but wrong.</b> A misconception worth a minute: see "Why not?" below.</div>`:''}`}
@@ -2490,6 +2526,84 @@ function cgNetStart(){const g=cg.g;if(g.net.how==='solo'){if(!g.teams.length){to
 function cgNetEnd(g){if(cgN.net&&g.net)cgN.net.remove('games/'+g.net.code).catch(()=>{});cgN.un.forEach(u=>u());cgN.un=[];if(cgN.ansUn)cgN.ansUn();cgN.ansUn=null}
 </script>
 <script>
+/* ---------- Tie-breaker (v84): a tie for first place at the end gets a sudden-death question for the tied teams only.
+   Boards: tap the FIRST tied team to show the right answer. Phones: the first right answer wins. The winner gets +50.
+   Nobody right: another one (3 at most, then the tie stands). Tie-breakers are not part of the report or the badges. */
+function cgTbTied(){const g=cg.g,R=cgRanked();if(!R.length)return null;const top=R[0].t.score;if(top<=0)return null;const t=R.filter(x=>x.t.score===top).map(x=>x.i);return t.length>1?t:null}
+function cgTbPick(){const g=cg.g,used=new Set(g.ids);const pool=shuf(cgPool(g.course,'all').filter(q=>!used.has(q.id)&&!q.f&&!q.s&&!q.cs&&(q.d||2)<=2));return pool.length?pool[0].id:null}
+function cgTbStart(id){const g=cg.g,tied=cgTbTied();if(!tied||!id)return false;g.ids.push(id);if(g.ords)g.ords.push(shuf([0,1,2,3]));
+ g.tb={at:g.ids.length-1,teams:tied,n:(g.tb?g.tb.n:0)+1,win:null};g.i=g.ids.length-1;g.phase='intro';cgSave();cgDraw();return true}
+function cgTbRev(){const g=cg.g;return `<p class="cgnote" style="margin-top:.8em">⚔️ ${g.net?(g.marks.length?`The first right answer came from the ${g.net.how==='solo'?'player':'team'} marked below.`:`No tied ${g.net.how==='solo'?'player':'team'} sent the right answer.`):'Tap the <b>first</b> tied team to show the right answer.'} The winner gets <b>+50</b>.</p>
+  <div class="tiles">${g.tb.teams.map(i=>{const t=g.teams[i],on=g.marks.includes(i);return `<button class="tile ${on?'on':''}" data-i="${i}" style="--tc:${t.color}" aria-pressed="${on}"><span class="n">${(i+1)%10}</span>${cgTN(t)}<span class="chk">${on?'✓':''}</span></button>`}).join('')}</div>`}
+
+/* ---------- Badges (v84): earned during the game, worked out again from the game record after every question
+   (so Undo stays right). Keys: a student's uid (student phones), or a team number (team phones, whiteboards). */
+const CG_BADGES={fire:['🔥','On fire','5 right in a row'],sure:['😎','Called it','5 right answers marked sure'],ice:['🧊','Ice cold','right on a guess'],fast:['⚡','Quick draw','first right answer in the class'],clutch:['🎯','Clutch','right on the Final Wager'],perfect:['💯','Perfect game','every question right'],comeback:['🦸','Comeback','from last place to the top 3']};
+function cgBadgeCalc(g,fin){const how=g.net?g.net.how:'boards',R=g.rep||[],B={},add=(k,c)=>{k=String(k);const a=B[k]=B[k]||[];if(!a.includes(c))a.push(c)};
+ const run={},sure={},right={},keyOfTeam=i=>how==='solo'?g.teams[i]&&g.teams[i].pid:String(i);
+ R.forEach(r=>{const rt=r.order.indexOf(0),o={};
+  if(how==='solo'||how==='mix')Object.keys(r.pa||{}).forEach(u=>{const x=r.pa[u];o[u]={ok:x[1]===rt,c:x[2]}});
+  else if(how==='team')(r.tl||[]).forEach((a,i)=>{o[i]={ok:a===rt,c:r.cf?r.cf[i]:null}});
+  else g.teams.forEach((t,i)=>{o[i]={ok:(r.marks||[]).includes(i),c:null}});
+  new Set([...Object.keys(o),...Object.keys(run)]).forEach(k=>{const x=o[k];
+   if(x&&x.ok){run[k]=(run[k]||0)+1;right[k]=(right[k]||0)+1;if(run[k]>=5)add(k,'fire');if(x.c===0)add(k,'ice');if(x.c===1&&(sure[k]=(sure[k]||0)+1)>=5)add(k,'sure');if(r.wag)add(k,'clutch')}else run[k]=0});
+  if(r.fast!=null)add(r.fast,'fast')});
+ if(fin&&R.length>=5){Object.keys(right).forEach(k=>{if(right[k]===R.length)add(k,'perfect')});
+  const rk=R.map(r=>r.rk).filter(Boolean),last=rk[rk.length-1];
+  if(how!=='mix'&&last&&g.teams.length>=4)g.teams.forEach((t,i)=>{if(last[i]>3)return;if(rk.some((x,q)=>q>=2&&q<rk.length-1&&x[i]===Math.max(...x)&&Math.max(...x)>3))add(keyOfTeam(i),'comeback')})}
+ return B}
+function cgBadgeDiff(a,b){const out=[];Object.keys(b||{}).forEach(k=>b[k].forEach(c=>{if(!(a&&a[k]&&a[k].includes(c)))out.push([k,c])}));return out}
+function cgBadgeName(k){const g=cg.g,how=g.net?g.net.how:'boards';if(how==='solo'){const t=g.teams.find(t=>t.pid===k);return t?t.name:'?'}if(how==='mix'){const p=(g.pnames||{})[k];return p?p.name:'?'}const t=g.teams[+k];return t?t.name:'?'}
+function cgBadgeLine(L){if(!L||!L.length)return '';const sh=L.slice(0,4).map(([k,c])=>`${CG_BADGES[c][0]} <b>${esc(cgBadgeName(k))}</b>: ${CG_BADGES[c][1]}`).join(' • ');return `<div class="bdgl">🏅 ${sh}${L.length>4?` • and ${L.length-4} more`:''}</div>`}
+function cgBadgeEnd(g){const B=g.bdg||{},by={};Object.keys(B).forEach(k=>B[k].forEach(c=>(by[c]=by[c]||[]).push(k)));const cs=Object.keys(CG_BADGES).filter(c=>by[c]);if(!cs.length)return '';
+ return `<div class="bdge"><b>🏅 Badges this game</b>${cs.map(c=>{const n=by[c].map(cgBadgeName);return `<div><span class="bi">${CG_BADGES[c][0]}</span><b>${CG_BADGES[c][1]}</b> <small>(${CG_BADGES[c][2]})</small>: ${n.slice(0,8).map(esc).join(', ')}${n.length>8?` and ${n.length-8} more`:''}</div>`}).join('')}</div>`}
+
+/* ---------- Teacher remote (v84): the teacher opens remote/ on their own phone (QR from 🎮 Remote) and runs the projector
+   from anywhere: the same buttons as the screen, team taps, pause, join code. Works with whiteboards too (a small game
+   record is made just for the remote). The phone asks with a secret in the link, and the teacher taps Allow here once.
+   Paths: rq/<uid> (ask), rauth/<uid> (allowed), rp (what the remote shows), cmd/<uid> (button taps). */
+var cgR={code:null,un:[],n:0,last:{},asked:{},auth:null,rqv:{},lastJ:''};
+const cgRemCode=g=>g.net?g.net.code:g.rcode;
+function cgRemURL(g){const u=new URL('remote/',location.href.split('#')[0].split('?')[0]);u.searchParams.set('g',cgRemCode(g));if(CGNET.kind==='local')u.searchParams.set('net','local');return u.toString()+'#k='+g.rtok}
+async function cgRemOn(){const g=cg.g;if(!g||!(window.CGNET&&CGNET.ready))return false;
+ g.rtok=g.rtok||Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(36).padStart(2,'0')).join('').slice(0,20);g.rok=g.rok||{};
+ try{cgN.net=cgN.net||await CGNET.open()}catch(e){toast('The remote needs the internet.');return false}
+ if(!g.net){if(!g.rcode)g.rcode=CGNET.code();try{await cgN.net.update('games/'+g.rcode,{host:cgN.net.uid,made:CGNET.TS})}catch(e){g.rcode=CGNET.code();await cgN.net.update('games/'+g.rcode,{host:cgN.net.uid,made:CGNET.TS})}}
+ LS.set('-class',g);const code=cgRemCode(g);if(cgR.code===code)return true;
+ cgR.un.forEach(u=>u());cgR.un=[];cgR.code=code;cgR.last=null;cgR.asked={};cgR.auth=null;cgR.rqv={};cgR.lastJ='';
+ cgR.un.push(cgN.net.on(`games/${code}/rq`,v=>{cgR.rqv=v||{};cgRemAsk()}));
+ cgR.un.push(cgN.net.on(`games/${code}/rauth`,v=>{v=v||{};cgR.auth=v;cgRemAsk();cgR.n=Object.keys(v).filter(k=>v[k]===true).length;const b=$('cgRemBtn');if(b){b.textContent='🎮 Remote'+(cgR.n?' ✓':'');b.classList.toggle('on',!!cgR.n)}if($('cgRemOv'))cgRemPopDraw()}));
+ cgR.un.push(cgN.net.on(`games/${code}/cmd`,v=>{v=v||{};const first=!cgR.last;cgR.last=cgR.last||{};Object.keys(v).forEach(u=>{const c=v[u];if(!c||typeof c.t!=='number')return;if(!first&&(cgR.last[u]||0)<c.t&&cg.g&&cg.g.rok&&cg.g.rok[u])cgRemCmd(String(c.k||''));cgR.last[u]=Math.max(cgR.last[u]||0,c.t)})}));
+ cgRemPub();return true}
+function cgRemAsk(){const g=cg.g,v=cgR.rqv;if(!g||!cgR.auth)return;Object.keys(v).forEach(uid=>{if(v[uid]!==g.rtok||g.rok[uid]||cgR.asked[uid]||cgR.auth[uid]!=null)return;cgR.asked[uid]=1;
+ const d=document.createElement('div');d.className='cgremask';d.setAttribute('role','alertdialog');d.innerHTML=`<b>🎮 A phone wants to run this game.</b><span>Allow it only if it is yours.</span><button class="big green" data-ok="1">✓ Allow</button><button class="big plain">✖ No</button>`;
+ let box=$('cgRemAsks');if(!box){box=document.createElement('div');box.id='cgRemAsks';document.body.appendChild(box)}box.appendChild(d);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=!!b.dataset.ok;d.remove();if(ok){g.rok[uid]=1;LS.set('-class',g);if($('cgRemOv'))$('cgRemOv').remove();toast('🎮 Remote connected')}cgN.net.set(`games/${cgRemCode(g)}/rauth/${uid}`,ok).then(()=>{cgR.lastJ='';cgRemPub()})});d.querySelector('button').focus()})}
+/* a button tap from the remote: the same thing as tapping the screen */
+function cgRemCmd(k){const g=cg.g;if(!g||$('cg').classList.contains('hidden'))return;
+ if(k.startsWith('click:')){const b=document.getElementById(k.slice(6));if(b&&$('cg').contains(b)&&!b.disabled&&/^cg[A-Za-z0-9]+$/.test(b.id))b.click();return}
+ if(k.startsWith('mark:')&&g.phase==='reveal'){cgMark(+k.slice(5));return}
+ if(k==='join'&&g.net){cgJoinPop();return}
+ if(k==='proj'){cgFull();return}}
+/* what the remote shows: phase, question and answer (the teacher's phone only), the screen's buttons, team taps, scores */
+function cgRemPub(){const g=cg.g;if(!g||!cgR.code||!cgN.net||cgRemCode(g)!==cgR.code)return;const q=cgQ(),ph=g.phase,el=$('cg');if(!el)return;
+ const btns=[...el.querySelectorAll('.bar button[id]')].filter(b=>!['cgDone','cgRepBtn','cgQrBig'].includes(b.id)&&!b.disabled).map(b=>[b.id,b.textContent.replace(/\s+/g,' ').trim().slice(0,40),b.className.replace(/\bbig\b/,'').trim()]);
+ if(ph==='lobby'&&$('cgStart')&&!btns.some(b=>b[0]==='cgStart'))btns.push(['cgStart',$('cgStart').textContent.trim().slice(0,40),'green']);
+ const r={ph,i:g.i,n:g.ids.length-(g.tb?g.tb.n:0),tb:cgIsTb()?g.tb.teams.map(i=>g.teams[i].name):null,rage:cgIsRage()?1:0,dbl:cgIsDbl()?1:0,wager:cgIsWager()?1:0,join:g.net?g.net.code:null,how:g.net?g.net.how:'boards',btns,proj:cg.proj?1:0};
+ if(ph==='q'){r.paused=g.paused?1:0;r.left=Math.max(0,Math.round(g.left));r.endsAt=Math.round((cgN.net.now()+g.left)/1000)*1000}
+ if(q&&g.order&&['q','up','reveal','discuss','board'].includes(ph)){r.q=cgTxt(qHTML(q)).slice(0,600);const k=g.order.indexOf(0);r.ans='ABCD'[k]+'. '+cgTxt(optHTML(q,0)).slice(0,160)}
+ if(g.net&&(ph==='q'||ph==='up'))r.cnt=cgAnsText();
+ if(ph==='reveal'&&!(g.net&&(g.net.how==='solo'||g.net.how==='mix'))&&!g.frac)r.tiles=g.teams.map((t,i)=>[t.name,t.color,g.marks.includes(i)||(g.stealMode&&g.steal.includes(i))?1:0]).map((x,i)=>cgIsTb()&&!g.tb.teams.includes(i)?null:x);
+ if(ph==='board'||ph==='end'){r.sc=cgRanked().slice(0,8).map(({t})=>[t.name,t.score])}
+ const j=JSON.stringify(r);if(j===cgR.lastJ)return;cgR.lastJ=j;cgN.net.set(`games/${cgR.code}/rp`,r).catch(()=>{})}
+{let t=0;new MutationObserver(()=>{if(!cgR.code)return;clearTimeout(t);t=setTimeout(cgRemPub,150)}).observe($('cg'),{childList:true,subtree:true,characterData:true})}
+function cgRemPopDraw(){const o=$('cgRemOv');if(!o||!cg.g)return;const g=cg.g,url=cgRemURL(g);
+ o.innerHTML=`<div class="jbox"><div class="qrb" id="cgRemQr" role="img" aria-label="QR code for the teacher remote"></div><div class="li"><div class="h1" style="font-size:1.3em;text-align:left">🎮 Teacher remote</div><div class="sub" style="text-align:left">Scan with <b>your</b> phone to run the game from anywhere in the room: start, reveal, next, pause, and tap the teams that got it.</div><div class="cgnote" style="text-align:left;margin:.4em 0">A box pops up here the first time a phone connects; tap ✓ Allow. A student who scans this code can't control anything unless you allow it.</div><div class="cgnote" style="text-align:left;margin:0">${cgR.n?`✅ <b>${cgR.n} remote${cgR.n>1?'s':''} connected.</b> <button class="tb" id="cgRemOff">Disconnect remotes</button>`:'No remote connected yet.'}</div><button class="big blue" id="cgRemX" style="margin-top:.6em">✓ Back to the game</button></div></div>`;
+ cgQR($('cgRemQr'),url);$('cgRemX').onclick=()=>o.remove();
+ if($('cgRemOff'))$('cgRemOff').onclick=()=>{g.rok={};LS.set('-class',g);const c=cgRemCode(g);cgN.net.remove(`games/${c}/rq`);cgN.net.remove(`games/${c}/rauth`);cgR.asked={};toast('Remotes disconnected')}}
+async function cgRemPop(){const o=$('cgRemOv');if(o){o.remove();return}if(!cg.g)return;if(!(window.CGNET&&CGNET.ready)){toast('The remote needs the free Firebase link, like phone answering.');return}
+ if(!await cgRemOn())return;const d=document.createElement('div');d.id='cgRemOv';d.className='cgjoin';d.setAttribute('role','dialog');d.setAttribute('aria-label','Teacher remote');document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};cgRemPopDraw()}
+function cgRemEnd(g){if(g&&!g.net&&g.rcode&&cgN.net)cgN.net.remove('games/'+g.rcode).catch(()=>{});if(g&&cgR.code===cgRemCode(g)){cgR.un.forEach(u=>u());cgR.un=[];cgR.code=null;cgR.n=0}}
+
 /* Class Game teacher report (v74): what the class got right and wrong, by question, topic, team and student,
    plus "sure but wrong" (likely misconceptions) when phones used the confidence tap.
    Built from g.rep (one entry per awarded question). Stays on this computer; the downloads are made in the browser. */

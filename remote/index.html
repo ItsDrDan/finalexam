@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Teacher remote • Final Boss Class Game</title>
+<link rel="icon" href="../logo.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#1f2a33;color:#263440;-webkit-text-size-adjust:100%;touch-action:manipulation}
+main{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+h1{font-size:24px;margin:6px 0 2px;text-align:center;color:#fff}
+.sub{color:#c9d4dd;text-align:center;font-weight:600;margin:0;line-height:1.35}
+.card{background:#fff;border-radius:18px;padding:12px 14px}
+.top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:900;color:#fff}
+.pill{background:#33424e;border-radius:999px;padding:4px 11px;font-size:15px;white-space:nowrap}
+.pill.hot{background:#e0675a}.pill.gold{background:#f2c35b;color:#3a2400}.pill.dark{background:#000;color:#ffd36b}
+.sp{flex:1}
+.clock{font-size:30px;font-variant-numeric:tabular-nums;color:#fff;font-weight:900}
+.clock.low{color:#ff9d92}
+.q{font-size:16px;line-height:1.35;max-height:30vh;overflow:auto}
+.ans{margin-top:8px;padding-top:8px;border-top:2px solid #eef2f5;font-weight:800;color:#2f7a45}
+.ans.hid{color:#9aa7b1;font-weight:700}
+.hide{border:0;background:none;color:#2f6fa3;font-weight:800;font-size:14px;padding:0;margin-left:6px}
+.btns{display:grid;gap:10px}
+.b{border:0;border-radius:18px;min-height:64px;font-size:21px;font-weight:900;color:#fff;background:#5b9fd3;box-shadow:0 5px 0 #0003;padding:8px 12px}
+.b:active{transform:translateY(3px);box-shadow:0 2px 0 #0003}
+.b.plain{background:#fff;color:#263440}.b.green{background:#4f9d69}.b.gold{background:#f2c35b;color:#3a2400}.b.blue{background:#5b9fd3}
+.b.main{min-height:84px;font-size:24px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{border:3px solid var(--tc);background:#fff;border-radius:14px;min-height:56px;font-weight:900;font-size:17px;color:#263440;text-align:left;padding:6px 10px}
+.tile.on{background:var(--tc);color:#fff}
+.sc{display:grid;grid-template-columns:2em 1fr auto;gap:2px 8px;font-size:17px}.sc b{text-align:right}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{color:#c9d4dd;font-size:14px;text-align:center}
+.err{background:#fdeceb;border-radius:14px;padding:10px 12px;font-weight:700;color:#8a2c22}
+.big{font-size:56px;text-align:center}
+.conn{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);background:#e0675a;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;display:none;z-index:5}
+.conn.on{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"><h1>🎮 Teacher remote</h1><p class="sub">Connecting…</p></main>
+<div class="conn" id="conn">Reconnecting…</div>
+<script src="../assets/cgnet.js"></script>
+<script>
+/* Teacher remote for the Final Boss Class Game (v84). Opened from the QR code behind 🎮 Remote on the classroom screen.
+   The link carries the game code and a secret; the classroom computer asks the teacher to Allow this phone once.
+   Every button here taps the same button on the classroom screen (the screen sends the list of its buttons in rp). */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qs=new URLSearchParams(location.search),code=(qs.get('g')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),tok=(new URLSearchParams(location.hash.slice(1)).get('k')||'').slice(0,40);
+const S={net:null,rp:null,ok:null,tick:null,hideAns:localStorage.getItem('cgr-hide')==='1',key:''};
+const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const PH={lobby:'Lobby',intro:'Get ready',q:'Question',up:"Time's up",discuss:'Discuss',reveal:'Answer',board:'Scoreboard',wager:'Final Wager',end:'Results'};
+function msg(icon,h,sub){$('app').innerHTML=`<h1>🎮 Teacher remote</h1><div class="big">${icon}</div><p class="sub" style="font-size:19px;color:#fff">${h}</p>${sub?`<p class="note">${sub}</p>`:''}`}
+async function start(){
+ if(!code||!tok)return msg('🤔','Open the remote from the QR code behind 🎮 Remote on the classroom screen.');
+ try{S.net=await CGNET.open()}catch(e){return msg('📶','Could not connect.','Check the Wi-Fi, then reload this page.')}
+ const base='games/'+code;
+ S.net.onConn(ok=>$('conn').classList.toggle('on',!ok));
+ S.net.on(`${base}/rauth/${S.net.uid}`,v=>{S.ok=v;if(v===true){if(!S.rpUn)S.rpUn=S.net.on(`${base}/rp`,rp=>{S.rp=rp;draw()})}else{if(S.rpUn){S.rpUn();S.rpUn=null}draw()}});
+ try{await S.net.set(`${base}/rq/${S.net.uid}`,tok)}catch(e){return msg('❓',`No game with code ${esc(code)}.`,'Start the game on the classroom computer, then scan the 🎮 Remote code again.')}
+ draw()}
+function send(k){if(!S.net)return;vib(25);S.net.set(`games/${code}/cmd/${S.net.uid}`,{k,t:CGNET.TS}).catch(()=>{})}
+function draw(){clearInterval(S.tick);
+ if(S.ok===false)return msg('🚫','This phone was not allowed.','Ask on the classroom computer: 🎮 Remote, then scan again.');
+ if(S.ok!==true)return msg('⏳','Tap <b>✓ Allow</b> on the classroom computer.','A box popped up there when you scanned the code.');
+ const r=S.rp;if(!r)return msg('⏳','Waiting for the classroom screen…');
+ const k=JSON.stringify(r)+S.hideAns;if(k===S.key)return;S.key=k;
+ const MAIN=['cgStart','cgUp','cgRev','cgAward','cgNext','cgWgo','cgVote2'],isMain=b=>MAIN.includes(b[0])||/blue|green/.test(b[2]),main=r.btns.filter(isMain),rest=r.btns.filter(b=>!isMain(b));
+ const pills=`${r.tb?'<span class="pill dark">⚔️ Tie-breaker</span>':`<span class="pill">Q ${Math.min(r.i+1,r.n)} / ${r.n}</span>`}<span class="pill">${PH[r.ph]||r.ph}</span>${r.rage?'<span class="pill hot">👾 Rage</span>':r.dbl&&r.ph!=='board'?'<span class="pill gold">⚡ Double</span>':''}${r.wager&&r.ph!=='board'?'<span class="pill gold">💰 Wager</span>':''}`;
+ $('app').innerHTML=`<div class="top">${pills}<span class="sp"></span>${r.ph==='q'?'<span class="clock" id="clk"></span>':''}</div>
+ ${r.cnt?`<p class="note" style="margin:0">📱 ${esc(r.cnt)}</p>`:''}
+ ${r.q?`<div class="card"><div class="q">${esc(r.q)}</div><div class="ans ${S.hideAns?'hid':''}">${S.hideAns?'Answer hidden':'✅ '+esc(r.ans||'')}<button class="hide" id="hide">${S.hideAns?'Show':'Hide'}</button></div></div>`:''}
+ ${r.tiles?`<div class="card"><div style="font-weight:800;margin-bottom:6px">Tap the teams that got it:</div><div class="tiles">${r.tiles.map((t,i)=>t?`<button class="tile ${t[2]?'on':''}" style="--tc:${esc(t[1])}" data-i="${i}" aria-pressed="${!!t[2]}">${t[2]?'✓ ':''}${esc(t[0])}</button>`:'').join('')}</div></div>`:''}
+ ${r.sc?`<div class="card"><div class="sc">${r.sc.map((x,i)=>`<span>${['🥇','🥈','🥉'][i]||i+1}</span><span>${esc(x[0])}</span><b>${Number(x[1]).toLocaleString()}</b>`).join('')}</div></div>`:''}
+ <div class="btns">${main.map(b=>`<button class="b main ${esc(b[2])||'blue'}" data-k="click:${esc(b[0])}">${esc(b[1])}</button>`).join('')}</div>
+ ${rest.length?`<div class="row">${rest.map(b=>`<button class="b ${esc(b[2])||'plain'}" data-k="click:${esc(b[0])}">${esc(b[1])}</button>`).join('')}</div>`:''}
+ <div class="row">${r.join?`<button class="b plain" data-k="join">📱 Join code</button>`:''}<button class="b plain" data-k="proj">🖥️ Projector view</button></div>
+ ${r.ph==='end'?'<p class="note">The game is over. Use the classroom computer for the teacher report or Done.</p>':''}`;
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>send(b.dataset.k));
+ document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>send('mark:'+b.dataset.i));
+ if($('hide'))$('hide').onclick=()=>{S.hideAns=!S.hideAns;localStorage.setItem('cgr-hide',S.hideAns?'1':'0');S.key='';draw()};
+ if(r.ph==='q'){const el=$('clk'),f=()=>{const left=r.paused?r.left:Math.max(0,r.endsAt-S.net.now()),s=Math.ceil(left/1000);el.textContent=(r.paused?'⏸ ':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.className='clock'+(s<=10?' low':'')};f();S.tick=setInterval(f,250)}}
+start();
+</script>
+</body>
+</html>
