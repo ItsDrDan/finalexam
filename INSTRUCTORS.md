@@ -218,6 +218,10 @@ Keys: Space pause, Enter next step, 1–9 and 0 mark teams, F full screen. A cli
 
 After time runs out on a question, the projector offers **🗣️ Discuss & re-vote** next to Reveal. It shows how the class voted (A–D bars, no answer), gives teams 60 seconds to talk (+30 s if needed; phones show "Talk it over with your team!" with their own vote and the class split), then **🗳️ Vote again** (or Enter) opens a shorter second vote. Only the second vote scores. The reveal then shows the shift ("🗣️ After discussion: 25% → 75% right"), and the report, CSV and Google Sheet record the before-discussion % for that question. With whiteboards it works the same way, without the bars. Not offered on the Final Wager question.
 
+### Rematch the misses (5-minute warm-up)
+
+After a game, the setup page shows **🔁 Rematch the misses**: up to 5 of the last game's toughest questions (lowest % right first; questions students were sure about but got wrong count extra), listed by topic and % right. It plays with the teams, answer mode and extras you have set, in a new letter order. **Play again** repeats the same set. It uses the last game finished on that computer for the same course.
+
 ### Practice what you missed
 
 At the end, each phone shows **🎯 Practice the N you missed**: a personal practice set with only the questions that phone got wrong or did not answer (hints and step-by-step explanations), plus "Practice all N questions".
