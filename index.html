@@ -2255,7 +2255,7 @@ function cgDrawEnd(){const g=cg.g,R=cgRanked(),top=R.slice(0,3),N=g.per.length,r
   ${hard.length?`<p style="font-weight:900;text-align:center;margin:.6em 0 .2em">🔍 The toughest questions (review these)</p>`+hard.map(x=>`<details class="rev"><summary>${x.n} of ${g.teams.length} teams • ${esc(topicName(x.q.course,x.q.t))}</summary><div><p>${qHTML(x.q)}</p><p class="correct">✔ ${optHTML(x.q,0)}</p><p>${x.q.w}</p></div></details>`).join(''):''}</div>
   <div class="bar"><button class="big" id="cgAgain">🔁 Play again (same teams)</button><button class="big blue" id="cgRepBtn">📊 Teacher report</button><button class="big plain" id="cgDone">Done</button></div>`;
  cgWireTop();confetti(120);cgQR($('cgQr'),cgSetURL(g));$('cgQrBig').onclick=()=>{const b=$('cgQrBox');b.classList.toggle('zoom');$('cgQrBig').textContent=b.classList.contains('zoom')?'✖ Back to results':'⛶ Make the code bigger'};
- try{LS.set('-cglast',JSON.parse(JSON.stringify(g,(k,v)=>k==='hist'?undefined:v)))}catch(e){}$('cgRepBtn').onclick=()=>cgReport(g);
+ try{LS.set('-cglast',JSON.parse(JSON.stringify(g,(k,v)=>k==='hist'?undefined:v)))}catch(e){}cgSheetSend(g);$('cgRepBtn').onclick=()=>cgReport(g);
  $('cgAgain').onclick=()=>{cgNew(g.mock?(CG_MOCKS[g.course]||[]).find(m=>m.name===g.mock):undefined)};$('cgDone').onclick=()=>{if(g.net)cgNetEnd(g);cg.g=null;cgSave();cgClose()}}
 /* projector auto-fit: biggest text that still fits the screen, never smaller than the normal view */
 function cgFit(){const el=$('cg');if(!el||el.classList.contains('hidden'))return;el.style.fontSize='';if(!cg.proj)return;const b=el.querySelector('.body');if(!b)return;
@@ -2392,7 +2392,7 @@ const cgSub=t=>t.replace(/[0-9+\-−]/g,c=>'₀₁₂₃₄₅₆₇₈₉'['012
 function cgTxt(h){const d=document.createElement('div');d.innerHTML=String(h||'')
   .replace(/<span class="ss"><sup>(.*?)<\/sup><sub>(.*?)<\/sub><\/span>/g,(m,a,b)=>'<sub>'+b+'</sub><sup>'+a+'</sup>')
   .replace(/<sub>([^<]*)<\/sub>/g,(m,t)=>cgSub(t)).replace(/<sup>([^<]*)<\/sup>/g,(m,t)=>cgSup(t))
-  .replace(/<svg[\s\S]*?<\/svg>/g,' [figure] ').replace(/<br\s*\/?>|<\/(p|div|li|tr)>/gi,' ');return d.textContent.replace(/\s+/g,' ').trim()}
+  .replace(/<svg[\s\S]*?<\/svg>/g,' [figure] ').replace(/<br\s*\/?>|<\/(p|div|li|tr|td|th|caption|table)>/gi,' ');return d.textContent.replace(/\s+/g,' ').trim()}
 function cgRepData(g){const R=(g&&g.rep)||[],how=g.net?g.net.how:'boards',solo=how==='solo',mix=how==='mix',phones=!!g.net;
  const qs=R.map((r,j)=>{const q=BYID[r.id];const right=r.order.indexOf(0);let wi=null,wn=0;if(r.dist)r.dist.forEach((n,i)=>{if(i!==right&&n>wn){wn=n;wi=i}});
   const nr=r.frac?r.rc.reduce((a,b)=>a+b,0):r.marks.length,of=r.frac?r.mem.reduce((a,b)=>a+b,0):r.n;
@@ -2414,6 +2414,23 @@ function cgRepData(g){const R=(g&&g.rep)||[],how=g.net?g.net.how:'boards',solo=h
     missed:qs.filter((x,k)=>!(mine[k]&&mine[k][1]===x.right)).map(x=>x.j+1)}}).sort((a,b)=>(b.score??b.right)-(a.score??a.right)||b.right-a.right)}
  const tot=qs.reduce((s,x)=>s+x.nr,0),seen=qs.reduce((s,x)=>s+x.of,0);
  return {qs,topics,teams,students,solo,mix,phones,how,conf:qs.some(x=>x.c),pct:seen?Math.round(tot/seen*100):0}}
+/* save each finished game's report to the teacher's Google Sheet "Final Boss Class Game reports" (Apps Script web app:
+   tools/apps-script/class_reports.gs). Sent once automatically at the end of a game (live site only), and again only from
+   the report's Save button; the script skips a game it already has. Nicknames, scores and per-question results only. */
+const CG_SHEET_URL='https://script.google.com/macros/s/AKfycby8MnYEeQzpr3XRb41TApkvs4DJQAb1mdOhFDu6bqk7s7yxRyW-xV-RFILpD5lCf4w5/exec';
+const CG_SHEET_VIEW='https://docs.google.com/spreadsheets/d/1qa6X3tN23UWLoFYH2B3X3NgTgK7xj-nW9HFGWZP83qk/edit';
+const cgSheetOK=()=>/^https:\/\/script\.google\.com\//.test(CG_SHEET_URL)&&(/\.github\.io$/.test(location.hostname)||/[?&]sheettest=1/.test(location.search));
+function cgSheetPayload(g){const D=cgRepData(g),dt=new Date(g.date),pad=n=>String(n).padStart(2,'0'),gid=`${g.course} ${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())} ${g.net?g.net.code:'whiteboards'}`;
+ return {type:'classreport',game:{id:gid,date:g.date,course:g.course,mode:{boards:'whiteboards',team:'one phone per team',solo:'every student on a phone',mix:'every phone, in teams'}[D.how],mock:g.mock||'',nq:D.qs.length,nTeams:D.teams.length,nStudents:D.students.length,pct:D.pct,conf:D.conf},
+  questions:D.qs.map(x=>({n:x.j+1,id:x.q.id,topic:topicName(g.course,x.q.t),text:cgTxt(qHTML(x.q)),key:'ABCD'[x.right],answer:cgTxt(optHTML(x.q,0)),right:x.nr,of:x.of,pct:x.pct,
+   a:x.r.dist?x.r.dist[0]:'',b:x.r.dist?x.r.dist[1]:'',c:x.r.dist?x.r.dist[2]:'',d:x.r.dist?x.r.dist[3]:'',sure:x.c?x.c.sure:'',sureR:x.c?x.c.sureR:'',guess:x.c?x.c.guess:'',guessR:x.c?x.c.guessR:'',sw:x.c?x.sw:'',
+   wl:x.wi!=null?'ABCD'[x.wi]:'',wt:x.wi!=null?cgTxt(optHTML(x.q,x.r.order[x.wi])):'',why:cgTxt(x.why)})),
+  teams:D.teams.map(t=>({name:t.name,score:t.score,right:t.right,of:D.qs.length,avg:t.avg,ans:t.ans,sw:t.sw,missed:t.missed.map(n=>'Q'+n).join(', ')})),
+  students:D.students.map(p=>({name:p.name,team:p.team,score:p.score,right:p.right,of:D.qs.length,ans:p.ans,sw:p.sw,missed:p.missed.map(n=>'Q'+n).join(', ')}))}}
+function cgSheetSend(g,manual){if(!g||!g.rep||!g.rep.length||!cgSheetOK())return Promise.resolve(false);if(g.sheetSent&&!manual)return Promise.resolve(true);
+ return fetch(CG_SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(cgSheetPayload(g))})
+  .then(()=>{g.sheetSent=Date.now();const L=LS.get('-cglast',null);if(L&&L.date===g.date){L.sheetSent=g.sheetSent;LS.set('-cglast',L)}if(cg.g===g)LS.set('-class',g);toast('📊 Report saved to your Google Sheet');return true})
+  .catch(()=>{toast('Could not reach the Google Sheet. The report is still on this computer.');return false})}
 function cgRepClose(){const d=$('cgRep');if(d)d.remove();document.body.classList.remove('cgRepOn')}
 function cgReport(g){if(!g||!g.rep||!g.rep.length){toast('No questions have been scored yet.');return}const D=cgRepData(g);
  cgRepClose();
@@ -2423,7 +2440,7 @@ function cgReport(g){if(!g||!g.rep||!g.rep.length){toast('No questions have been
  const swList=D.conf?D.qs.filter(x=>x.sw>0).sort((a,b)=>b.sw-a.sw).slice(0,6):[];
  const modeTxt={boards:'whiteboards',team:'one phone per team',solo:'every student on a phone',mix:'every phone, in teams'}[D.how];
  const d=document.createElement('div');d.id='cgRep';d.setAttribute('role','dialog');d.setAttribute('aria-label','Teacher report');
- d.innerHTML=`<div class="rp"><div class="rtop"><h2>📊 Class Game report</h2><span class="sp"></span><button class="btn plain" id="rCsvQ">⬇ Questions (CSV)</button>${D.teams.length?'<button class="btn plain" id="rCsvT">⬇ Teams (CSV)</button>':''}${D.students.length?'<button class="btn plain" id="rCsvS">⬇ Students (CSV)</button>':''}<button class="btn plain" id="rPrint">🖨 Print</button><button class="btn coral" id="rX">✖ Close</button></div>
+ d.innerHTML=`<div class="rp"><div class="rtop"><h2>📊 Class Game report</h2><span class="sp"></span><button class="btn plain" id="rCsvQ">⬇ Questions (CSV)</button>${D.teams.length?'<button class="btn plain" id="rCsvT">⬇ Teams (CSV)</button>':''}${D.students.length?'<button class="btn plain" id="rCsvS">⬇ Students (CSV)</button>':''}<button class="btn plain" id="rPrint">🖨 Print</button>${cgSheetOK()?`<button class="btn plain" id="rSheet">${g.sheetSent?'✓ Saved to Google Sheet':'☁️ Save to Google Sheet'}</button><a class="btn plain" href="${CG_SHEET_VIEW}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-grid;place-items:center">📗 Open the Sheet</a>`:''}<button class="btn coral" id="rX">✖ Close</button></div>
  <p class="rsub">CHEM ${esc(g.course)} • ${new Date(g.date).toLocaleString()} • ${g.mock?esc(g.mock)+' • ':''}${D.qs.length} questions • ${D.students.length?D.students.length+' students':''}${D.students.length&&D.teams.length?' in ':''}${D.teams.length?D.teams.length+' teams':''} • ${modeTxt} • class average <b>${D.pct}% right</b></p>
  ${swList.length?`<h3>⚠️ Sure but wrong: likely misconceptions</h3><table class="rt"><tr><th>#</th><th>Question</th><th>Sure but wrong</th><th>Most common wrong answer</th></tr>${swList.map(x=>`<tr><td>${x.j+1}</td><td>${short(x)}<br><small>${esc(topicName(g.course,x.q.t))}</small></td><td><b class="rw">${x.sw}</b> of ${x.c.sure} who were sure</td><td>${x.wi!=null?`<b>${'ABCD'[x.wi]}</b>: ${optHTML(x.q,x.r.order[x.wi])}<br><small>${x.why||''}</small>`:'–'}</td></tr>`).join('')}</table>`:''}
  <h3>Topics, weakest first</h3><table class="rt"><tr><th>Topic</th><th>Questions</th><th>% right</th></tr>${D.topics.map(o=>`<tr><td>${topicIcon(g.course,o.t)} ${esc(topicName(g.course,o.t))}</td><td>${o.n}</td><td>${bar(o.pct)} ${o.pct}%</td></tr>`).join('')}</table>
@@ -2432,9 +2449,9 @@ function cgReport(g){if(!g||!g.rep||!g.rep.length){toast('No questions have been
  ${D.teams.length?`<h3>Teams</h3><table class="rt"><tr><th>Team</th><th>Score</th><th>${D.mix?'Majority right':'Right'}</th>${D.mix?'<th>Average % of members right</th>':''}${D.how==='team'?'<th>Answered</th>':''}${D.how==='team'&&D.conf?'<th>Sure but wrong</th>':''}<th>Missed questions</th></tr>${D.teams.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.score.toLocaleString()}</td><td>${p.right} / ${D.qs.length}</td>${D.mix?`<td>${p.avg==null?'–':bar(p.avg)+' '+p.avg+'%'}</td>`:''}${D.how==='team'?`<td>${p.ans}</td>`:''}${D.how==='team'&&D.conf?`<td>${p.sw}</td>`:''}<td>${p.missed.join(', ')||'none 🎉'}</td></tr>`).join('')}</table>`:''}
  ${D.students.length?`<details class="rpeople"><summary><h3 style="display:inline">Students</h3> <small>(nicknames: open this on your own screen, not the projector)</small></summary>
  <table class="rt"><tr><th>Student</th>${D.mix?'<th>Team</th>':''}${D.solo?'<th>Score</th>':''}<th>Right</th><th>Answered</th>${D.conf?'<th>Sure but wrong</th>':''}<th>Missed questions</th></tr>${D.students.map(p=>`<tr><td>${esc(p.name)}</td>${D.mix?`<td>${esc(p.team)}</td>`:''}${D.solo?`<td>${(p.score||0).toLocaleString()}</td>`:''}<td>${p.right} / ${D.qs.length}</td><td>${p.ans}</td>${D.conf?`<td>${p.sw}</td>`:''}<td>${p.missed.join(', ')||'none 🎉'}</td></tr>`).join('')}</table></details>`:''}
- <p class="rsub">This report stays on this computer. The last finished game's report can be reopened from the Class Game setup page.</p></div>`;
+ <p class="rsub">${cgSheetOK()?'Each finished game is also saved to your Google Sheet "Final Boss Class Game reports" (one tab each for games, questions, teams and students). ':''}The last finished game's report can also be reopened from the Class Game setup page.</p></div>`;
  document.body.appendChild(d);document.body.classList.add('cgRepOn');
- $('rX').onclick=cgRepClose;$('rPrint').onclick=()=>{d.querySelectorAll('details').forEach(x=>x.open=true);window.print()};
+ $('rX').onclick=cgRepClose;if($('rSheet'))$('rSheet').onclick=()=>{$('rSheet').disabled=true;$('rSheet').textContent='Saving…';cgSheetSend(g,true).then(ok=>{const b=$('rSheet');if(b){b.disabled=false;b.textContent=ok?'✓ Saved to Google Sheet':'☁️ Save to Google Sheet'}})};$('rPrint').onclick=()=>{d.querySelectorAll('details').forEach(x=>x.open=true);window.print()};
  const stamp=new Date(g.date).toISOString().slice(0,10),csv=rows=>rows.map(r=>r.map(v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
  const dl=(name,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
  $('rCsvQ').onclick=()=>dl(`class-game-${g.course}-${stamp}-questions.csv`,csv([['#','Bank id','Topic','Question','Correct letter','Correct answer','Right','Out of','% right','A','B','C','D','Sure','Sure and right','Guessing','Guessing and right','Sure but wrong','Most common wrong letter','Wrong answer text','Why it is wrong']].concat(D.qs.map(x=>[x.j+1,x.q.id,topicName(g.course,x.q.t),qText(x),'ABCD'[x.right],cgTxt(optHTML(x.q,0)),x.nr,x.of,x.pct].concat(x.r.dist||['','','',''],x.c?[x.c.sure,x.c.sureR,x.c.guess,x.c.guessR,x.sw]:['','','','',''],[x.wi!=null?'ABCD'[x.wi]:'',x.wi!=null?cgTxt(optHTML(x.q,x.r.order[x.wi])):'',cgTxt(x.why)])))));
