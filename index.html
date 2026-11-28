@@ -1966,6 +1966,11 @@ fetchBanks([state.course]).then(()=>{buildModes();buildCourses();refs();renderJ(
 #cg.hidden{display:none}
 #cg .lobby{display:flex;gap:1.3em;align-items:center;justify-content:center;flex-wrap:wrap;margin:.2em 0 .5em}
 #cg .lobby .qrb{width:min(34vh,13em);height:min(34vh,13em);background:#fff;border-radius:16px;padding:.25em;flex:none}#cg .lobby .qrb svg{width:100%;height:100%;display:block}
+.cgjoin{position:fixed;inset:0;z-index:955;background:#263440b3;display:grid;place-items:center;font-size:clamp(17px,1.9vw,38px);color:#263440}
+.cgjoin .jbox{background:#fff;border-radius:24px;padding:1em 1.3em;display:flex;gap:1.3em;align-items:center;flex-wrap:wrap;justify-content:center;max-width:94vw;box-shadow:0 20px 60px #0005}
+.cgjoin .qrb{width:min(55vh,16em);height:min(55vh,16em);flex:none}.cgjoin .qrb svg{width:100%;height:100%;display:block}
+.cgjoin .sub{color:#5d6d79;font-weight:700}.cgjoin .lurl{font-weight:900;font-size:1.15em;color:#2f6fa3;word-break:break-all}.cgjoin .lcode{font-weight:900;font-size:3.6em;letter-spacing:.14em;line-height:1.05}
+.cgjoin .cgnote{color:#5d6d79;font-size:.8em;max-width:18em}.cgjoin .big{border:0;border-radius:16px;font:inherit;font-weight:900;padding:.45em 1.2em;cursor:pointer;color:#fff;background:#5b9fd3;min-height:52px}
 #cg .lurl{font-weight:900;font-size:1.15em;color:#2f6fa3;word-break:break-all}#cg .lcode{font-weight:900;font-size:3.6em;letter-spacing:.14em;line-height:1.05;margin:.05em 0 .1em}
 #cg .names{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;max-width:1200px;margin:0 auto}#cg .names .nm{border:3px solid var(--tc);background:#fff;border-radius:999px;font:inherit;font-weight:800;padding:.12em .7em;cursor:pointer;font-size:.85em;color:#263440;animation:cgPop .4s}
 #cg .opt .cnt{margin-left:auto;flex:none;font-weight:900;background:#eef3f7;border-radius:999px;padding:.05em .55em;min-width:1.7em;text-align:center}#cg .opt.right .cnt{background:#3f9a5c;color:#fff}
@@ -2127,13 +2132,13 @@ function cgNew(mock){const cgPrev=cg.g;const s=cgSet(),c=state.course;let pool=m
 
 /* ---------- the projector view ---------- */
 function cgOpen(){const el=$('cg');el.classList.remove('hidden');document.body.classList.add('cgOn');document.body.style.overflow='hidden';if(cg.g&&cg.g.net&&window.cgNetAttach)cgNetAttach();cgDraw()}
-function cgClose(){clearInterval(cg.tick);cgSave();$('cg').classList.add('hidden');$('cg').innerHTML='';document.body.classList.remove('cgOn');document.body.style.overflow='';classSetup()}
+function cgClose(){clearInterval(cg.tick);if($('cgJoinOv'))$('cgJoinOv').remove();cgSave();$('cg').classList.add('hidden');$('cg').innerHTML='';document.body.classList.remove('cgOn');document.body.style.overflow='';classSetup()}
 const cgQ=()=>BYID[cg.g.ids[cg.g.i]];
 const cgIsDbl=()=>cg.g.dbl.includes(cg.g.i),cgIsWager=()=>cg.g.i===cg.g.wagerAt;
 const cgMult=t=>cg.g.opts.streak&&t.streak>=3?1.5:1;
 function cgTop(extra=''){const g=cg.g,q=cgQ();return `<div class="top">${g.mock?`<span class="pill">📄 ${esc(g.mock.replace('Mock Final ',''))}</span>`:''}<span class="pill">Q ${Math.min(g.i+1,g.ids.length)} / ${g.ids.length}</span>${q&&g.phase!=='end'&&g.phase!=='lobby'?`<span class="pill">${topicIcon(q.course,q.t)} ${esc(topicName(q.course,q.t))}</span>`:''}${q&&g.phase!=='end'&&g.phase!=='board'&&g.phase!=='lobby'?(cgIsWager()?'<span class="pill wag">💰 Final Wager</span>':`<span class="pill ${cgIsDbl()?'dbl':''}">${cgIsDbl()?'⚡ DOUBLE • 200 pts':'100 pts'}</span>`):''}${extra}<span class="sp"></span>
- <button class="tb" id="cgMute" title="Sound on/off">${cg.muted?'🔇':'🔊'}</button><button class="tb ${cg.proj?'on':''}" id="cgFs" title="Projector view: big text, full screen (F)" aria-pressed="${cg.proj?'true':'false'}">🖥️ ${cg.proj?'Projector on':'Projector'}</button><button class="tb" id="cgX" title="Leave (the game is saved)">✖ Exit</button></div>`}
-function cgWireTop(){$('cgMute').onclick=()=>{cg.muted=!cg.muted;LS.set('-cgmute',cg.muted);$('cgMute').textContent=cg.muted?'🔇':'🔊'};$('cgFs').onclick=cgFull;$('cgX').onclick=()=>{if(!cgX.arm){cgX.arm=1;$('cgX').textContent='Tap again';setTimeout(()=>{cgX.arm=0;if($('cgX'))$('cgX').textContent='✖ Exit'},3000);return}cgX.arm=0;cgClose()}}
+ ${g.net&&g.phase!=='lobby'?`<button class="tb" id="cgJoinBtn" title="Show the join code so students can join or rejoin (J)">📱 Join: ${g.net.code}</button>`:''}<button class="tb" id="cgMute" title="Sound on/off">${cg.muted?'🔇':'🔊'}</button><button class="tb ${cg.proj?'on':''}" id="cgFs" title="Projector view: big text, full screen (F)" aria-pressed="${cg.proj?'true':'false'}">🖥️ ${cg.proj?'Projector on':'Projector'}</button><button class="tb" id="cgX" title="Leave (the game is saved)">✖ Exit</button></div>`}
+function cgWireTop(){if($('cgJoinBtn'))$('cgJoinBtn').onclick=cgJoinPop;$('cgMute').onclick=()=>{cg.muted=!cg.muted;LS.set('-cgmute',cg.muted);$('cgMute').textContent=cg.muted?'🔇':'🔊'};$('cgFs').onclick=cgFull;$('cgX').onclick=()=>{if(!cgX.arm){cgX.arm=1;$('cgX').textContent='Tap again';setTimeout(()=>{cgX.arm=0;if($('cgX'))$('cgX').textContent='✖ Exit'},3000);return}cgX.arm=0;cgClose()}}
 function cgX(){}
 function cgFull(){cgProj(!cg.proj);if(cg.g&&!$('cg').classList.contains('hidden')){const b=$('cgFs');if(b){b.classList.toggle('on',cg.proj);b.setAttribute('aria-pressed',cg.proj);b.textContent='🖥️ '+(cg.proj?'Projector on':'Projector')}}else if(state.mode==='class')classSetup()}
 /* Projector view: bigger text everywhere in the Class Game, plus full screen when the browser allows it.
@@ -2242,6 +2247,8 @@ cg.proj=!!LS.get('-cgproj',false);if(cg.proj&&state.classOnly)document.body.clas
 document.addEventListener('keydown',e=>{const g=cg.g;if(!g||$('cg').classList.contains('hidden'))return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;
  const k=e.key;
  if(k==='f'||k==='F'){cgFull();e.preventDefault();return}
+ if((k==='j'||k==='J')&&g.net){cgJoinPop();e.preventDefault();return}
+ if(k==='Escape'&&$('cgJoinOv')){cgJoinPop();e.preventDefault();return}
  if(k===' '&&g.phase==='q'){cgPause();e.preventDefault();return}
  if(/^[0-9]$/.test(k)&&g.phase==='reveal'){cgMark(k==='0'?9:+k-1);e.preventDefault();return}
  if(k==='Enter'||k==='ArrowRight'||k==='PageDown'){const b=g.phase==='lobby'?$('cgStart'):g.phase==='q'?$('cgUp'):g.phase==='up'?$('cgRev'):g.phase==='reveal'?$('cgAward'):g.phase==='board'?$('cgNext'):g.phase==='wager'?$('cgWgo'):null;if(b){b.click();e.preventDefault()}}});
@@ -2324,6 +2331,11 @@ function cgDrawLobby(soft){const g=cg.g;if(!g||!g.net||g.phase!=='lobby'||$('cg'
   <p class="h1" style="font-size:1.25em"><span id="cgLobbyN">${cnt}</span></p><div id="cgLobbyList">${list}</div>${team?'':'<p class="cgnote">Tap a name twice to remove it.</p>'}</div>
   <div class="bar"><button class="big green" id="cgStart">▶ Start the game</button></div>`;
  cgWireTop();cgQR($('cgJoinQr'),url);wire();$('cgStart').onclick=cgNetStart}
+/* join code during the game: late arrivals and dropped phones (a phone that comes back goes straight into the game) */
+function cgJoinPop(){const o=$('cgJoinOv');if(o){o.remove();return}const g=cg.g;if(!g||!g.net)return;const url=cgPlayURL(g.net.code);
+ const d=document.createElement('div');d.id='cgJoinOv';d.className='cgjoin';d.setAttribute('role','dialog');d.setAttribute('aria-label','Join code');
+ d.innerHTML=`<div class="jbox"><div class="qrb" id="cgJoinQr2" role="img" aria-label="QR code to join the game"></div><div class="li"><div class="sub" style="text-align:left">Join or rejoin: scan the code, or go to</div><div class="lurl">${esc(url.replace(/^https?:\/\//,'').split('?')[0])}</div><div class="sub" style="text-align:left">and type</div><div class="lcode">${g.net.code}</div><div class="cgnote" style="text-align:left;margin:0">Dropped out? Open the same link on the same phone and you go right back in, score and all.</div><button class="big blue" id="cgJoinX" style="margin-top:.6em">✓ Back to the game</button></div></div>`;
+ document.body.appendChild(d);cgQR($('cgJoinQr2'),url);d.onclick=e=>{if(e.target===d)d.remove()};$('cgJoinX').onclick=()=>d.remove()}
 function cgNetStart(){const g=cg.g;if(g.net.how==='solo'){if(!g.teams.length){toast('Nobody has joined yet.');return}g.bossMax=Math.max(4,Math.round(g.ids.length*g.teams.length*.6));g.boss=g.bossMax}
  g.phase='intro';cgDraw()}
 function cgNetEnd(g){if(cgN.net&&g.net)cgN.net.remove('games/'+g.net.code).catch(()=>{});cgN.un.forEach(u=>u());cgN.un=[];if(cgN.ansUn)cgN.ansUn();cgN.ansUn=null}
