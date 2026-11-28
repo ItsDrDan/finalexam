@@ -687,10 +687,13 @@ const state={mode:MODES.some(m=>m.id===ui.mode)?ui.mode:'boss',course:COURSES[ur
 /* deep links from the textbooks: ?course=3A&mode=topic&topic=moles (or topic=measure,matter for a chapter that spans two topics) */
 (()=>{const P=new URLSearchParams(location.search),m=(P.get('mode')||'').trim(),t=(P.get('topic')||'').trim();
  if(m&&MODES.some(x=>x.id===m))state.mode=m;
+ if(m==='class')state.classOnly=1;
  if(t){const ok=t.split(',').map(x=>x.trim()).filter(x=>COURSES[state.course].topics.some(y=>y[0]===x));
   if(ok.length===1)state.topic=ok[0];else if(ok.length>1)state.topic='mix:'+ok.join(',');
   if(ok.length&&!m)state.mode='topic'}
  const st=(P.get('set')||'').trim();if(/^\d+(\.\d+)*$/.test(st)){state.setReq=[...new Set(st.split('.'))].slice(0,60).map(n=>state.course+'-'+n);state.mode='quick'}
+ if(state.mode==='class'&&!state.classOnly)state.mode='boss'; /* an older visit may have saved it */
+ if(state.classOnly){document.body.classList.add('classonly');const sb=document.querySelector('.hero .subtitle');if(sb)sb.textContent='🎉 Class Game for the projector: teams answer on whiteboards, you keep score.';document.title='Final Boss Class Game • ItsDrDan'}
  if(m||t||st)state.deepScroll=1})();  /* scrolled to the questions after the first draw (the bank file loads first) */
 /* per-question record: R[id]={r,w,last} (first-try results) */
 let R=LS.get('-rec',{})||{};let holdSave=0;const saveR=()=>{if(!holdSave)LS.set('-rec',R)};
@@ -751,7 +754,7 @@ function buildCourses(){$('coursePick').innerHTML=COURSE_ORDER.map(c=>`<button c
  $('coursePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.c===state.course)return;const nc=b.dataset.c;b.classList.add('loading');fetchBanks([nc]).then(()=>{if(!BANK_JSON[nc]&&!BANK_DATA[nc]){b.classList.remove('loading');toast('📶 '+COURSES[nc].name+' isn’t saved on this device yet. Connect to the internet once to load it.');return}state.course=nc;ui.course=state.course;state.topic='all';ui.topic='all';saveUI();buildCourses();refs();renderIntel();start();fetchBanks(bankNeeds(nc))})});
  const c=C();renderDaily();$('examLine').innerHTML=c.exams?`🎯 ${c.name}: organic midterm + biochem final • <b>${c.n} questions • ${c.min} min</b> each • ${c.given}`:`🎯 ${c.name} final: <b>${c.n} questions • ${c.min} min</b> • ${c.given}`}
 const saveUI=()=>LS.set('-ui',ui);
-function buildModes(){$('modes').innerHTML=MODES.map(m=>`<button class="mode ${m.id===state.mode?'on':''}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic">${m.icon}</span><b>${m.title}</b><small>${m.short}</small></button>`).join('');
+function buildModes(){$('modes').innerHTML=MODES.filter(m=>m.id!=='class').map(m=>`<button class="mode ${m.id===state.mode?'on':''}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic">${m.icon}</span><b>${m.title}</b><small>${m.short}</small></button>`).join('');
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{state.mode=b.dataset.m;ui.mode=state.mode;saveUI();buildModes();start();if(innerWidth<1000)$('practice').scrollIntoView({behavior:'smooth',block:'start'})})}
 function stats(){[['nCorrect',state.correct],['nStreak',state.streak],['nAssist',state.assist]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}})}
 /* why each wrong choice is wrong: q.x is parallel to q.c (x[0] is the right answer, left blank) */
@@ -1961,7 +1964,9 @@ fetchBanks([state.course]).then(()=>{buildModes();buildCourses();refs();renderJ(
 .cgopts small{display:block;color:#5d6d79;font-weight:600}
 #cg{position:fixed;inset:0;z-index:900;background:linear-gradient(135deg,#fff7f2,#eef6ff 55%,#f4efff);display:flex;flex-direction:column;font-size:clamp(17px,1.75vw,34px);color:#263440;overflow:hidden}
 #cg.hidden{display:none}
-body.cgOn .ddfb-float{display:none!important}body.cgOn .confetti{z-index:950}body.cgOn .toast{z-index:960}
+body.cgOn .ddfb-float{display:none!important}
+body.classonly #daily,body.classonly .howto,body.classonly #modes,body.classonly .side,body.classonly #examLine{display:none!important}
+body.classonly .main{display:block}body.classonly #practice{max-width:1200px;margin:0 auto}body.classonly .cgset{font-size:1.12em}body.classonly .hero .subtitle .s2{display:inline}body.cgOn .confetti{z-index:950}body.cgOn .toast{z-index:960}
 #cg .top{display:flex;align-items:center;gap:.6em;padding:.45em .8em;flex-wrap:wrap}
 #cg .pill{background:#fff;border:2px solid #e2e8ee;border-radius:999px;padding:.2em .75em;font-weight:900;white-space:nowrap}
 #cg .pill.dbl{background:#fff3c4;border-color:#f2c35b;color:#8a5a00;animation:cgGlow 1.2s ease-in-out infinite alternate}
@@ -2067,6 +2072,7 @@ function cgPool(c,topic){const all=BANK[c]||[];if(topic==='all')return all.filte
 function classSetup(){clearInterval(cg.tick);const c=state.course,s=cgSet();if(!['all',...COURSES[c].topics.map(t=>t[0]),...(COURSES[c].exams||[]).map(e=>'grp:'+e.id)].includes(s.topic))s.topic='all';
  const saved=LS.get('-class',null),pool=cgPool(c,s.topic).length;
  $('qArea').innerHTML=`<div class="cgset"><p class="prompt" style="margin-bottom:4px">🎉 Class Game: teams vs. the Final Boss</p>
+ ${state.classOnly?`<div class="btnrow" style="grid-template-columns:1fr;margin:6px 0 4px"><button class="btn plain" id="cgFsSetup" style="min-height:48px">🖥️ Projector view: full screen</button></div>`:''}
  <ul class="rules"><li>For the teacher: <b>project this page</b>. Students play in teams of 3–4 with one whiteboard each.</li><li>Teams write A, B, C or D and hold it up when the clock runs out. You reveal the answer and <b>tap the teams that got it</b>. The game keeps score.</li><li>Keys: <b>Space</b> pause • <b>Enter</b> next step • <b>1–9, 0</b> mark a team • <b>F</b> full screen.</li></ul>
  ${saved&&saved.course===c&&saved.phase!=='end'?`<div class="fb info" style="margin-top:10px">💾 A game is saved here (question ${saved.i+1} of ${saved.ids.length}, ${saved.teams.length} teams). <button class="btn coral" id="cgResume" style="min-height:44px;margin-left:6px">▶ Resume it</button></div>`:''}
  <p class="tl">Topic</p><label class="tpick"><select id="cgTopic">${cgTopicOpts(c)}</select></label><p class="tip" id="cgPoolN" style="margin:4px 0 0">${pool} questions available</p>
@@ -2088,6 +2094,7 @@ function classSetup(){clearInterval(cg.tick);const c=state.course,s=cgSet();if(!
  $('qArea').querySelectorAll('.cgT').forEach(b=>b.onclick=()=>{s.teams=+b.dataset.v;re()});
  $('qArea').querySelectorAll('.cgName').forEach(inp=>inp.oninput=()=>{s.names[+inp.dataset.i]=inp.value;LS.set('-cgsetup',s)});
  [['cgDbl','dbl'],['cgStreak','streak'],['cgWager','wager'],['cgBoss','boss']].forEach(([id,k])=>$(id).onchange=e=>{s[k]=e.target.checked;LS.set('-cgsetup',s)});
+ if($('cgFsSetup'))$('cgFsSetup').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
  $('qArea').querySelectorAll('.cgMock').forEach(b=>b.onclick=()=>cgNew(CG_MOCKS[c].find(m=>m.id===b.dataset.m)));
  if($('cgResume'))$('cgResume').onclick=()=>{cg.g=LS.get('-class',null);cgOpen()};
  $('cgGo').onclick=()=>{if(saved&&saved.phase!=='end'&&!cgGo.arm){cgGo.arm=1;$('cgGo').textContent='Start over? The saved game is erased. Tap again';setTimeout(()=>{cgGo.arm=0;if($('cgGo'))$('cgGo').textContent='🎉 Start the Class Game'},4000);return}cgGo.arm=0;cgNew()}}
