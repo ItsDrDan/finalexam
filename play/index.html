@@ -61,6 +61,15 @@ button{font:inherit;cursor:pointer}
 .expl summary{color:#2f6fa3}
 .stat{background:#fff;border:2px solid #e2e8ee;border-radius:14px;padding:10px 12px;font-weight:800;font-size:17px;margin:0 0 10px;text-align:center}
 .stat.ok{background:#e8f7ec;border-color:#3f9a5c;font-size:22px}.stat.no{background:#fdeceb;border-color:#e9a39b;font-size:19px}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:14px 0 10px;min-height:220px}
+.pcol{flex:1;max-width:120px;text-align:center;font-weight:900;opacity:0;animation:rise .6s ease-out var(--d) forwards}
+.pcol .pn{font-size:15px;line-height:1.15;word-break:break-word;margin-bottom:2px}.pcol .ps{color:#5d6d79;font-size:13px;margin-bottom:4px}
+.pcol .pb{height:var(--h);background:var(--tc);border-radius:14px 14px 4px 4px;display:grid;place-items:start center;padding-top:8px;font-size:34px;box-shadow:inset 0 -6px 0 #0000001a}
+.pcol.me .pn{color:#263440;text-decoration:underline;text-decoration-thickness:3px}.pcol.me .pb{outline:4px solid #263440;outline-offset:2px}
+.finish{background:#fff;border:2px solid #e2e8ee;border-radius:18px;padding:14px;text-align:center;margin:6px 0 4px;animation:rise .5s ease-out 1.3s both}
+.finish.top{border-color:#f2c35b;background:#fff8e1}.finish .fr{font-size:22px;font-weight:900}.finish .fs{color:#5d6d79;font-weight:700;margin-top:4px}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.party span{position:absolute;top:-40px;animation:fall 3s linear forwards}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 .big{font-size:64px;text-align:center;margin:18px 0 6px}
 .msg{font-size:24px;font-weight:900;text-align:center;margin:4px 0}
 .note{color:#5d6d79;font-size:15px;text-align:center;margin:8px 0;line-height:1.4}
@@ -118,6 +127,7 @@ function draw(){const p=S.pub;clearInterval(S.tick);if(!p||p.phase!=='q'||p.i!==
  if(S.key===k&&$('app').childElementCount&&p.phase!=='q')return;S.key=k;
  if(p.i!==S.lastI){S.lastI=p.i;S.ans=null;watchAns()}
  if(p.phase!==S.lastPhase){if(p.phase==='q')vib(60);if(p.phase==='reveal')vib([40,60,40]);S.lastPhase=p.phase}
+ if(p.phase==='reveal'&&p.right!=null&&S.ans){const k='cgp-r-'+S.code,m=JSON.parse(localStorage.getItem(k)||'{}');if(!(p.i in m)){m[p.i]=S.ans.a===p.right?1:0;localStorage.setItem(k,JSON.stringify(m))}}
  const ph=p.phase;
  if(ph==='lobby')return screenWait('✅','You\'re in! Watch the classroom screen. The first question is coming.');
  if(ph==='intro')return screenWait(p.q&&p.q.dbl?'⚡':'👀',p.q&&p.q.dbl?'Double points! Get ready…':'Get ready…');
@@ -196,9 +206,19 @@ function screenWager(){const p=S.pub,sc=(p.sc||{})[myKey()],score=sc?sc[0]:0,cap
  <button class="go" id="go">Lock in my bet</button><p class="note" id="wst">${S.wag!=null?`Bet locked: <b>${Number(S.wag).toLocaleString()}</b>. You can change it until the question shows.`:''}</p></div>`;
  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{$('w').value=b.dataset.v});
  $('go').onclick=()=>{let v=Math.round(+$('w').value||0);v=Math.max(0,Math.min(cap,v));$('w').value=v;S.wag=v;S.net.set(`games/${S.code}/wag/${S.net.uid}`,{v,t:CGNET.TS}).then(()=>{$('wst').innerHTML=`Bet locked: <b>${v.toLocaleString()}</b>. You can change it until the question shows.`}).catch(()=>{$('wst').textContent='Bets are closed.'})}}
-function screenEnd(){const p=S.pub,sc=(p.sc||{})[myKey()];const r=sc?sc[1]:0;
- $('app').innerHTML=`<h1>🏆 Game over!</h1><div class="big">${r===1?'🥇':r===2?'🥈':r===3?'🥉':'🎉'}</div>${sc?`<div class="score"><span class="pill">Final score ${Number(sc[0]).toLocaleString()}</span><span class="pill">#${r} of ${p.nP||'?'}</span></div>`:''}
- ${p.set?`<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(p.set)}">📱 Practice these questions</a><p class="note">Same questions, on your own, with hints and explanations.</p>`:''}`}
+/* the podium: top 3 rise in, then this phone's own finish; confetti for a top-3 finish */
+function screenEnd(){const p=S.pub,sc=(p.sc||{})[myKey()];const r=sc?sc[1]:0,top=p.top||[],t=myTeam(),teamy=teamish();
+ const m=JSON.parse(localStorage.getItem('cgp-r-'+S.code)||'{}'),mine=Object.values(m),nr=mine.filter(Boolean).length;
+ const order=top.length===3?[1,0,2]:top.map((x,i)=>i),H=['130px','100px','78px'],medal=['🥇','🥈','🥉'];
+ const who=teamy?(t?`Team <b style="color:${esc(t.color)}">${esc(t.name)}</b>`:'Your team'):'You';
+ $('app').innerHTML=`<h1>🏆 Game over!</h1>
+ <div class="podium" aria-label="Top 3">${order.map(k=>{const x=top[k];if(!x)return '';const meTop=sc&&x[3]===r&&((teamy&&t&&x[0]===t.name)||(!teamy&&x[0]===S.me.name));return `<div class="pcol ${meTop?'me':''}" style="--tc:${esc(x[2]||'#5b9fd3')};--d:${k===0?0.9:k===1?0.5:0.2}s"><div class="pn">${esc(x[0])}</div><div class="ps">${Number(x[1]).toLocaleString()}</div><div class="pb" style="--h:${H[Math.min(2,(x[3]||k+1)-1)]}">${medal[(x[3]||k+1)-1]||medal[k]}</div></div>`}).join('')}</div>
+ ${sc?`<div class="finish ${r<=3?'top':''}"><div class="fr">${r<=3?medal[r-1]:'🎉'} ${who} finished <b>${r===1?'1st':r===2?'2nd':r===3?'3rd':'#'+r}</b> of ${p.nP||'?'}</div><div class="fs">Final score ${Number(sc[0]).toLocaleString()}${mine.length?` • You got <b>${nr} of ${mine.length}</b> right`:''}</div></div>`:''}`
+ +(p.set?`<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(p.set)}">📱 Practice these questions</a><p class="note">Same questions, on your own, with hints and explanations.</p>`:'');
+ if(sc&&r<=3&&!S.partied){S.partied=1;party();vib([60,40,60,40,120])}}
+function party(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const E=['🎉','✨','🎊','⭐','🧪'],box=document.createElement('div');box.className='party';box.setAttribute('aria-hidden','true');
+ for(let i=0;i<36;i++){const s=document.createElement('span');s.textContent=E[i%E.length];s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*1.2)+'s';s.style.fontSize=(16+Math.random()*18)+'px';box.appendChild(s)}
+ document.body.appendChild(box);setTimeout(()=>box.remove(),4200)}
 
 if(!window.CGNET||!CGNET.ready){$('app').innerHTML='<h1>🎉 Class Game</h1><p class="sub">Phone answering is not set up yet. Use your team\'s whiteboard.</p>'}
 else if(S.code)join();else screenCode();

@@ -2307,7 +2307,7 @@ function cgPub(){const g=cg.g;if(!g||!g.net||!cgN.net)return;cgNetWatchAns();
  if(ph==='q'){p.paused=!!g.paused;p.left=Math.max(0,Math.round(g.left));p.endsAt=Math.round((cgN.net.now()+g.left)/1000)*1000}
  if((ph==='reveal'||ph==='board')&&g.order)p.right=g.order.indexOf(0);
  if(ph==='reveal'&&q&&g.order){p.q.whyx=g.order.map(k=>k===0?'':(q.x&&q.x[k])||'');p.q.w=q.w||''}
- if(ph==='end')p.set=cgSetURL(g);
+ if(ph==='end'){p.set=cgSetURL(g);p.top=cgRanked().slice(0,3).map(({t,i})=>[t.name,t.score,t.color,rank[i]])}
  const j=JSON.stringify(p);if(j===cg.lastPub)return;cg.lastPub=j;cgN.net.set(`games/${g.net.code}/pub`,p).catch(e=>console.warn('pub',e&&e.message))}
 function cgNetPlayers(){const g=cg.g;if(!g||!g.net)return;const P=cgN.players;
  g.pnames=g.pnames||{};let pn=0;Object.keys(P).forEach(uid=>{const p=P[uid];if(p&&p.name){const o=g.pnames[uid];if(!o||o.name!==p.name||o.team!==+p.team){g.pnames[uid]={name:p.name,team:+p.team};pn=1}}});if(pn&&g.net.how!=='solo')cgSave();
