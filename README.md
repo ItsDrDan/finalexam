@@ -9,6 +9,7 @@ Practice for standardized multiple-choice chemistry finals in **CHEM 3A, 3B, 1A,
 - 🎯 **Topic Training:** pick a topic; hints and step-by-step explanations.
 - 🩹 **Weak Spots:** brings back what you missed until you get it right twice.
 - ⚡ **Quick 10:** ten mixed questions.
+- 🎉 **Class Game:** a teacher-run team game for the projector. Teams answer on whiteboards; the teacher reveals the answer and taps the teams that got it. 90-second clock (adjustable), Double Points, streak bonus, Final Wager, steals, and the whole class against the Boss.
 - 💥 **Blitz:** beat the clock (90, 60 or 30 s per question), 3 lives, speed bonus and streak multiplier. After each answer the clock stops and shows why your pick is right or wrong, the explanation, and why the other choices are wrong.
 - 🧮 **Practice calculator:** TI-36X Pro style, for practicing the keystrokes you'll use on exam day.
 - 💬 **Every wrong answer explained:** pick a wrong choice and see why it's wrong, plus a list of why the other choices are wrong.
@@ -24,6 +25,6 @@ Practice for standardized multiple-choice chemistry finals in **CHEM 3A, 3B, 1A,
 
 All questions are original. Not affiliated with or endorsed by any exam publisher.
 
-Current version: v65
+Current version: v66
 
 For editors: the question banks live in `data/`. The tools in `tools/` (append_questions.js, apply_fixes.js, validate_bank.js, organic/install_banks.js) read and write them through `tools/bankio.js`, which also refreshes the version stamps in index.html so browsers and the offline cache fetch updated files.
