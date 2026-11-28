@@ -1,0 +1,46 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "games": {
+      "$code": {
+        ".write": "auth != null && ((!data.exists() && newData.child('host').val() === auth.uid) || data.child('host').val() === auth.uid)",
+        ".validate": "$code.length >= 4 && $code.length <= 8",
+        "host": { ".read": "auth != null", ".validate": "newData.isString()" },
+        "made": { ".validate": "newData.isNumber()" },
+        "pub": { ".read": "auth != null" },
+        "players": {
+          ".read": "auth != null && data.parent().child('host').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('host').exists()",
+            "name": { ".validate": "newData.isString() && newData.val().length <= 24" },
+            "team": { ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 12" },
+            "t": { ".validate": "newData.isNumber() && newData.val() <= now" },
+            "on": { ".validate": "newData.isBoolean()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "ans": {
+          ".read": "auth != null && data.parent().child('host').val() === auth.uid",
+          "$i": {
+            "$uid": {
+              ".read": "auth != null && auth.uid === $uid",
+              ".write": "auth != null && auth.uid === $uid && root.child('games/' + $code + '/pub/phase').val() === 'q' && root.child('games/' + $code + '/pub/ik').val() === $i",
+              ".validate": "newData.hasChildren(['a', 't']) && newData.child('a').isNumber() && newData.child('a').val() >= 0 && newData.child('a').val() <= 3 && newData.child('t').val() === now"
+            }
+          }
+        },
+        "wag": {
+          ".read": "auth != null && data.parent().child('host').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && root.child('games/' + $code + '/pub/phase').val() === 'wager'",
+            ".validate": "newData.hasChildren(['v', 't']) && newData.child('v').isNumber() && newData.child('v').val() >= 0 && newData.child('v').val() <= 1000000 && newData.child('t').val() === now"
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
