@@ -1966,7 +1966,12 @@ fetchBanks([state.course]).then(()=>{buildModes();buildCourses();refs();renderJ(
 #cg.hidden{display:none}
 body.cgOn .ddfb-float{display:none!important}
 body.classonly #daily,body.classonly .howto,body.classonly #modes,body.classonly .side,body.classonly #examLine{display:none!important}
-body.classonly .main{display:block}body.classonly #practice{max-width:1200px;margin:0 auto}body.classonly .cgset{font-size:1.12em}body.classonly .hero .subtitle .s2{display:inline}body.cgOn .confetti{z-index:950}body.cgOn .toast{z-index:960}
+body.classonly .main{display:block}body.classonly #practice{max-width:1200px;margin:0 auto}body.classonly .cgset{font-size:1.12em}body.classonly .hero .subtitle .s2{display:inline}body.cgOn .confetti{z-index:950}
+body.cgProj #cg{font-size:clamp(22px,min(2.35vw,3.6vh),48px)}
+body.cgProj #cg .body.rev .qtext{font-size:1.15em;margin-bottom:.35em}body.cgProj #cg .body.rev .opts{gap:.35em}body.cgProj #cg .body.rev .opt{font-size:1em;min-height:1.9em;padding:.2em .7em}body.cgProj #cg .body.rev .why{font-size:.78em;margin-top:.45em;padding:.45em .8em}body.cgProj #cg .body.rev .cgnote{margin-top:.4em!important}body.cgProj #cg .body.rev .tiles{font-size:.85em;margin-top:.4em}body.cgProj #cg .qtext{line-height:1.3}body.cgProj #cg .qtext svg{max-height:min(36vh,10em)}body.cgProj #cg .qtext .fig svg{height:min(30vh,8.5em)}body.cgProj #cg .opt svg{max-height:min(22vh,5.5em)}body.cgProj #cg .fpart svg{max-height:min(16vh,4.6em);width:auto}
+body.cgProj #cg .tb.on{background:#263440;color:#fff;border-color:#263440}#cg .tb.on{background:#263440;color:#fff}
+body.cgProj.cgOn.cgIdle,body.cgProj.cgOn.cgIdle *{cursor:none!important}
+body.cgProj.classonly .cgset{font-size:1.35em}body.cgProj.classonly .hero{padding-top:6px;padding-bottom:6px}body.cgProj .ddfb-float{display:none!important}body.cgOn .toast{z-index:960}
 #cg .top{display:flex;align-items:center;gap:.6em;padding:.45em .8em;flex-wrap:wrap}
 #cg .pill{background:#fff;border:2px solid #e2e8ee;border-radius:999px;padding:.2em .75em;font-weight:900;white-space:nowrap}
 #cg .pill.dbl{background:#fff3c4;border-color:#f2c35b;color:#8a5a00;animation:cgGlow 1.2s ease-in-out infinite alternate}
@@ -2072,7 +2077,7 @@ function cgPool(c,topic){const all=BANK[c]||[];if(topic==='all')return all.filte
 function classSetup(){clearInterval(cg.tick);const c=state.course,s=cgSet();if(!['all',...COURSES[c].topics.map(t=>t[0]),...(COURSES[c].exams||[]).map(e=>'grp:'+e.id)].includes(s.topic))s.topic='all';
  const saved=LS.get('-class',null),pool=cgPool(c,s.topic).length;
  $('qArea').innerHTML=`<div class="cgset"><p class="prompt" style="margin-bottom:4px">🎉 Class Game: teams vs. the Final Boss</p>
- ${state.classOnly?`<div class="btnrow" style="grid-template-columns:1fr;margin:6px 0 4px"><button class="btn plain" id="cgFsSetup" style="min-height:48px">🖥️ Projector view: full screen</button></div>`:''}
+ <div class="btnrow" style="grid-template-columns:1fr;margin:6px 0 4px"><button class="btn ${cg.proj?'coral':'plain'}" id="cgFsSetup" style="min-height:48px" aria-pressed="${cg.proj?'true':'false'}">${cg.proj?'🖥️ Projector view is ON: big text, full screen (tap to turn off)':'🖥️ Projector view: big text, full screen'}</button></div>
  <ul class="rules"><li>For the teacher: <b>project this page</b>. Students play in teams of 3–4 with one whiteboard each.</li><li>Teams write A, B, C or D and hold it up when the clock runs out. You reveal the answer and <b>tap the teams that got it</b>. The game keeps score.</li><li>Keys: <b>Space</b> pause • <b>Enter</b> next step • <b>1–9, 0</b> mark a team • <b>F</b> full screen.</li></ul>
  ${saved&&saved.course===c&&saved.phase!=='end'?`<div class="fb info" style="margin-top:10px">💾 A game is saved here (question ${saved.i+1} of ${saved.ids.length}, ${saved.teams.length} teams). <button class="btn coral" id="cgResume" style="min-height:44px;margin-left:6px">▶ Resume it</button></div>`:''}
  <p class="tl">Topic</p><label class="tpick"><select id="cgTopic">${cgTopicOpts(c)}</select></label><p class="tip" id="cgPoolN" style="margin:4px 0 0">${pool} questions available</p>
@@ -2094,7 +2099,7 @@ function classSetup(){clearInterval(cg.tick);const c=state.course,s=cgSet();if(!
  $('qArea').querySelectorAll('.cgT').forEach(b=>b.onclick=()=>{s.teams=+b.dataset.v;re()});
  $('qArea').querySelectorAll('.cgName').forEach(inp=>inp.oninput=()=>{s.names[+inp.dataset.i]=inp.value;LS.set('-cgsetup',s)});
  [['cgDbl','dbl'],['cgStreak','streak'],['cgWager','wager'],['cgBoss','boss']].forEach(([id,k])=>$(id).onchange=e=>{s[k]=e.target.checked;LS.set('-cgsetup',s)});
- if($('cgFsSetup'))$('cgFsSetup').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+ $('cgFsSetup').onclick=()=>{cgProj(!cg.proj);classSetup()};
  $('qArea').querySelectorAll('.cgMock').forEach(b=>b.onclick=()=>cgNew(CG_MOCKS[c].find(m=>m.id===b.dataset.m)));
  if($('cgResume'))$('cgResume').onclick=()=>{cg.g=LS.get('-class',null);cgOpen()};
  $('cgGo').onclick=()=>{if(saved&&saved.phase!=='end'&&!cgGo.arm){cgGo.arm=1;$('cgGo').textContent='Start over? The saved game is erased. Tap again';setTimeout(()=>{cgGo.arm=0;if($('cgGo'))$('cgGo').textContent='🎉 Start the Class Game'},4000);return}cgGo.arm=0;cgNew()}}
@@ -2111,15 +2116,23 @@ function cgNew(mock){const s=cgSet(),c=state.course;let pool=mock?[]:shuf(cgPool
 
 /* ---------- the projector view ---------- */
 function cgOpen(){const el=$('cg');el.classList.remove('hidden');document.body.classList.add('cgOn');document.body.style.overflow='hidden';cgDraw()}
-function cgClose(){clearInterval(cg.tick);cgSave();$('cg').classList.add('hidden');$('cg').innerHTML='';document.body.classList.remove('cgOn');document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});classSetup()}
+function cgClose(){clearInterval(cg.tick);cgSave();$('cg').classList.add('hidden');$('cg').innerHTML='';document.body.classList.remove('cgOn');document.body.style.overflow='';classSetup()}
 const cgQ=()=>BYID[cg.g.ids[cg.g.i]];
 const cgIsDbl=()=>cg.g.dbl.includes(cg.g.i),cgIsWager=()=>cg.g.i===cg.g.wagerAt;
 const cgMult=t=>cg.g.opts.streak&&t.streak>=3?1.5:1;
 function cgTop(extra=''){const g=cg.g,q=cgQ();return `<div class="top">${g.mock?`<span class="pill">📄 ${esc(g.mock.replace('Mock Final ',''))}</span>`:''}<span class="pill">Q ${Math.min(g.i+1,g.ids.length)} / ${g.ids.length}</span>${q&&g.phase!=='end'?`<span class="pill">${topicIcon(q.course,q.t)} ${esc(topicName(q.course,q.t))}</span>`:''}${q&&g.phase!=='end'&&g.phase!=='board'?(cgIsWager()?'<span class="pill wag">💰 Final Wager</span>':`<span class="pill ${cgIsDbl()?'dbl':''}">${cgIsDbl()?'⚡ DOUBLE • 200 pts':'100 pts'}</span>`):''}${extra}<span class="sp"></span>
- <button class="tb" id="cgMute" title="Sound on/off">${cg.muted?'🔇':'🔊'}</button><button class="tb" id="cgFs" title="Full screen (F)">⛶</button><button class="tb" id="cgX" title="Leave (the game is saved)">✖ Exit</button></div>`}
+ <button class="tb" id="cgMute" title="Sound on/off">${cg.muted?'🔇':'🔊'}</button><button class="tb ${cg.proj?'on':''}" id="cgFs" title="Projector view: big text, full screen (F)" aria-pressed="${cg.proj?'true':'false'}">🖥️ ${cg.proj?'Projector on':'Projector'}</button><button class="tb" id="cgX" title="Leave (the game is saved)">✖ Exit</button></div>`}
 function cgWireTop(){$('cgMute').onclick=()=>{cg.muted=!cg.muted;LS.set('-cgmute',cg.muted);$('cgMute').textContent=cg.muted?'🔇':'🔊'};$('cgFs').onclick=cgFull;$('cgX').onclick=()=>{if(!cgX.arm){cgX.arm=1;$('cgX').textContent='Tap again';setTimeout(()=>{cgX.arm=0;if($('cgX'))$('cgX').textContent='✖ Exit'},3000);return}cgX.arm=0;cgClose()}}
 function cgX(){}
-function cgFull(){try{document.fullscreenElement?document.exitFullscreen():$('cg').requestFullscreen()}catch(e){}}
+function cgFull(){cgProj(!cg.proj);if(cg.g&&!$('cg').classList.contains('hidden')){const b=$('cgFs');if(b){b.classList.toggle('on',cg.proj);b.setAttribute('aria-pressed',cg.proj);b.textContent='🖥️ '+(cg.proj?'Projector on':'Projector')}}else if(state.mode==='class')classSetup()}
+/* Projector view: bigger text everywhere in the Class Game, plus full screen when the browser allows it.
+   Big text never depends on full screen, so the button always does something you can see. */
+function cgProj(on){cg.proj=!!on;LS.set('-cgproj',cg.proj);document.body.classList.toggle('cgProj',cg.proj);cgFit();
+ const d=document,fsEl=d.fullscreenElement||d.webkitFullscreenElement;
+ if(cg.proj&&!fsEl){const el=d.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;let p;try{p=rq&&rq.call(el)}catch(e){p=Promise.reject(e)}
+  const tell=()=>toast((/Mac/.test(navigator.platform)?'Big text is on. For full screen press Control-Command-F.':'Big text is on. For full screen press F11.'),4500);
+  if(!rq)tell();else if(p&&p.catch)p.catch(tell)}
+ else if(!cg.proj&&fsEl){try{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}}}
 function cgQBody(reveal){const g=cg.g,q=cgQ();return `<div class="qtext">${qHTML(q)}</div><div class="opts">${g.order.map((k,i)=>`<div class="opt ${reveal?(k===0?'right':'dim'):''}"><span class="L">${'ABCD'[i]}</span><span>${optHTML(q,k)}</span></div>`).join('')}</div>`}
 function cgDraw(){const g=cg.g;clearInterval(cg.tick);if(!g)return;const el=$('cg');
  if(g.phase==='intro'){ /* wager setup comes before the last question; double points flashes in */
@@ -2149,7 +2162,7 @@ function cgDrawUp(){$('cg').innerHTML=cgTop()+`<div class="body">${cgQBody(false
 function cgReveal(){cg.g.phase='reveal';cgSave();cgSfx.ding();cgDrawReveal()}
 function cgPts(t){const g=cg.g;if(cgIsWager())return +(g.wagers[g.teams.indexOf(t)]||0);return Math.round((cgIsDbl()?200:100)*cgMult(t))}
 function cgDrawReveal(){const g=cg.g,q=cgQ(),wag=cgIsWager();
- $('cg').innerHTML=cgTop()+`<div class="body">${cgQBody(true)}<div class="why">✅ <b>${optHTML(q,0)}</b><br>${q.w}</div>
+ $('cg').innerHTML=cgTop()+`<div class="body rev">${cgQBody(true)}<div class="why">✅ <b>${optHTML(q,0)}</b><br>${q.w}</div>
   <p class="cgnote" style="margin-top:.8em">${g.stealMode?'🦹 <b>Steal:</b> tap the team that explains the answer best. A steal earns half points.':'Tap every team whose board shows the right letter'+(wag?' (wrong boards lose their wager).':'.')}</p>
   <div class="tiles">${g.teams.map((t,i)=>{const on=g.stealMode?g.steal.includes(i):g.marks.includes(i);const m=!wag&&!g.stealMode&&cgMult(t)>1?' 🔥':'';return `<button class="tile ${g.stealMode?'steal':''} ${on?'on':''}" data-i="${i}" style="--tc:${t.color}" aria-pressed="${on}"><span class="n">${(i+1)%10}</span>${esc(t.name)}${m}<span class="chk">${on?'✓':''}</span></button>`}).join('')}</div></div>
   <div class="bar">${!wag?`<button class="big plain" id="cgAll">✓ Everyone</button>`:''}${!wag&&!g.marks.length?`<button class="big gold" id="cgSteal">${g.stealMode?'↩ No steal':'🦹 Nobody? Steal!'}</button>`:''}<button class="big green" id="cgAward">🏅 Award points</button></div>`;
@@ -2206,6 +2219,13 @@ function cgDrawEnd(){const g=cg.g,R=cgRanked(),top=R.slice(0,3),N=g.per.length,r
   <div class="bar"><button class="big" id="cgAgain">🔁 Play again (same teams)</button><button class="big plain" id="cgDone">Done</button></div>`;
  cgWireTop();confetti(120);cgQR($('cgQr'),cgSetURL(g));$('cgQrBig').onclick=()=>{const b=$('cgQrBox');b.classList.toggle('zoom');$('cgQrBig').textContent=b.classList.contains('zoom')?'✖ Back to results':'⛶ Make the code bigger'};
  $('cgAgain').onclick=()=>{cgNew(g.mock?(CG_MOCKS[g.course]||[]).find(m=>m.name===g.mock):undefined)};$('cgDone').onclick=()=>{cg.g=null;cgSave();cgClose()}}
+/* projector auto-fit: biggest text that still fits the screen, never smaller than the normal view */
+function cgFit(){const el=$('cg');if(!el||el.classList.contains('hidden'))return;el.style.fontSize='';if(!cg.proj)return;const b=el.querySelector('.body');if(!b)return;
+ const base=20;let px=parseFloat(getComputedStyle(el).fontSize);
+ for(let n=0;n<30&&px>base&&b.scrollHeight>b.clientHeight+2;n++){px=Math.max(base,px*.95);el.style.fontSize=px+'px'}}
+{let raf=0;const sched=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(cgFit)};new MutationObserver(sched).observe($('cg'),{childList:true});addEventListener('resize',sched)}
+cg.proj=!!LS.get('-cgproj',false);if(cg.proj&&state.classOnly)document.body.classList.add('cgProj');
+{let t;document.addEventListener('mousemove',()=>{document.body.classList.remove('cgIdle');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('cgIdle'),3000)})}
 /* keyboard for the teacher's clicker or laptop */
 document.addEventListener('keydown',e=>{const g=cg.g;if(!g||$('cg').classList.contains('hidden'))return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;
  const k=e.key;

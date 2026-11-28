@@ -201,7 +201,7 @@ Example: https://itsdrdan.github.io/finalexam/?course=28B&mode=topic&topic=alcoh
 
 ## Class Game (teams on whiteboards, run from your projector)
 
-Open **https://itsdrdan.github.io/finalexam/class/?course=3A** (any course works) on the classroom computer and project it. The Class Game is not on the students' page: only this link opens it, in a teacher view with the student modes, sidebar and daily card hidden. 🖥️ Projector view makes the setup page full screen; the game screens already fill the screen. No student phones, accounts or internet connection for students.
+Open **https://itsdrdan.github.io/finalexam/class/?course=3A** (any course works) on the classroom computer and project it. The Class Game is not on the students' page: only this link opens it, in a teacher view with the student modes, sidebar and daily card hidden. 🖥️ **Projector view** (setup button, the 🖥️ button in the game, or the F key) makes the text bigger and sizes every question and answer screen to fit without scrolling, figures included. It also tries to go full screen; if the browser blocks that, a note gives the key to press (F11 on Windows, Control-Command-F on a Mac). The computer remembers the setting. No student phones, accounts or internet connection for students.
 
 1. Pick a topic (or all topics), 10–25 questions, 60–150 seconds per question, and 2–12 teams. Rename the teams if you like.
 2. Turn on the extras you want: ⚡ Double Points (about 1 in 5 questions), 🔥 streak bonus (×1.5 after 3 right in a row), 💰 Final Wager on the last question (bet up to your score, or up to 100 for teams at 100 or less; scores never drop below 0), 👾 Class vs. Boss (every right board hits a shared Boss).
