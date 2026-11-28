@@ -226,6 +226,14 @@ After a game, the setup page shows **🔁 Rematch the misses**: up to 5 of the l
 
 At the end, each phone shows **🎯 Practice the N you missed**: a personal practice set with only the questions that phone got wrong or did not answer (hints and step-by-step explanations), plus "Practice all N questions".
 
+### Power-ups
+
+With phones, **⚡ Power-ups** (on by default under Fun extras) gives each team (one phone per team) or each student one of each per game:
+- **✂️ 50/50**: two wrong answers are crossed out on that phone (on team phones, on every phone of that team). The phone never receives the right answer: the projector picks the two wrong letters and sends them only to that phone.
+- **🎲 Double Down** (not in "Every phone, in teams" mode, not on the Final Wager): use it before locking in. Right = 2× points; wrong = lose that question's points (a score never drops below 0). The reveal shows how many doubled down (🎲 on team tiles).
+
+Power-ups must be used before the answer is locked in. The Firebase rules allow the two new paths (games/<code>/pu and /cut); tools/firebase-rules.json is the published copy.
+
 ### Sure or guessing? (confidence tap)
 
 With phones, **😎 Sure or guessing?** (on by default under Fun extras) changes the lock-in popup to two buttons: **😎 I'm sure** and **🤔 I'm guessing**. The reveal shows "😎 Sure: 12 (9 right) • 🤔 Guessing: 8 (3 right)" and flags it when several students were **sure but wrong**: a misconception worth a minute. A student who was sure but wrong sees "You were sure on this one" on their phone. The teacher report adds a **⚠️ Sure but wrong** section (likely misconceptions first), a sure/guessing column for each question, and a "Sure but wrong" count for each student. Uncheck it to go back to a single Lock in button.

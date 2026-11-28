@@ -55,6 +55,9 @@ button{font:inherit;cursor:pointer}
 .kb{display:none}@media (hover:hover) and (pointer:fine){.kb{display:inline}}
 .dbr{display:grid;grid-template-columns:30px 1fr 26px;gap:8px;align-items:center;font-weight:900;margin:4px 0}.dbr .L{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:15px}
 .dbr .L0{background:#e0675a}.dbr .L1{background:#5b9fd3}.dbr .L2{background:#e8a33a}.dbr .L3{background:#5fae78}.dtrack{height:14px;background:#e9eef2;border-radius:999px;overflow:hidden}.dfill{display:block;height:100%;background:#263440;border-radius:999px}
+.pubar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.pu{border:2px solid #9a7fc9;background:#f4efff;color:#4b3478;border-radius:999px;font:inherit;font-weight:900;font-size:16px;padding:8px 14px;min-height:44px}
+.pu.on{border-color:#d8e2ea;background:#fff;color:#5d6d79;font-size:14px;padding:6px 12px;min-height:0}.pun{color:#5d6d79;font-size:13px;font-weight:700}
+.opt.cut{opacity:.25;text-decoration:line-through;filter:grayscale(1)}
 .sq2{font-weight:900;text-align:center;margin:12px 0 0;font-size:17px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .go{margin-top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-height:68px}
 .two .go small{font-size:13px;font-weight:800;opacity:.9;margin-top:2px}.go.sure{background:#4f9d69}.go.guess{background:#e8a33a}
@@ -122,6 +125,7 @@ async function join(){
   if(!pub){if(first){first=false;localStorage.removeItem('cgp-code');return screenCode(`No game with code ${S.code}. Check the screen and try again.`)}S.pub=null;return draw()}
   first=false;localStorage.setItem('cgp-code',S.code);S.pub=pub;draw()}));
  S.unsub.push(S.net.on(`games/${S.code}/players/${S.net.uid}`,me=>{S.me=me;draw()}));
+ S.unsub.push(S.net.on(`games/${S.code}/cut/${S.net.uid}`,c=>{S.cut=c;if(S.pub&&S.pub.phase==='q')draw()}));
  S.net.onConn(ok=>$('conn').classList.toggle('on',!ok));
 }
 
@@ -186,9 +190,21 @@ function screenQ(){const p=S.pub,q=p.q||{},open=p.phase==='q',rev=p.phase==='rev
  (rev&&S.ans&&S.ans.c===0&&mine===p.right?`<p class="note" style="margin:0 0 8px">🤔 Good guess! Read the explanation so next time you're sure.</p>`:'')+
  (rev&&S.ans&&mine!==p.right&&q.whyx&&q.whyx[mine]?`<div class="whyp"><b>🤔 Why not ${'ABCD'[mine]}?</b> ${q.whyx[mine]}</div>`:'')+
  (rev&&q.w?`<details class="stem expl"><summary>💡 Explanation</summary><div>${q.w}</div></details>`:'')+
- `<div class="opts">${(q.opts||[]).map((h,i)=>{let c='';if(rev){c=i===p.right?'right':(i===mine&&S.ans?'wrong':'dim')}else if(S.ans&&i===mine)c='on';return `<button class="opt ${c}" data-i="${i}" ${open&&!S.ans?'':'disabled'} aria-pressed="${S.ans&&i===mine?'true':'false'}"><span class="L">${'ABCD'[i]}</span><span>${h}</span></button>`}).join('')}</div>`;
- if(open){document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>ask(+b.dataset.i));clock()}
+ (open&&!S.ans?puBar(p):'')+(rev&&S.dd&&S.dd[p.i]?`<p class="stat ${mine===p.right&&S.ans?'ok':'no'}" style="font-size:17px">🎲 ${mine===p.right&&S.ans?'Double Down paid off: 2× points!':'Double Down: this one costs you points.'}</p>`:'')+
+ `<div class="opts">${(q.opts||[]).map((h,i)=>{const cut=open&&cutNow(p).includes(i);let c=cut?'cut':'';if(rev){c=i===p.right?'right':(i===mine&&S.ans?'wrong':'dim')}else if(S.ans&&i===mine)c='on';return `<button class="opt ${c}" data-i="${i}" ${open&&!S.ans&&!cut?'':'disabled'} aria-pressed="${S.ans&&i===mine?'true':'false'}"${cut?' aria-label="Removed by 50/50"':''}><span class="L">${'ABCD'[i]}</span><span>${h}</span></button>`}).join('')}</div>`;
+ if(open){document.querySelectorAll('.opt:not(.cut)').forEach(b=>b.onclick=()=>ask(+b.dataset.i));clock();
+  if($('pu5050'))$('pu5050').onclick=()=>usePU('5050');if($('puDD'))$('puDD').onclick=()=>usePU('dd')}
 }
+/* power-ups: one 50/50 and one Double Down per game (per team on team phones) */
+function cutNow(p){return S.cut&&String(S.cut.i)===String(p.i)?S.cut.x||[]:[]}
+function puBar(p){const q=p.q||{};if(!q.pu)return '';const used=(p.pu||{})[myKey()]||[0,0],dd=S.dd&&S.dd[p.i],cut=cutNow(p).length;
+ const f=cut?`<span class="pu on">✂️ 50/50 used</span>`:used[0]?'':`<button class="pu" id="pu5050">✂️ 50/50</button>`;
+ const d=!q.dd?'':dd?`<span class="pu on">🎲 Doubled down!</span>`:used[1]?'':`<button class="pu" id="puDD">🎲 Double Down</button>`;
+ return f||d?`<div class="pubar">${f}${d}${!used[0]&&!cut||(!used[1]&&q.dd&&!dd)?'<span class="pun">one each per game</span>':''}</div>`:''}
+function usePU(k){const p=S.pub;if(!p||p.phase!=='q'||S.ans)return;
+ if(k==='dd'&&!confirm('🎲 Double Down on this question?\nRight: 2× points. Wrong: you lose the points instead.\nYou only get one per game.'))return;
+ if(k==='dd'){S.dd=S.dd||{};S.dd[p.i]=1}vib(30);
+ S.net.set(`games/${S.code}/pu/${S.net.uid}`,{i:String(p.i),k,t:CGNET.TS}).then(()=>{if(k==='5050'){const b=$('pu5050');if(b){b.disabled=true;b.textContent='✂️ Removing…'}}else draw()}).catch(()=>{})}
 function markSel(){const mine=S.ans&&S.ans.a;document.querySelectorAll('.opt').forEach(b=>{const on=S.ans&&+b.dataset.i===mine;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(S.ans&&S.pub.phase==='q')b.disabled=true});const st=$('st');if(st&&S.pub.phase==='q')st.innerHTML=S.ans?`🔒 Locked in: <b>${'ABCD'[mine]}</b>${S.ans.c===1?' 😎 sure':S.ans.c===0?' 🤔 guessing':''}. Watch the screen.`:S.pub.round===2?'🗳️ <b>Vote again!</b> Pick the answer you believe now.':'Tap your answer, then lock it in.'}
 /* confirm before sending: tap a choice, then lock it in (an answer cannot be changed once locked) */
 function ask(i){if(S.pub.phase!=='q'||S.ans)return;vib(15);closeAsk();const h=((S.pub.q||{}).opts||[])[i]||'',conf=!!(S.pub.q||{}).conf;
