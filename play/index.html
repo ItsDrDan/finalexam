@@ -58,6 +58,8 @@ button{font:inherit;cursor:pointer}
 .pubar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.pu{border:2px solid #9a7fc9;background:#f4efff;color:#4b3478;border-radius:999px;font:inherit;font-weight:900;font-size:16px;padding:8px 14px;min-height:44px}
 .pu.on{border-color:#d8e2ea;background:#fff;color:#5d6d79;font-size:14px;padding:6px 12px;min-height:0}.pun{color:#5d6d79;font-size:13px;font-weight:700}
 .opt.cut{opacity:.25;text-decoration:line-through;filter:grayscale(1)}
+.mgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.mpick{border:2px solid #e2e8ee;background:#fff;border-radius:12px;font-size:26px;min-height:48px;padding:0}.mpick.on{border-color:#263440;background:#eef6ff;box-shadow:0 0 0 3px #26344022}
+.team .tm{font-size:22px;flex:none}.pcol .pm{display:block;font-size:30px;line-height:1.1}
 .sq2{font-weight:900;text-align:center;margin:12px 0 0;font-size:17px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .go{margin-top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-height:68px}
 .two .go small{font-size:13px;font-weight:800;opacity:.9;margin-top:2px}.go.sure{background:#4f9d69}.go.guess{background:#e8a33a}
@@ -105,6 +107,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const qs=new URLSearchParams(location.search);
 const S={net:null,code:(qs.get('g')||localStorage.getItem('cgp-code')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6),pub:null,me:null,ans:null,wag:null,unsub:[],tick:null,lastI:-1,lastPhase:''};
+const CG_M=['🦊','🐸','🐙','🦄','🐲','🐼','🦁','🐧','🐢','🦖','🦉','🐝','🦈','🐯','🐨','🦩','🧪','⚛️','🔬','🚀','⚡','🔥','💎','🌈'];
+let myM=(()=>{const v=localStorage.getItem('cgp-m');return v!=null&&+v<CG_M.length?+v:Math.floor(Math.random()*CG_M.length)})();
+const mGrid=label=>`<label class="f" style="margin-top:14px">${label}</label><div class="mgrid" role="radiogroup" aria-label="${label}">${CG_M.map((m,i)=>`<button type="button" class="mpick ${i===myM?'on':''}" data-m="${i}" role="radio" aria-checked="${i===myM}" aria-label="Mascot ${m}">${m}</button>`).join('')}</div>`;
+function wireM(){document.querySelectorAll('.mpick').forEach(b=>b.onclick=()=>{myM=+b.dataset.m;localStorage.setItem('cgp-m',myM);document.querySelectorAll('.mpick').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})})}
 const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 function screenCode(err){
@@ -156,26 +162,27 @@ function watchAns(){if(S.ansUn)S.ansUn();const p=S.pub;S.ansUn=S.net.on(`games/$
 const teamish=()=>S.pub.mode==='team'||S.pub.mode==='mix';
 function myKey(){return teamish()?String(S.me.team):S.net.uid}
 function myTeam(){const p=S.pub;return teamish()&&p.teams?p.teams[S.me.team]:null}
-function head(extra=''){const p=S.pub,t=myTeam();return `<div class="top"><span class="pill">Q ${Math.min((p.i|0)+1,p.n)} / ${p.n}</span>${p.q&&p.q.dbl&&p.phase!=='board'?'<span class="pill dbl">⚡ Double</span>':''}${p.q&&p.q.wager&&p.phase!=='board'?'<span class="pill dbl">💰 Wager</span>':''}<span class="sp"></span>${extra}</div><p class="note" style="margin:0 0 8px;text-align:left">${t?`Team <b style="color:${esc(t.color)}">${esc(t.name)}</b>${p.mode==='mix'&&S.me.name?` • <b>${esc(S.me.name)}</b>`:''}`:`<b>${esc(S.me.name)}</b>`}</p>`}
+function head(extra=''){const p=S.pub,t=myTeam();return `<div class="top"><span class="pill">Q ${Math.min((p.i|0)+1,p.n)} / ${p.n}</span>${p.q&&p.q.dbl&&p.phase!=='board'?'<span class="pill dbl">⚡ Double</span>':''}${p.q&&p.q.wager&&p.phase!=='board'?'<span class="pill dbl">💰 Wager</span>':''}<span class="sp"></span>${extra}</div><p class="note" style="margin:0 0 8px;text-align:left">${t?`${t.m!=null&&CG_M[t.m]&&p.mode==='team'?CG_M[t.m]+' ':S.me.m!=null&&CG_M[S.me.m]?CG_M[S.me.m]+' ':''}Team <b style="color:${esc(t.color)}">${esc(t.name)}</b>${p.mode==='mix'&&S.me.name?` • <b>${esc(S.me.name)}</b>`:''}`:`${S.me.m!=null&&CG_M[S.me.m]?CG_M[S.me.m]+' ':''}<b>${esc(S.me.name)}</b>`}</p>`}
 
 function screenJoin(){const p=S.pub;
  if(p.mode==='team'||p.mode==='mix'){const mix=p.mode==='mix';
   $('app').innerHTML=`<h1>👥 Pick your team</h1><p class="sub">Game ${esc(S.code)}. ${mix?'Everyone answers on their own phone. Your team scores its share of right answers.':'Only one phone per team is needed. If teammates join too, the last answer sent counts for the team.'}</p>
-  <div class="teams">${(p.teams||[]).map((t,i)=>`<button class="team" data-i="${i}" style="--tc:${esc(t.color)}"><span class="dot"></span>${esc(t.name)}</button>`).join('')}</div>
+  <div class="teams">${(p.teams||[]).map((t,i)=>`<button class="team" data-i="${i}" style="--tc:${esc(t.color)}">${t.m!=null&&CG_M[t.m]?`<span class="tm">${CG_M[t.m]}</span>`:'<span class="dot"></span>'}${esc(t.name)}</button>`).join('')}</div>
   <label class="f" for="nm" style="margin-top:14px">${mix?'Nickname (school-friendly)':'Your first name (optional)'}</label><input id="nm" type="text" maxlength="16" autocomplete="off" value="${esc(localStorage.getItem('cgp-name')||'')}">
-  <button class="go" id="go" disabled>Join ▸</button>`;
+  ${mGrid(mix?'Your mascot':'Pick a mascot for your team (optional)')}
+  <button class="go" id="go" disabled>Join ▸</button>`;wireM();
   let pick=-1;document.querySelectorAll('.team').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;document.querySelectorAll('.team').forEach(x=>x.classList.toggle('on',x===b));$('go').disabled=false});
   $('go').onclick=()=>{if(pick<0)return;const nm=$('nm').value.trim().replace(/\s+/g,' ').slice(0,16);if(mix&&nm.length<2){$('nm').focus();$('nm').placeholder='Type a nickname first';return}localStorage.setItem('cgp-name',nm);enter({name:nm||'',team:pick})};
  }else{
   $('app').innerHTML=`<h1>📱 Join game ${esc(S.code)}</h1><p class="sub">Pick a nickname your teacher can read on the screen. Keep it school-friendly.</p>
-  <div class="card"><label class="f" for="nm">Nickname</label><input id="nm" type="text" maxlength="16" autocomplete="off" value="${esc(localStorage.getItem('cgp-name')||'')}"><button class="go" id="go">Join ▸</button></div>`;
+  <div class="card"><label class="f" for="nm">Nickname</label><input id="nm" type="text" maxlength="16" autocomplete="off" value="${esc(localStorage.getItem('cgp-name')||'')}">${mGrid('Pick your mascot')}<button class="go" id="go">Join ▸</button></div>`;wireM();
   const go=()=>{const nm=$('nm').value.trim().replace(/\s+/g,' ').slice(0,16);if(nm.length<2){$('nm').focus();return}localStorage.setItem('cgp-name',nm);enter({name:nm,team:-1})};
   $('go').onclick=go;$('nm').onkeydown=e=>{if(e.key==='Enter')go()};
  }
  const nm=$('nm');if(nm&&!nm.value)setTimeout(()=>nm.focus(),50);
 }
 async function enter(me){const path=`games/${S.code}/players/${S.net.uid}`;
- try{await S.net.update(path,{name:me.name,team:me.team,t:CGNET.TS});S.net.presence(path+'/on')}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="err">That did not go through. Try again.</div>`)}}
+ try{localStorage.setItem('cgp-m',myM);await S.net.update(path,{name:me.name,team:me.team,m:myM,t:CGNET.TS});S.net.presence(path+'/on')}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="err">That did not go through. Try again.</div>`)}}
 
 function screenWait(icon,text){$('app').innerHTML=`${S.pub.phase==='lobby'?'':head()}<div class="big">${icon}</div><p class="msg">${esc(text)}</p>${myTeam()?`<p class="note">${S.pub.mode==='mix'?'You\'re on team':'Answering for team'} <b>${esc(myTeam().name)}</b>.</p>`:''}${S.pub.phase==='lobby'?`<p class="note">Wrong team or name? <a href="#" id="redo">Change it</a></p>`:''}`;
  if($('redo'))$('redo').onclick=e=>{e.preventDefault();S.net.update(`games/${S.code}/players/${S.net.uid}`,{name:null,team:null})}}
@@ -250,7 +257,7 @@ function screenEnd(){const p=S.pub,sc=(p.sc||{})[myKey()];const r=sc?sc[1]:0,top
  const order=top.length===3?[1,0,2]:top.map((x,i)=>i),H=['130px','100px','78px'],medal=['🥇','🥈','🥉'];
  const who=teamy?(t?`Team <b style="color:${esc(t.color)}">${esc(t.name)}</b>`:'Your team'):'You';
  $('app').innerHTML=`<h1>🏆 Game over!</h1>
- <div class="podium" aria-label="Top 3">${order.map(k=>{const x=top[k];if(!x)return '';const meTop=sc&&x[3]===r&&((teamy&&t&&x[0]===t.name)||(!teamy&&x[0]===S.me.name));return `<div class="pcol ${meTop?'me':''}" style="--tc:${esc(x[2]||'#5b9fd3')};--d:${k===0?0.9:k===1?0.5:0.2}s"><div class="pn">${esc(x[0])}</div><div class="ps">${Number(x[1]).toLocaleString()}</div><div class="pb" style="--h:${H[Math.min(2,(x[3]||k+1)-1)]}">${medal[(x[3]||k+1)-1]||medal[k]}</div></div>`}).join('')}</div>
+ <div class="podium" aria-label="Top 3">${order.map(k=>{const x=top[k];if(!x)return '';const meTop=sc&&x[3]===r&&((teamy&&t&&x[0]===t.name)||(!teamy&&x[0]===S.me.name));return `<div class="pcol ${meTop?'me':''}" style="--tc:${esc(x[2]||'#5b9fd3')};--d:${k===0?0.9:k===1?0.5:0.2}s"><div class="pn">${x[4]!=null&&CG_M[x[4]]?`<span class="pm">${CG_M[x[4]]}</span>`:''}${esc(x[0])}</div><div class="ps">${Number(x[1]).toLocaleString()}</div><div class="pb" style="--h:${H[Math.min(2,(x[3]||k+1)-1)]}">${medal[(x[3]||k+1)-1]||medal[k]}</div></div>`}).join('')}</div>
  ${sc?`<div class="finish ${r<=3?'top':''}"><div class="fr">${r<=3?medal[r-1]:'🎉'} ${who} finished <b>${r===1?'1st':r===2?'2nd':r===3?'3rd':'#'+r}</b> of ${p.nP||'?'}</div><div class="fs">Final score ${Number(sc[0]).toLocaleString()}${mine.length?` • You got <b>${nr} of ${mine.length}</b> right`:''}</div></div>`:''}`
  +practiceLinks(p,m);
  if(sc&&r<=3&&!S.partied){S.partied=1;party();vib([60,40,60,40,120])}}

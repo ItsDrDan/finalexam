@@ -230,6 +230,11 @@ After a game, the setup page shows **🔁 Rematch the misses**: up to 5 of the l
 
 At the end, each phone shows **🎯 Practice the N you missed**: a personal practice set with only the questions that phone got wrong or did not answer (hints and step-by-step explanations), plus "Practice all N questions".
 
+### Mascots and lobby music
+
+- **Mascots**: every team has a mascot emoji (🦊 🐸 🐙 …). On the setup page, tap a team's mascot to change it. With one phone per team, the phone that joins picks the team's mascot; with student phones, each student picks their own when joining. Mascots show on the team tiles, scoreboard, podium and phones.
+- **Lobby music**: an upbeat loop plays on the projector while students join and stops when the game starts. **🎵 Music on/off** in the lobby's top bar turns it off (remembered), and 🔊 mutes everything.
+
 ### Power-ups
 
 With phones, **⚡ Power-ups** (on by default under Fun extras) gives each team (one phone per team) or each student one of each per game:

@@ -33,6 +33,9 @@
             "on": {
               ".validate": "newData.isBoolean()"
             },
+            "m": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 63"
+            },
             "$other": {
               ".validate": false
             }
