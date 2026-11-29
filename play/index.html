@@ -106,6 +106,7 @@ a{color:#2f6fa3;font-weight:800}
 <main id="app" aria-live="polite"><h1>🎉 Class Game</h1><p class="sub">Loading…</p></main>
 <div class="conn" id="conn">Reconnecting…</div>
 <script src="../assets/mascots.js"></script>
+<script src="../assets/namefilter.js"></script>
 <script src="../assets/cgnet.js"></script>
 <script>
 /* The phone side of the Class Game: join with the code on the screen, answer A–D, see your score.
@@ -206,6 +207,9 @@ function screenJoin(){const p=S.pub;
  const nm=$('nm');if(nm&&!nm.value)setTimeout(()=>nm.focus(),50);
 }
 async function enter(me){const path=`games/${S.code}/players/${S.net.uid}`;
+ /* rude nicknames never leave the phone (the classroom computer checks again) */
+ if(me.name&&window.cgBadName&&cgBadName(me.name)){localStorage.removeItem('cgp-name');const e=document.querySelector('.err.nmerr');if(e)e.remove();
+  $('app').insertAdjacentHTML('afterbegin',`<div class="err nmerr" role="alert">🙅 That nickname isn't school-friendly. Pick another one.</div>`);const n=$('nm');if(n){n.value='';n.focus()}return}
  try{localStorage.setItem('cgp-m',myM);await S.net.update(path,{name:me.name,team:me.team,m:myM,t:CGNET.TS});S.onPath=path+'/on';S.net.presence(S.onPath)}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="err">That did not go through. Try again.</div>`)}}
 
 function screenWait(icon,text){$('app').innerHTML=`${S.pub.phase==='lobby'?'':head()}<div class="big">${icon}</div><p class="msg">${esc(text)}</p>${myTeam()?`<p class="note">${S.pub.mode==='mix'?'You\'re on team':'Answering for team'} <b>${esc(myTeam().name)}</b>.</p>`:''}${S.pub.phase==='lobby'?`<p class="note">Wrong team or name? <a href="#" id="redo">Change it</a></p>`:''}`;

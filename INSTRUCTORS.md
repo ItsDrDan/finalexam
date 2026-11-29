@@ -262,6 +262,9 @@ Students (phones) or teams (whiteboards, team phones) earn badges during the gam
 
 With the Final Boss on, once the class knocks the Boss down to **25% HP or less**, it gets enraged: the screen turns red, every question left is **double points** (and does double damage to the Boss), and phones show 👾 Boss rage. It does not apply to the Final Wager or a tie-breaker, and it ends when the Boss is knocked out.
 
+### 🙈 Nickname filter (phones)
+Phones refuse nicknames with common swears, slurs and sexual words, including tricks like 5h1t, f.u.c.k and BigDick ("That nickname isn't school-friendly. Pick another one."). The classroom computer checks again, so a name that sneaks around the phone page shows as **🙈 Player 12** on the projector, the scoreboard and the report. Normal names that happen to contain a word (Dickens, Hancock, Cassandra) are fine. In the lobby you can still tap a name twice to remove it. The word lists are in assets/namefilter.js.
+
 ### ⏱️ Speed bonus (phones)
 Turn on **⏱️ Speed bonus** in setup (it shows once you pick a phone mode; it is on by default). A right answer earns up to **+50** more the faster it comes in (**+100** on Double questions), counted from the classroom clock: answering with 90% of the time left earns +45, with half left +25. The scoreboard shows the speed part (⏱️ +45) and each phone shows it under its score. With one phone per team, the team's locked-in answer counts; with every phone in teams, the team gets the average of its members' bonuses. No bonus on the Final Wager or a tie-breaker, and the printed mock presets leave it off so nobody rushes.
 

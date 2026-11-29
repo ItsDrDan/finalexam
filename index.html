@@ -725,15 +725,19 @@ function dailyPick(c){const now=Date.now(),day=864e5,used={},picked=[];
  while(picked.length<5&&scored.length){const tot=scored.reduce((n,[,v])=>n+v,0);let r=Math.random()*tot,i=0;for(;i<scored.length;i++){r-=scored[i][1];if(r<=0)break}i=Math.min(i,scored.length-1);const q=scored[i][0];picked.push(q.id);used[q.t]=1;scored.splice(i,1);
   if(picked.length<5&&scored.some(([x])=>!used[x.t]))scored=scored.filter(([x])=>!used[x.t])}/* spread the five over different topics when possible */
  return picked}
-function dailyRefresh(){if(DAILY.date!==today()){DAILY.date=today();DAILY.sets={};DAILY.done={};if(DAILY.lastDone&&DAILY.lastDone!==today()&&DAILY.lastDone!==yesterday())DAILY.dayStreak=0;saveDaily()}
+/* a Daily 5 run started before midnight belongs to the day it started: the day does not roll over under it,
+   so its answers, its 5-of-5 and the streak count for that day (the new day starts after it) */
+const dailyRunOpen=()=>{const q=state.quick;return state.mode==='quick'&&q&&q.daily&&q.day===DAILY.date&&(DAILY.done[q.c||state.course]||0)<5};
+const dayBefore=k=>{const [y,m,d]=k.split('-').map(Number);return dayKey(new Date(y,m-1,d-1))};
+function dailyRefresh(){if(DAILY.date!==today()&&!dailyRunOpen()){DAILY.date=today();DAILY.sets={};DAILY.done={};if(DAILY.lastDone&&DAILY.lastDone!==today()&&DAILY.lastDone!==yesterday())DAILY.dayStreak=0;saveDaily()}
  const c=state.course;if(!DAILY.sets[c]||!DAILY.sets[c].length||!DAILY.sets[c].every(id=>BYID[id])){const pk=dailyPick(c);if(pk.length){DAILY.sets[c]=pk;DAILY.done[c]=0;saveDaily()}}}
 const dailyDone=()=>DAILY.date===today()&&(DAILY.done[state.course]||0)>=5;
 function renderDaily(){dailyRefresh();const c=C(),n=DAILY.done[state.course]||0,st=DAILY.dayStreak?` 🔥 ${DAILY.dayStreak}-day streak`:'';
  $('daily').innerHTML=dailyDone()?`<span class="dt"><b>🗓️ Daily 5: done for today ✓${st}</b>Come back tomorrow for five more ${c.name} questions.</span><button disabled>Done</button>`
  :`<span class="dt"><b>🗓️ Daily 5${st}</b>${n?`${n} of 5 done today.`:`Five quick ${c.name} questions on what you missed or haven't seen lately.`}</span><button id="dailyGo">${n?'Continue':'Start'} ▸</button>`;
  const b=$('dailyGo');if(b)b.onclick=()=>{state.mode='quick';state.dailyReq=1;ui.mode='quick';saveUI();buildModes();start();if(innerWidth<1000)$('practice').scrollIntoView({behavior:'smooth',block:'start'})}}
-function dailyFinish(ok){const c=state.course;dailyRefresh();DAILY.done[c]=Math.min(5,(DAILY.done[c]||0)+1);let bonus=0;
- if(DAILY.done[c]===5&&DAILY.lastDone!==today()){DAILY.dayStreak=DAILY.lastDone===yesterday()?DAILY.dayStreak+1:1;DAILY.lastDone=today();bonus=25;addXP(bonus);J.dailyBest=Math.max(J.dailyBest||0,DAILY.dayStreak)}
+function dailyFinish(ok){const c=state.course;dailyRefresh();const day=DAILY.date;DAILY.done[c]=Math.min(5,(DAILY.done[c]||0)+1);let bonus=0;
+ if(DAILY.done[c]===5&&DAILY.lastDone!==day){DAILY.dayStreak=DAILY.lastDone===dayBefore(day)?DAILY.dayStreak+1:1;DAILY.lastDone=day;bonus=25;addXP(bonus);J.dailyBest=Math.max(J.dailyBest||0,DAILY.dayStreak)}
  saveDaily();renderDaily();return bonus}
 const jBlank=()=>({xp:0,correct:0,best:0,modes:{},badges:{},boss:{},perfectQuick:0,blitz:{},dailyBest:0});let J=Object.assign(jBlank(),LS.get('-journey',{}));
 const saveJ=()=>{if(!holdSave)LS.set('-journey',J)};
@@ -782,7 +786,7 @@ function start(){clearInterval(boss.tick);clearInterval(blitz.tick);if(typeof cg
  practiceChrome(true);$('newBtn').textContent='New Question ↻';
  if(state.mode==='topic')topicChips();
  if(state.mode==='quick'&&state.setReq){const ids=state.setReq;state.setReq=null;state.quick={list:ids.map(id=>BYID[id]).filter(Boolean),i:0,score:0,res:[],set:ids};$('modeTitle').textContent='📱 Class practice set'}
- else if(state.mode==='quick'&&state.dailyReq){state.dailyReq=0;dailyRefresh();const c=state.course,done=DAILY.done[c]||0;const ids=DAILY.sets[c].slice(done);state.quick={list:ids.map(id=>BYID[id]),i:0,score:0,res:[],daily:1,n:5,off:done};$('modeTitle').textContent='🗓️ Daily 5';if(!ids.length){renderDaily();practiceChrome(false);$('qArea').innerHTML=`<div class="fb info" style="margin-top:14px">🗓️ <b>Daily 5 is done for today.</b> Come back tomorrow!</div>`;return}}
+ else if(state.mode==='quick'&&state.dailyReq){state.dailyReq=0;dailyRefresh();const c=state.course,done=DAILY.done[c]||0;const ids=DAILY.sets[c].slice(done);state.quick={list:ids.map(id=>BYID[id]),i:0,score:0,res:[],daily:1,n:5,off:done,day:DAILY.date,c};$('modeTitle').textContent='🗓️ Daily 5';if(!ids.length){renderDaily();practiceChrome(false);$('qArea').innerHTML=`<div class="fb info" style="margin-top:14px">🗓️ <b>Daily 5 is done for today.</b> Come back tomorrow!</div>`;return}}
  else if(state.mode==='quick'){state.quick={list:shuf(examPool(state.course)).slice(0,10),i:0,score:0,res:[]};if(C().exams){$('topicRow').innerHTML=examPick('qex');$('topicRow').querySelectorAll('.qex').forEach(b=>b.onclick=()=>{setExam(b.dataset.e);state.quick=null;start()})}}
  next()}
 /* ---------- topic chips ---------- */
@@ -2105,6 +2109,7 @@ body.cgProj.classonly .cgset{font-size:1.35em}body.cgProj.classonly .hero{paddin
 </style>
 <div id="cg" class="hidden" role="dialog" aria-modal="true" aria-label="Class Game"></div>
 <script src="assets/mascots.js"></script>
+<script src="assets/namefilter.js"></script>
 <script src="assets/cgnet.js"></script>
 <script>
 /* Class Game (v66): the teacher projects this; teams of 3–4 write A/B/C/D on whiteboards and hold them up when time runs out.
@@ -2393,13 +2398,16 @@ function cgNetNew(g,s,prev){const keep=prev&&prev.net&&prev.net.how===s.how&&cgN
  g.net={how:s.how,code:keep||CGNET.code()};g.phase='lobby';
  if(s.how==='solo'){g.teams=[];g.bossMax=4;g.boss=4}
  if(keep){['ans','wag','pu','cut'].forEach(k=>cgN.net.remove(`games/${keep}/${k}`))}}
+/* a nickname that is not school-friendly (assets/namefilter.js) shows as "🙈 Player 12" on the projector, the
+   scoreboard and the report; the phone page already refuses it, so this only catches a student who went around it */
+function cgCleanPlayers(P){if(!window.cgBadName)return P;Object.keys(P).forEach(u=>{const p=P[u];if(p&&p.name&&cgBadName(p.name)){let h=0;for(const ch of u)h=(h*31+ch.charCodeAt(0))%90;P[u]=Object.assign({},p,{name:'🙈 Player '+(h+10)})}});return P}
 async function cgNetAttach(){const g=cg.g;cgN.un.forEach(u=>u());cgN.un=[];if(cgN.ansUn)cgN.ansUn();cgN.ansUn=null;cgN.ansI=-1;cgN.players={};cgN.ans={};cgN.wag={};
  try{cgN.net=await CGNET.open()}catch(e){toast('Phones could not connect. Check the internet, or switch to whiteboards.');return}
  if(cg.g!==g)return;
  try{await cgN.net.update('games/'+g.net.code,{host:cgN.net.uid,made:CGNET.TS})}
  catch(e){g.net.code=CGNET.code();LS.set('-class',g);return cgNetAttach()}
  const base='games/'+g.net.code;cg.lastPub=null;cgPub();
- cgN.un.push(cgN.net.on(base+'/players',v=>{cgN.players=v||{};cgNetPlayers()}));
+ cgN.un.push(cgN.net.on(base+'/players',v=>{cgN.players=cgCleanPlayers(v||{});cgNetPlayers()}));
  cgN.un.push(cgN.net.on(base+'/wag',v=>{cgN.wag=v||{};cgNetWagers()}));
  cgN.un.push(cgN.net.on(base+'/pu',v=>cgNetPU(v||{})));
  cgN.net.onConn(ok=>{cg.netOK=ok;if(!ok)toast('⚠️ Phone link lost. Reconnecting…')});
