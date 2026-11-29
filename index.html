@@ -2161,6 +2161,7 @@ function classSetup(){clearInterval(cg.tick);const c=state.course,s=cgSet();if(!
   <label><input type="checkbox" id="cgWager" ${s.wager?'checked':''}><span>💰 <b>Final Wager</b><small>Teams bet points on the last question.</small></span></label>
   ${(s.how||'boards')!=='boards'&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgPU" ${s.pu!==false?'checked':''}><span>⚡ <b>Power-ups</b><small>Each ${s.how==='team'?'team':'student'} gets one ✂️ 50/50 (two wrong answers vanish)${s.how==='mix'?'':' and one 🎲 Double Down (right = 2× points, wrong = lose the points)'} per game.</small></span></label>`:''}
   ${(s.how||'boards')!=='boards'&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgConf" ${s.conf!==false?'checked':''}><span>😎 <b>Sure or guessing?</b><small>Phones lock in with "I'm sure" or "I'm guessing". The reveal shows who was sure but wrong.</small></span></label>`:''}
+  ${(s.how||'boards')!=='boards'&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgSpd" ${s.spd!==false?'checked':''}><span>⏱️ <b>Speed bonus</b><small>A right answer earns up to +50 more the faster it comes in (+100 on Double questions). Mock presets leave it off so nobody rushes.</small></span></label>`:''}
   <label><input type="checkbox" id="cgBoss" ${s.boss?'checked':''}><span>👾 <b>Class vs. Boss</b><small>Every right answer hits the Boss. Can the class knock it out?</small></span></label></div>
  ${CG_MOCKS[c]?`<p class="tl">📄 Or go over a printed ${COURSES[c].n===70?'55':'30'}-minute mock ${c==='3B'?'exam':'final'}</p><p class="tip" style="margin:2px 0 0">All ${CG_MOCKS[c][0].ids.length} questions in the booklet's order, with the same A–D letters. Uses the teams, seconds and extras above.</p><div class="row">${CG_MOCKS[c].map(m=>`<button class="chipb cgMock" data-m="${m.id}">📄 ${m.name}</button>`).join('')}</div>`:''}
  <div class="btnrow" style="grid-template-columns:1fr"><button class="btn coral" id="cgGo" style="font-size:19px">🎉 Start the Class Game</button></div></div>`;
@@ -2179,7 +2180,7 @@ function classSetup(){clearInterval(cg.tick);const c=state.course,s=cgSet();if(!
   box.querySelectorAll('.mp').forEach(x=>x.onclick=()=>{s.mas[i]=+x.dataset.m;LS.set('-cgsetup',s);box.hidden=true;b.innerHTML=cgMI(s.mas[i]);b.setAttribute('aria-label',`Team ${i+1} mascot ${cgML(s.mas[i])}`);b.setAttribute('aria-expanded','false');b.focus()});
   (box.querySelector('.mp.on')||box.querySelector('.mp:not([disabled])')).focus()});
  $('qArea').querySelectorAll('.cgName').forEach(inp=>inp.oninput=()=>{s.names[+inp.dataset.i]=inp.value;LS.set('-cgsetup',s)});
- [['cgDbl','dbl'],['cgStreak','streak'],['cgWager','wager'],['cgBoss','boss'],['cgConf','conf'],['cgPU','pu']].filter(([id])=>$(id)).forEach(([id,k])=>$(id).onchange=e=>{s[k]=e.target.checked;LS.set('-cgsetup',s)});
+ [['cgDbl','dbl'],['cgStreak','streak'],['cgWager','wager'],['cgBoss','boss'],['cgConf','conf'],['cgPU','pu'],['cgSpd','spd']].filter(([id])=>$(id)).forEach(([id,k])=>$(id).onchange=e=>{s[k]=e.target.checked;LS.set('-cgsetup',s)});
  $('cgFsSetup').onclick=()=>{cgProj(!cg.proj);classSetup()};
  $('qArea').querySelectorAll('.cgMock').forEach(b=>b.onclick=()=>cgNew(CG_MOCKS[c].find(m=>m.id===b.dataset.m)));
  if($('cgLastRep'))$('cgLastRep').onclick=()=>cgReport(LS.get('-cglast',null));
@@ -2198,7 +2199,7 @@ function cgNew(mock){const cgPrev=cg.g;const s=cgSet(),c=state.course;let pool=m
  if(!ids.length){toast('No questions for that topic yet.');return}
  const n=ids.length,last=s.wager&&n>=5?n-1:-1;const dbl=[];if(s.dbl){const cand=shuf([...Array(n).keys()].filter(i=>i>0&&i!==last));dbl.push(...cand.slice(0,Math.max(1,Math.round(n/5))))}
  const teams=Array.from({length:s.teams},(_,i)=>({name:(s.names[i]||CG_NAMES[i]).trim()||CG_NAMES[i],color:CG_COLORS[i],m:(s.mas||[])[i]??i,score:0,streak:0,right:0}));
- cg.g={v:1,section:(s.section||'').trim(),course:c,topic:s.topic,ids,i:0,sec:s.sec,left:s.sec*1000,opts:{streak:s.streak,boss:s.boss,conf:s.conf!==false,pu:s.pu!==false&&!!s.how&&s.how!=='boards'},puUsed:{},ddNow:{},cutNow:{},dbl,wagerAt:last,wagers:{},teams,ords:mock&&ids.length===mock.ids.length?mock.ord:null,mock:mock?mock.name:null,phase:'intro',marks:[],steal:[],stealMode:false,hist:[],bossMax:Math.max(4,Math.round(n*s.teams*.6)),boss:0,per:[],order:shuf([0,1,2,3]),date:Date.now()};
+ cg.g={v:1,section:(s.section||'').trim(),course:c,topic:s.topic,ids,i:0,sec:s.sec,left:s.sec*1000,opts:{streak:s.streak,boss:s.boss,conf:s.conf!==false,pu:s.pu!==false&&!!s.how&&s.how!=='boards',spd:s.spd!==false&&!!s.how&&s.how!=='boards'&&!(mock&&mock.id!=='rematch')},puUsed:{},ddNow:{},cutNow:{},dbl,wagerAt:last,wagers:{},teams,ords:mock&&ids.length===mock.ids.length?mock.ord:null,mock:mock?mock.name:null,phase:'intro',marks:[],steal:[],stealMode:false,hist:[],bossMax:Math.max(4,Math.round(n*s.teams*.6)),boss:0,per:[],order:shuf([0,1,2,3]),date:Date.now()};
  cg.g.boss=cg.g.bossMax;if(cgPrev&&cgPrev.rtok){cg.g.rtok=cgPrev.rtok;cg.g.rok=cgPrev.rok||{};if(!cg.g.net&&cgPrev.rcode&&!cgPrev.net)cg.g.rcode=cgPrev.rcode;else if(cgPrev.rcode&&!cgPrev.net)cgRemEnd(cgPrev)}if(mock)cg.g.mockDef={id:mock.id,name:mock.name,ids:mock.ids,ord:mock.ord};if(s.how&&s.how!=='boards'&&window.CGNET&&CGNET.ready)cgNetNew(cg.g,s,cgPrev);J.modes.class=1;saveJ();cgSave();cgOpen()}
 
 /* ---------- the projector view ---------- */
@@ -2227,7 +2228,7 @@ function cgDraw(){const g=cg.g;clearInterval(cg.tick);if(!g)return;const el=$('c
  if(g.phase==='lobby')return cgDrawLobby();cgMusic.stop();
  if(g.phase==='intro'){ /* wager setup comes before the last question; double points flashes in */
   if(cgIsWager()&&!g.wagerSet){g.phase='wager';cgSave();return cgDraw()}
-  g.phase='q';g.left=g.sec*1000;g.round=1;g.ddNow={};g.cutNow={};g.r1=null;g.order=g.ords?g.ords[g.i].slice():shuf([0,1,2,3]);g.marks=[];g.tl=null;g.dist=null;g.whyI=null;g.frac=null;g.mem=null;g.rc=null;g.pa=null;g.tcf=null;g.conf=null;g.fast=null;g.steal=[];g.stealMode=false;cgSave();
+  g.phase='q';g.left=g.sec*1000;g.round=1;g.spd={};g.ddNow={};g.cutNow={};g.r1=null;g.order=g.ords?g.ords[g.i].slice():shuf([0,1,2,3]);g.marks=[];g.tl=null;g.dist=null;g.whyI=null;g.frac=null;g.mem=null;g.rc=null;g.pa=null;g.tcf=null;g.conf=null;g.fast=null;g.steal=[];g.stealMode=false;cgSave();
   if(cgIsTb()){cgDrawQ();el.insertAdjacentHTML('beforeend','<div class="banner tbb fade">⚔️ SUDDEN DEATH! ⚔️</div>');cgSfx.dbl()}
   else if(cgIsRage()&&!g.dbl.includes(g.i)){cgDrawQ();el.insertAdjacentHTML('beforeend','<div class="banner rageb fade">👾 BOSS RAGE • DOUBLE!</div>');cgSfx.buzz()}
   else if(cgIsDbl()){cgDrawQ();el.insertAdjacentHTML('beforeend','<div class="banner dbl fade">⚡ DOUBLE POINTS! ⚡</div>');cgSfx.dbl();confetti(40)}else cgDrawQ();return}
@@ -2270,7 +2271,7 @@ function cgDrawDiscuss(){const g=cg.g,d=g.r1&&g.r1.dist,max=d?Math.max(1,...d):1
  const clk=()=>{const s=Math.max(0,Math.ceil(g.dleft/1000)),c=$('cgDClock');if(c){c.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');c.className='clock'+(s<=10?' low':'')}};clk();
  let last=Date.now(),beeped=false;cg.tick=setInterval(()=>{const now=Date.now(),dt=now-last;last=now;if(dt>3000)return;g.dleft-=dt;clk();if(g.dleft<=0&&!beeped){beeped=true;cgSfx.ding();toast('Time to vote again!')}},250);
  $('cgDAdd').onclick=()=>{g.dleft=Math.max(0,g.dleft)+30000;beeped=false;clk();cgSave()};
- $('cgVote2').onclick=()=>{clearInterval(cg.tick);g.round=2;g.phase='q';g.left=Math.max(30,Math.round(g.sec/2/10)*10)*1000;g.paused=false;g.marks=[];g.tl=null;g.dist=null;cgSave();cgDrawQ();
+ $('cgVote2').onclick=()=>{clearInterval(cg.tick);g.round=2;g.phase='q';g.left=Math.max(30,Math.round(g.sec/2/10)*10)*1000;g.spd={};g.paused=false;g.marks=[];g.tl=null;g.dist=null;cgSave();cgDrawQ();
   $('cg').insertAdjacentHTML('beforeend','<div class="banner fade">🗳️ VOTE AGAIN!</div>');cgSfx.dbl()}}
 /* the answer key for this vote: round 2 answers go to their own path, so first votes never count twice */
 const cgAK=()=>{const g=cg.g;return g.round===2?g.i+'r':String(g.i)};
@@ -2298,16 +2299,16 @@ function cgWhyNot(){const g=cg.g,q=cgQ();if(!q||!q.x)return '';const right=g.ord
 function cgMark(i){const g=cg.g;if(g.phase!=='reveal'||i>=g.teams.length)return;if(cgIsTb()){if(!g.tb.teams.includes(i))return;g.marks=g.marks[0]===i?[]:[i];cgSave();return cgDrawReveal()}const a=g.stealMode?g.steal:g.marks;const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);cgSave();cgDrawReveal()}
 function cgAward(){const g=cg.g,wag=cgIsWager();g.hist.push(JSON.stringify({teams:g.teams,boss:g.boss,per:g.per,rep:g.rep||[],marks:g.marks,steal:g.steal,stealMode:g.stealMode,rage:g.rage||0}));
  if(cgIsTb()){g.delta=g.teams.map(()=>0);g.hitNow=0;g.bNew=[];g.tb.win=g.marks.length===1?g.marks[0]:null;if(g.tb.win!=null){g.teams[g.tb.win].score+=50;g.delta[g.tb.win]=50;cgSfx.win();confetti(60)}g.phase='board';cgSave();return cgDrawBoard(true)}
- (g.rep=g.rep||[]).push({id:g.ids[g.i],fast:g.fast??null,order:g.order.slice(),dist:g.dist||null,tl:g.tl?g.tl.slice():null,cf:g.tcf?g.tcf.slice():null,pa:g.pa||null,frac:g.frac?g.frac.slice():null,mem:g.mem?g.mem.slice():null,rc:g.rc?g.rc.slice():null,conf:g.conf||null,r1:g.r1&&g.r1.pct!=null?g.r1:null,marks:g.marks.slice(),steal:g.stealMode?g.steal.slice():[],n:g.teams.length,dbl:!!cgIsDbl(),wag:!!wag});
- g.delta=g.teams.map(()=>0);let hits=0;
- g.teams.forEach((t,i)=>{const ok=g.marks.includes(i),st=g.stealMode&&g.steal.includes(i);
-  if(g.frac&&!wag){const p=Math.round((cgIsDbl()?200:100)*(g.frac[i]||0)*cgMult(t));g.delta[i]=p;t.score+=p;if(ok){t.right++;t.streak++;hits++}else t.streak=0;return}
+ (g.rep=g.rep||[]).push({id:g.ids[g.i],fast:g.fast??null,order:g.order.slice(),dist:g.dist||null,tl:g.tl?g.tl.slice():null,cf:g.tcf?g.tcf.slice():null,pa:g.pa||null,frac:g.frac?g.frac.slice():null,mem:g.mem?g.mem.slice():null,rc:g.rc?g.rc.slice():null,conf:g.conf||null,r1:g.r1&&g.r1.pct!=null?g.r1:null,marks:g.marks.slice(),steal:g.stealMode?g.steal.slice():[],n:g.teams.length,dbl:!!cgIsDbl(),wag:!!wag});const REP=g.rep[g.rep.length-1];
+ g.delta=g.teams.map(()=>0);g.sb=g.teams.map(()=>0);let hits=0;
+ g.teams.forEach((t,i)=>{const sb=g.marks.includes(i)||(g.frac&&g.frac[i]>0)?cgSpdBonus(i):0;if(sb){g.sb[i]=sb;g.delta[i]+=sb;t.score+=sb}const ok=g.marks.includes(i),st=g.stealMode&&g.steal.includes(i);
+  if(g.frac&&!wag){const p=Math.round((cgIsDbl()?200:100)*(g.frac[i]||0)*cgMult(t));g.delta[i]+=p;t.score+=p;if(ok){t.right++;t.streak++;hits++}else t.streak=0;return}
   const dd=!wag&&g.ddNow&&g.ddNow[g.net&&g.net.how==='solo'?t.pid:String(i)];
-  if(ok){const p=cgPts(t)*(dd?2:1);g.delta[i]=p;t.score+=p;t.right++;t.streak++;hits++}
+  if(ok){const p=cgPts(t)*(dd?2:1);g.delta[i]+=p;t.score+=p;t.right++;t.streak++;hits++}
   else if(dd&&!st){const p=Math.min(cgIsDbl()?200:100,Math.max(0,t.score));g.delta[i]=-p;t.score-=p;t.streak=0}
   else if(st){const p=Math.round((cgIsDbl()?200:100)/2);g.delta[i]=p;t.score+=p;t.streak=0}
   else{if(wag){const p=Math.min(+(g.wagers[i]||0),Math.max(0,t.score));g.delta[i]=-p;t.score-=p}t.streak=0}});
- g.per.push([g.ids[g.i],g.marks.length]);
+ if(g.sb.some(x=>x))REP.sb=g.sb.slice();g.per.push([g.ids[g.i],g.marks.length]);
  g.hitNow=0;if(g.opts.boss){const d=hits*(cgIsDbl()?2:1);g.hitNow=Math.min(g.boss,d);g.boss=Math.max(0,g.boss-d)}
  /* Boss rage: at 25% HP or less, every question after this one is double points */
  g.rageNew=0;if(g.opts.boss&&!(g.rage>0)&&g.boss>0&&g.boss<=g.bossMax*.25&&g.i<g.ids.length-1){g.rage=g.i+1;g.rageNew=1}
@@ -2321,7 +2322,7 @@ function cgBossAnim(){const g=cg.g,b=$('cgBhp'),m=$('cgBoss');if(!b)return;const
 function cgRanked(){return cg.g.teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.score-a.t.score||a.i-b.i)}
 function cgDrawBoard(fresh){const g=cg.g,lastQ=g.i>=g.ids.length-1,max=Math.max(100,...g.teams.map(t=>t.score));const tbNext=lastQ&&cgTbTied()&&!(g.tb&&g.tb.n>=3)&&cgTbPick();const nxt=lastQ?(tbNext?'⚔️ Tie-breaker! ▸':'🏆 Final results'):(g.i+1===g.wagerAt?'💰 Final Wager ▸':'Next question ▸');
  $('cg').classList.toggle('rage',g.rage>0&&g.boss>0&&g.i+1>=g.rage&&!lastQ&&!cgIsTb());
- const solo=g.net&&g.net.how==='solo';const rows=cgRanked().slice(0,solo?10:99).map(({t,i},r)=>{const d=fresh&&g.delta?g.delta[i]:0;const before=t.score-d;return `<div class="brow" style="--tc:${t.color}"><span class="rk">${['🥇','🥈','🥉'][r]||r+1}</span><span class="nm">${cgTN(t)}${cgMult(t)>1?' <span class="flame">🔥×1.5</span>':''}</span><span class="track"><span class="fill" data-w="${Math.max(0,t.score)/max*100}" style="width:${Math.max(0,fresh?before:t.score)/max*100}%"></span>${d?`<span class="dl ${d<0?'neg':''}">${d>0?'+':''}${d}</span>`:''}</span><span class="sc">${t.score.toLocaleString()}</span></div>`}).join('');
+ const solo=g.net&&g.net.how==='solo';const rows=cgRanked().slice(0,solo?10:99).map(({t,i},r)=>{const d=fresh&&g.delta?g.delta[i]:0;const before=t.score-d;return `<div class="brow" style="--tc:${t.color}"><span class="rk">${['🥇','🥈','🥉'][r]||r+1}</span><span class="nm">${cgTN(t)}${cgMult(t)>1?' <span class="flame">🔥×1.5</span>':''}</span><span class="track"><span class="fill" data-w="${Math.max(0,t.score)/max*100}" style="width:${Math.max(0,fresh?before:t.score)/max*100}%"></span>${d?`<span class="dl ${d<0?'neg':''}">${d>0?'+':''}${d}${fresh&&g.sb&&g.sb[i]?` <small>⏱️+${g.sb[i]}</small>`:''}</span>`:''}</span><span class="sc">${t.score.toLocaleString()}</span></div>`}).join('');
  const nR=g.per.length?g.per[g.per.length-1][1]:0;
  $('cg').innerHTML=cgTop()+`<div class="body"><div class="h1">📊 Scoreboard</div><p class="sub">${cgIsTb()?(g.tb.win!=null?`⚔️ <b>${esc(g.teams[g.tb.win].name)}</b> wins the tie-breaker (+50)!`:'⚔️ Nobody got the tie-breaker.'):`${nR} of ${g.teams.length} ${solo?'players':'teams'} got question ${g.i+1}${g.stealMode&&g.steal.length?' • 🦹 a steal!':''}`}</p>${cgBadgeLine(g.bNew)}<div class="board">${rows}</div>${solo&&g.teams.length>10?`<p class="cgnote">…and ${g.teams.length-10} more. Everyone sees their own score and rank on their phone.</p>`:''}${cgBossHTML()}</div>
   <div class="bar"><button class="big plain" id="cgUndo">↩ Undo this round</button><button class="big blue" id="cgNext">${nxt}</button></div>`;
@@ -2401,12 +2402,12 @@ function cgNetWatchAns(){const g=cg.g;if(!g||!g.net||!cgN.net)return;const k=cgA
  cgN.ansUn=cgN.net.on(`games/${g.net.code}/ans/${k}`,v=>{if(cgN.ansI!==k)return;cgN.ans=v||{};cgNetAnsUpdate()})}
 function cgPub(){const g=cg.g;if(!g||!g.net||!cgN.net)return;cgNetWatchAns();
  const q=BYID[g.ids[g.i]],ph=g.phase,rank={};g.teams.forEach((t,i)=>{rank[i]=1+g.teams.filter(u=>u.score>t.score).length});
- const sc={};g.teams.forEach((t,i)=>{const k=g.net.how==='solo'?t.pid:String(i);if(k)sc[k]=[t.score,rank[i],g.delta?g.delta[i]||0:0]});
+ const sc={};g.teams.forEach((t,i)=>{const k=g.net.how==='solo'?t.pid:String(i);if(k)sc[k]=[t.score,rank[i],g.delta?g.delta[i]||0:0,g.delta&&g.sb?g.sb[i]||0:0]});
  const p={mode:g.net.how,phase:ph,i:g.i,ik:cgAK(),round:g.round||1,n:g.ids.length,nP:g.teams.length,sc,course:g.course,q:{dbl:!!cgIsDbl(),wager:!!cgIsWager()}};
  if(g.net.how==='team'||g.net.how==='mix')p.teams=g.teams.map(t=>({name:t.name,color:t.color,m:t.m??null}));
  if(cgIsTb()){p.q.tb=g.tb.teams.map(i=>g.net.how==='solo'?g.teams[i].pid:String(i));p.q.tbn=g.tb.teams.map(i=>g.teams[i].name)}
  if(cgIsRage())p.q.rage=1;if(g.bdg&&Object.keys(g.bdg).length)p.bd=g.bdg;
- p.q.conf=!!(g.opts&&g.opts.conf);
+ p.q.conf=!!(g.opts&&g.opts.conf);p.q.spd=!!(g.opts&&g.opts.spd)&&!cgIsTb()&&!cgIsWager();
  if(g.opts&&g.opts.pu){p.q.pu=1;p.q.dd=g.net.how!=='mix'&&!cgIsWager()?1:0;const u=g.puUsed||{};p.pu={};Object.keys(u).forEach(k=>{p.pu[k]=[u[k].f!=null?1:0,u[k].d!=null?1:0]})}
  if(g.frac&&(ph==='reveal'||ph==='board'))p.tr=g.teams.map((t,i)=>[g.rc[i]||0,g.mem[i]||0]);
  if(q&&g.order&&(ph==='q'||ph==='up'||ph==='reveal'||ph==='discuss')){p.q.stem=qHTML(q);p.q.opts=g.order.map(k=>optHTML(q,k));p.q.long=p.q.stem.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]+>/g,'').length>450}
@@ -2442,7 +2443,7 @@ function cgNetExpected(){const g=cg.g,P=cgN.players;
 function cgAnsText(){if(cg.g.net.how==='mix'){const n=cgNetIndiv().length,ex=cgMixPresent().length;return `${n} / ${Math.max(ex,n)} answered`}
  const ta=cgNetTeamAns(),ex=cgNetExpected(),n=ta.filter(x=>x!=null).length;return `${n} / ${Math.max(ex.length,n)} answered`}
 function cgAnsPill(){return `<span class="pill" id="cgAnsN">📱 ${cgAnsText()}</span>`}
-function cgNetAnsUpdate(){const g=cg.g;if(!g||!g.net)return;const el=$('cgAnsN');if(el)el.textContent='📱 '+cgAnsText();
+function cgNetAnsUpdate(){const g=cg.g;if(!g||!g.net)return;cgSpdRec();const el=$('cgAnsN');if(el)el.textContent='📱 '+cgAnsText();
  if(g.phase==='q'&&!g.paused){const done=()=>{if(g.net.how==='mix'){const A=new Set(cgNetIndiv().map(x=>x.uid)),e=cgMixPresent();return e.length&&e.every(u=>A.has(u))}const t=cgNetTeamAns(),e=cgNetExpected();return e.length&&e.every(i=>t[i]!=null)};
   if(done()&&!cgN.autoT)cgN.autoT=setTimeout(()=>{cgN.autoT=null;const g2=cg.g;if(g2&&g2.phase==='q'&&!g2.paused&&done()){toast('Everyone answered!');cgBoardsUp()}},1500)}}
 function cgNetMark(){const g=cg.g,right=g.order.indexOf(0);g.stealMode=false;g.steal=[];g.frac=null;g.mem=null;g.rc=null;g.pa=null;g.tcf=null;
@@ -2457,6 +2458,17 @@ function cgNetMark(){const g=cg.g,right=g.order.indexOf(0);g.stealMode=false;g.s
   if(g.net.how==='solo'){g.pa={};g.teams.forEach((t,i)=>{if(f.a[i]!=null)g.pa[t.pid]=[i,f.a[i],f.c[i]]})}}
  g.conf=(g.opts&&g.opts.conf)&&(cs.sure+cs.guess)?cs:null;
  const f=cgFirstRight();g.fast=f?f.key:null;if(cgIsTb()){g.frac=null;g.marks=f&&f.ti!=null?[f.ti]:[]}}
+/* Speed bonus: when an answer first reaches the classroom computer, keep the share of the clock still left (0–1).
+   g.spd[uid]=[answer time, share left]; answers are locked once sent, so the first record stands */
+function cgSpdRec(){const g=cg.g;if(!g.opts||!g.opts.spd||g.phase!=='q'||cgIsTb()||cgIsWager())return;g.spd=g.spd||{};const A=cgN.ans,full=(g.round===2?Math.max(30,Math.round(g.sec/2/10)*10):g.sec)*1000;
+ Object.keys(A).forEach(u=>{const a=A[u];if(!a||a.a==null||typeof a.t!=='number')return;if(g.spd[u]&&g.spd[u][0]===a.t)return;g.spd[u]=[a.t,Math.round(Math.max(0,Math.min(1,g.left/full))*100)/100]})}
+/* bonus points for team (or player) i, given who answered right; 0 when the option is off */
+function cgSpdBonus(i){const g=cg.g;if(!g.opts||!g.opts.spd||!g.spd||cgIsTb()||cgIsWager())return 0;const top=cgIsDbl()?100:50,right=g.order.indexOf(0),A=cgN.ans,P=cgN.players,how=g.net&&g.net.how,f=u=>g.spd[u]?g.spd[u][1]:0;
+ let x=0;if(how==='solo'){const u=g.teams[i].pid,a=A[u];x=a&&a.a===right?f(u):0}
+ else{const mine=Object.keys(A).filter(u=>A[u]&&A[u].a!=null&&P[u]&&P[u].team!=null&&+P[u].team===i);
+  if(how==='team'){let best=null;mine.forEach(u=>{if(!best||(+A[u].t||0)>=(+A[best].t||0))best=u});x=best&&A[best].a===right?f(best):0}
+  else if(how==='mix'){const m=g.mem&&g.mem[i];x=m?mine.filter(u=>A[u].a===right).reduce((a,u)=>a+f(u),0)/m:0}}
+ return Math.round(top*x/5)*5}
 /* the first phone to send the right answer: {key: who earns Quick Draw (uid, or team index on team phones), ti: team index};
    in a tie-breaker, only the tied teams count */
 function cgFirstRight(){const g=cg.g,right=g.order.indexOf(0),A=cgN.ans,P=cgN.players;let best=null;
