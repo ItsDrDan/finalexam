@@ -4,9 +4,11 @@
    - Question banks (data/bank-<course>.json?v=<stamp>): the stamp changes whenever a bank changes, so a saved copy
      is always the right one: saved copy first. Only courses a student actually opens are saved, and an older
      version of the same bank is deleted when a new one is saved.
-   - Pictures (assets/, logo): saved copy first.
+   - Pictures (assets/, logo): saved copy first, refreshed in the background so new art shows up on the next visit.
+   - Each page is saved under its own address (finalexam/, play/, class/, remote/), so a Class Game page can never
+     take the place of the Final Boss page (finalboss-1 could do that; finalboss-2 starts clean).
    Answer stats, reports and fonts always go to the network. */
-const CACHE = "finalboss-1";
+const CACHE = "finalboss-2";
 const CORE = ["./", "index.html"];
 const SLOW_MS = 4000;
 
@@ -33,7 +35,8 @@ async function savedFirst(req, opts) {
   const hit = await cache.match(req, opts);
   if (hit) return hit;
   let res;
-  try { res = await fetch(req); } catch (err) { return offlineReply(); }
+  /* offline: an older saved version of the same bank is better than nothing */
+  try { res = await fetch(req); } catch (err) { return (await cache.match(req, {ignoreSearch: true})) || offlineReply(); }
   if (okToKeep(res)) {
     const cp = res.clone(), url = new URL(req.url);
     (async () => {
@@ -45,11 +48,13 @@ async function savedFirst(req, opts) {
   return res;
 }
 
+/* the address a page is saved under: no ?query or #hash, and finalexam/index.html is the same page as finalexam/ */
+function pageKey(u) { const x = new URL(u); x.search = ""; x.hash = ""; if (x.href === self.registration.scope + "index.html") return self.registration.scope; return x.href; }
 async function networkFirst(req) {
-  const cache = await caches.open(CACHE);
-  const saved = async () => (await cache.match(req, {ignoreSearch: true})) || (await cache.match("./")) || (await cache.match("index.html"));
+  const cache = await caches.open(CACHE), key = pageKey(req.url), main = key === self.registration.scope;
+  const saved = async () => (await cache.match(key)) || (main ? (await cache.match("./")) || (await cache.match("index.html")) : undefined);
   const net = fetch(req.url, {cache: "no-cache", credentials: "same-origin"}).then(res => {
-    if (okToKeep(res)) { const cp = res.clone(); cache.put(new URL(req.url).pathname.endsWith("/") ? "./" : "index.html", cp).catch(() => {}); }
+    if (okToKeep(res)) { const cp = res.clone(); cache.put(key, cp).catch(() => {}); }
     return res;
   });
   const slow = new Promise(r => setTimeout(r, SLOW_MS)).then(saved);
@@ -64,5 +69,12 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin || !url.href.startsWith(self.registration.scope)) return;
   if (url.pathname.includes("/data/bank-")) { e.respondWith(savedFirst(req)); return; }
   if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html")) { e.respondWith(networkFirst(req)); return; }
-  if (/\.(png|svg|webp|jpg|jpeg|gif|ico)$/i.test(url.pathname)) { e.respondWith(savedFirst(req, {ignoreSearch: true})); return; }
+  if (/\.(png|svg|webp|jpg|jpeg|gif|ico)$/i.test(url.pathname)) { e.respondWith(picture(req)); return; }
 });
+/* pictures: the saved copy right away, and a fresh copy saved for next time */
+async function picture(req) {
+  const cache = await caches.open(CACHE), hit = await cache.match(req, {ignoreSearch: true});
+  const fresh = fetch(req).then(res => { if (okToKeep(res)) cache.put(req, res.clone()).catch(() => {}); return res; });
+  if (hit) { fresh.catch(() => {}); return hit; }
+  try { return await fresh; } catch (err) { return offlineReply(); }
+}

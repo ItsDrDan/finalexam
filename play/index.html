@@ -148,7 +148,14 @@ async function join(){
 }
 
 const qk=p=>p.ik!=null?String(p.ik):String(p.i);
-function draw(){const p=S.pub;clearInterval(S.tick);if(!p||p.phase!=='q'||qk(p)!==S.lastI||S.ans)closeAsk();
+/* this game's own right/wrong record on this phone (the code can be reused for the next game) */
+const rKey=()=>'cgp-r-'+S.code+'-'+((S.pub&&S.pub.gid)||'');
+/* a long question the student opened stays open when the screen is redrawn */
+const stemOpen=()=>S.stemK===S.lastI;
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.stem:not(.expl)'))S.stemK=d.open?S.lastI:null},true);
+function draw(){const p=S.pub;clearInterval(S.tick);
+ /* a new game on the same code: forget this phone's Double Down and podium cheer from the last one */
+ if(p&&p.gid!==S.gid){if(S.gid!==undefined){S.dd={};S.partied=0;S.stemK=null}S.gid=p.gid}if(!p||p.phase!=='q'||qk(p)!==S.lastI||S.ans)closeAsk();
  if(!p){$('app').innerHTML=`<h1>👋 The game has ended</h1><p class="sub">Thanks for playing!</p><button class="go" id="again">Join another game</button>`;$('again').onclick=()=>{localStorage.removeItem('cgp-code');S.code='';screenCode()};return}
  if(!S.me||S.me.name==null){const k='join|'+p.mode+'|'+JSON.stringify(p.teams||'');if(S.key===k&&$('nm'))return;S.key=k;return screenJoin()}
  checkBadges(p);
@@ -158,7 +165,7 @@ function draw(){const p=S.pub;clearInterval(S.tick);if(!p||p.phase!=='q'||qk(p)!
  if(S.key===k&&$('app').childElementCount&&p.phase!=='q')return;S.key=k;
  if(qk(p)!==S.lastI){S.lastI=qk(p);S.ans=null;watchAns()}
  if(p.phase!==S.lastPhase){if(p.phase==='q')vib(60);if(p.phase==='reveal'&&!S.ans)vib(40);S.lastPhase=p.phase}
- if(p.phase==='reveal'&&p.right!=null&&S.ans){const k='cgp-r-'+S.code,m=JSON.parse(localStorage.getItem(k)||'{}');if(!(p.i in m)){const ok=S.ans.a===p.right;m[p.i]=ok?1:0;localStorage.setItem(k,JSON.stringify(m));
+ if(p.phase==='reveal'&&p.right!=null&&S.ans){const k=rKey(),m=JSON.parse(localStorage.getItem(k)||'{}');if(!(p.i in m)){const ok=S.ans.a===p.right;m[p.i]=ok?1:0;localStorage.setItem(k,JSON.stringify(m));
   if(ok)setTimeout(()=>cheer(p,streakNow()),120);else vib(40)}}
  const ph=p.phase;
  if(p.q&&p.q.tb&&(ph==='intro'||ph==='q'||ph==='up')){
@@ -209,7 +216,7 @@ function screenQ(){const p=S.pub,q=p.q||{},open=p.phase==='q',rev=p.phase==='rev
  const st=open?(S.ans?`🔒 Locked in: <b>${'ABCD'[mine]}</b>${cTag}. Watch the screen.`:p.round===2?'🗳️ <b>Vote again!</b> Pick the answer you believe now.':q.tb?'⚔️ <b>First right answer wins!</b> Tap, then lock it in.':q.spd?'Tap your answer, then lock it in. ⏱️ Faster right answers earn more.':'Tap your answer, then lock it in.'):rev?(S.ans?(mine===p.right?`✅ <b>Right!</b>${streakNow()>=3?` 🔥 ${streakNow()} in a row!`:''}`:`❌ Not this time. The answer is <b>${'ABCD'[p.right]}</b>.`):`⏰ No answer sent. The answer is <b>${'ABCD'[p.right]}</b>.`):(S.ans?`⏱️ Time! You answered <b>${'ABCD'[mine]}</b>. Watch the screen.`:'⏱️ Time is up. Watch the screen.');
  const tone=rev?(S.ans&&mine===p.right?'ok':'no'):'';
  $('app').innerHTML=head(open?`<span class="clock" id="clk"></span>`:'')+`<p class="stat ${tone}" id="st">${st}</p>`+
- (q.stem?`<details class="stem"${q.long?'':' open'}><summary>Question</summary><div>${q.stem}</div></details>`:'')+
+ (q.stem?`<details class="stem"${q.long&&!stemOpen()?'':' open'}><summary>Question</summary><div>${q.stem}</div></details>`:'')+
  (rev&&S.ans&&S.ans.c===1&&mine!==p.right?`<p class="note" style="margin:0 0 8px"><b>😎 You were sure on this one.</b> That makes it the one to remember: read why below.</p>`:'')+
  (rev&&S.ans&&S.ans.c===0&&mine===p.right?`<p class="note" style="margin:0 0 8px">🤔 Good guess! Read the explanation so next time you're sure.</p>`:'')+
  (rev&&S.ans&&mine!==p.right&&q.whyx&&q.whyx[mine]?`<div class="whyp"><b>🤔 Why not ${'ABCD'[mine]}?</b> ${q.whyx[mine]}</div>`:'')+
@@ -255,7 +262,7 @@ function screenDiscuss(){const p=S.pub,q=p.q||{},d=p.split,max=d?Math.max(1,...d
  $('app').innerHTML=head()+`<div class="big" style="font-size:52px;margin:6px 0 2px">🗣️</div><p class="msg">Talk it over with your team!</p>
  <p class="note" style="font-size:16px">${S.ans?`You voted <b>${'ABCD'[mine]}</b>. `:''}Nobody has seen the answer yet. Explain your thinking, then you'll vote again and can change your answer.</p>
  ${d?`<div class="card"><div class="note" style="margin:0 0 6px;text-align:left;font-weight:800">How the class voted</div>${[0,1,2,3].map(i=>`<div class="dbr"><span class="L L${i}">${'ABCD'[i]}</span><span class="dtrack"><span class="dfill" style="width:${d[i]/max*100}%"></span></span><b>${d[i]}</b></div>`).join('')}</div>`:''}
- ${q.stem?`<details class="stem"${q.long?'':' open'}><summary>Question</summary><div>${q.stem}</div></details>`:''}
+ ${q.stem?`<details class="stem"${q.long&&!stemOpen()?'':' open'}><summary>Question</summary><div>${q.stem}</div></details>`:''}
  <div class="opts">${(q.opts||[]).map((h,i)=>`<div class="opt ${S.ans&&i===mine?'on':''}"><span class="L">${'ABCD'[i]}</span><span>${h}</span></div>`).join('')}</div>`}
 function screenScore(){const p=S.pub,sc=(p.sc||{})[myKey()],d=sc?sc[2]:0;
  const tr=p.mode==='mix'&&p.tr&&p.tr[S.me.team],meRight=S.ans&&S.ans.a===p.right;
@@ -271,22 +278,23 @@ function screenWager(){const p=S.pub,sc=(p.sc||{})[myKey()],score=sc?sc[0]:0,cap
  $('go').onclick=()=>{let v=Math.round(+$('w').value||0);v=Math.max(0,Math.min(cap,v));$('w').value=v;S.wag=v;S.net.set(`games/${S.code}/wag/${S.net.uid}`,{v,t:CGNET.TS}).then(()=>{$('wst').innerHTML=`Bet locked: <b>${v.toLocaleString()}</b>. You can change it until the question shows.`}).catch(()=>{$('wst').textContent='Bets are closed.'})}}
 /* the podium: top 3 rise in, then this phone's own finish; confetti for a top-3 finish */
 function screenEnd(){const p=S.pub,sc=(p.sc||{})[myKey()];const r=sc?sc[1]:0,top=p.top||[],t=myTeam(),teamy=teamish();
- const m=JSON.parse(localStorage.getItem('cgp-r-'+S.code)||'{}'),mine=Object.values(m),nr=mine.filter(Boolean).length;
+ const m=JSON.parse(localStorage.getItem(rKey())||'{}'),mine=Object.values(m),nr=mine.filter(Boolean).length;
  const order=top.length===3?[1,0,2]:top.map((x,i)=>i),H=['130px','100px','78px'],medal=['🥇','🥈','🥉'];
  const who=teamy?(t?`Team <b style="color:${esc(t.color)}">${esc(t.name)}</b>`:'Your team'):'You';
  $('app').innerHTML=`<h1>🏆 Game over!</h1>
  <div class="podium" aria-label="Top 3">${order.map(k=>{const x=top[k];if(!x)return '';const meTop=sc&&x[3]===r&&((teamy&&t&&x[0]===t.name)||(!teamy&&x[0]===S.me.name));return `<div class="pcol ${meTop?'me':''}" style="--tc:${esc(x[2]||'#5b9fd3')};--d:${k===0?0.9:k===1?0.5:0.2}s"><div class="pn">${cgMOk(x[4])?`<span class="pm">${cgMI(x[4])}</span>`:''}${esc(x[0])}</div><div class="ps">${Number(x[1]).toLocaleString()}</div><div class="pb" style="--h:${H[Math.min(2,(x[3]||k+1)-1)]}">${medal[(x[3]||k+1)-1]||medal[k]}</div></div>`}).join('')}</div>
  ${sc?`<div class="finish ${r<=3?'top':''}"><div class="fr">${r<=3?medal[r-1]:'🎉'} ${who} finished <b>${r===1?'1st':r===2?'2nd':r===3?'3rd':'#'+r}</b> of ${p.nP||'?'}</div><div class="fs">Final score ${Number(sc[0]).toLocaleString()}${mine.length?` • You got <b>${nr} of ${mine.length}</b> right`:''}</div></div>`:''}`
- +badgeList(p)+practiceLinks(p,m);
+ +badgeList(p)+practiceLinks(p,m)+`<button class="go alt" id="again" style="margin-top:10px">🔁 Join another game</button>`;
+ $('again').onclick=()=>{localStorage.removeItem('cgp-code');location.href=location.pathname};
  if(sc&&r<=3&&!S.partied){S.partied=1;party();vib([60,40,60,40,120])}}
 /* badges (worked out on the classroom computer): keyed by this phone (student phones) or its team (team phones) */
 const BDG={fire:['🔥','On fire','5 right in a row'],sure:['😎','Called it','5 right answers marked sure'],ice:['🧊','Ice cold','right on a guess'],fast:['⚡','Quick draw','first right answer in the class'],clutch:['🎯','Clutch','right on the Final Wager'],perfect:['💯','Perfect game','every question right'],comeback:['🦸','Comeback','from last place to the top 3']};
 function myBadges(p){return ((p.bd||{})[p.mode==='team'?String(S.me.team):S.net.uid]||[]).filter(c=>BDG[c])}
-function checkBadges(p){if(!S.me||S.me.name==null)return;const k='cgp-b-'+S.code,seen=JSON.parse(localStorage.getItem(k)||'[]'),now=myBadges(p),fresh=now.filter(c=>!seen.includes(c));if(!fresh.length)return;
+function checkBadges(p){if(!S.me||S.me.name==null)return;const k='cgp-b-'+S.code+'-'+((S.pub&&S.pub.gid)||''),seen=JSON.parse(localStorage.getItem(k)||'[]'),now=myBadges(p),fresh=now.filter(c=>!seen.includes(c));if(!fresh.length)return;
  localStorage.setItem(k,JSON.stringify(now));fresh.forEach((c,i)=>setTimeout(()=>{const b=document.createElement('div');b.className='cheer big bdg';b.setAttribute('role','status');b.innerHTML=`<small>🏅 New badge</small><br>${BDG[c][0]} ${BDG[c][1]}`;document.body.appendChild(b);party(30,[BDG[c][0],'✨','⭐']);vib([30,40,30,40,90]);setTimeout(()=>b.remove(),2600)},1400+i*2800))}
 function badgeList(p){const b=myBadges(p);if(!b.length)return '';return `<div class="card bdgs"><div class="note" style="margin:0 0 6px;text-align:left;font-weight:800">🏅 ${p.mode==='team'?'Your team&#39;s':'Your'} badges</div>${b.map(c=>`<div class="bdr"><span>${BDG[c][0]}</span><b>${BDG[c][1]}</b><small>${BDG[c][2]}</small></div>`).join('')}</div>`}
 /* right answers in a row, counting back from the latest question this phone saw */
-function streakNow(){const m=JSON.parse(localStorage.getItem('cgp-r-'+S.code)||'{}'),ks=Object.keys(m).map(Number).sort((a,b)=>b-a);let n=0;for(const k of ks){if(m[k])n++;else break}return n}
+function streakNow(){const m=JSON.parse(localStorage.getItem(rKey())||'{}'),ks=Object.keys(m).map(Number).sort((a,b)=>b-a);let n=0;for(const k of ks){if(m[k])n++;else break}return n}
 /* a right answer: confetti, a badge and a happy buzz. Bigger for Double Points and streaks; "Called it!" for sure-and-right */
 function cheer(p,st){const q=p.q||{},dbl=q.dbl,sure=S.ans&&S.ans.c===1;
  const big=dbl||st>=5,mid=st>=3;

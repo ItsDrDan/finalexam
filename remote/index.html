@@ -66,7 +66,9 @@ async function start(){
  try{await S.net.set(`${base}/rq/${S.net.uid}`,tok)}catch(e){return msg('❓',`No game with code ${esc(code)}.`,'Start the game on the classroom computer, then scan the 🎮 Remote code again.')}
  draw()}
 function send(k){if(!S.net)return;vib(25);S.net.set(`games/${code}/cmd/${S.net.uid}`,{k,t:CGNET.TS}).catch(()=>{})}
-function draw(){clearInterval(S.tick);
+/* a redraw replaces the buttons; doing that between touchstart and touchend loses the tap on iPhone, so wait */
+let touching=0,pend=0;addEventListener('pointerdown',()=>{touching=1},true);addEventListener('pointerup',()=>{setTimeout(()=>{touching=0;if(pend){pend=0;draw()}},250)},true);addEventListener('pointercancel',()=>{touching=0},true);
+function draw(){if(touching&&S.ok===true&&S.rp){pend=1;return}clearInterval(S.tick);
  if(S.ok===false)return msg('🚫','This phone was not allowed.','Ask on the classroom computer: 🎮 Remote, then scan again.');
  if(S.ok!==true)return msg('⏳','Tap <b>✓ Allow</b> on the classroom computer.','A box popped up there when you scanned the code.');
  const r=S.rp;if(!r)return msg('⏳','Waiting for the classroom screen…');

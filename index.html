@@ -691,7 +691,7 @@ const state={mode:MODES.some(m=>m.id===ui.mode)?ui.mode:'boss',course:COURSES[ur
  if(t){const ok=t.split(',').map(x=>x.trim()).filter(x=>COURSES[state.course].topics.some(y=>y[0]===x));
   if(ok.length===1)state.topic=ok[0];else if(ok.length>1)state.topic='mix:'+ok.join(',');
   if(ok.length&&!m)state.mode='topic'}
- const st=(P.get('set')||'').trim();if(/^\d+(\.\d+)*$/.test(st)){state.setReq=[...new Set(st.split('.'))].slice(0,60).map(n=>state.course+'-'+n);state.mode='quick'}
+ const st=(P.get('set')||'').trim();if(/^(\d+|[0-9]{1,2}[AB]-\d+)(\.(\d+|[0-9]{1,2}[AB]-\d+))*$/.test(st)){state.setReq=[...new Set(st.split('.'))].slice(0,60).map(n=>/^\d+$/.test(n)?state.course+'-'+n:n).filter(id=>COURSES[id.split('-')[0]]);state.mode='quick'}
  if(state.mode==='class'&&!state.classOnly)state.mode='boss'; /* an older visit may have saved it */
  if(state.classOnly){document.body.classList.add('classonly');const sb=document.querySelector('.hero .subtitle');if(sb)sb.textContent='🎉 Class Game for the projector: teams answer on whiteboards, you keep score.';document.title='Final Boss Class Game • ItsDrDan'}
  if(m||t||st)state.deepScroll=1})();  /* scrolled to the questions after the first draw (the bank file loads first) */
@@ -726,7 +726,7 @@ function dailyPick(c){const now=Date.now(),day=864e5,used={},picked=[];
   if(picked.length<5&&scored.some(([x])=>!used[x.t]))scored=scored.filter(([x])=>!used[x.t])}/* spread the five over different topics when possible */
  return picked}
 function dailyRefresh(){if(DAILY.date!==today()){DAILY.date=today();DAILY.sets={};DAILY.done={};if(DAILY.lastDone&&DAILY.lastDone!==today()&&DAILY.lastDone!==yesterday())DAILY.dayStreak=0;saveDaily()}
- const c=state.course;if(!DAILY.sets[c]||!DAILY.sets[c].every(id=>BYID[id])){DAILY.sets[c]=dailyPick(c);DAILY.done[c]=0;saveDaily()}}
+ const c=state.course;if(!DAILY.sets[c]||!DAILY.sets[c].length||!DAILY.sets[c].every(id=>BYID[id])){const pk=dailyPick(c);if(pk.length){DAILY.sets[c]=pk;DAILY.done[c]=0;saveDaily()}}}
 const dailyDone=()=>DAILY.date===today()&&(DAILY.done[state.course]||0)>=5;
 function renderDaily(){dailyRefresh();const c=C(),n=DAILY.done[state.course]||0,st=DAILY.dayStreak?` 🔥 ${DAILY.dayStreak}-day streak`:'';
  $('daily').innerHTML=dailyDone()?`<span class="dt"><b>🗓️ Daily 5: done for today ✓${st}</b>Come back tomorrow for five more ${c.name} questions.</span><button disabled>Done</button>`
@@ -1747,7 +1747,8 @@ function bossRender(){const ex=boss.ex,id=ex.qids[ex.i],q=BYID[id],n=ex.qids.len
  $('eFlag').onclick=()=>{ex.flag[id]=!ex.flag[id];LS.set(EK(),ex);bossRender()};
  $('qArea').querySelectorAll('.gq,.bn').forEach(b=>b.onclick=()=>{ex.i=+b.dataset.i;bossRender()});
  $('qArea').querySelectorAll('.bub').forEach(b=>b.onclick=()=>{const x=ex.qids[+b.dataset.i];ex.ans[x]=ex.ord[x][+b.dataset.l];LS.set(EK(),ex);bossRender()});
- $('eSubmit').onclick=()=>{const blank=n-Object.keys(ex.ans).length;if(blank&&!boss.confirm){boss.confirm=1;$('eSubmit').textContent=`Tap again: ${blank} blank`;setTimeout(()=>{boss.confirm=0;if($('eSubmit'))$('eSubmit').textContent='🏁 Submit Final'},4000);return}bossSubmit(false)};
+ boss.confirm=0; /* a half-done "tap again" never carries over to another question or the other button */
+ $('eSubmit').onclick=()=>{const blank=n-Object.keys(ex.ans).length;if(blank&&boss.confirm!==1){boss.confirm=1;$('eSubmit').textContent=`Tap again: ${blank} blank`;setTimeout(()=>{boss.confirm=0;if($('eSubmit'))$('eSubmit').textContent='🏁 Submit Final'},4000);return}bossSubmit(false)};
  $('eQuit').onclick=()=>{if(boss.confirm!==2){boss.confirm=2;$('eQuit').textContent='Tap again to quit';setTimeout(()=>{boss.confirm=0;if($('eQuit'))$('eQuit').textContent='✖ Quit battle'},4000);return}clearInterval(boss.tick);LS.del(EK());document.body.classList.remove('examday');bossSetup(null)};
  const cur=$('qArea').querySelector('.gq.cur,.brow.cur');if(cur&&cur.scrollIntoViewIfNeeded)cur.scrollIntoViewIfNeeded(false);video()}
 function sheetStyle(n){const w=($('qArea')&&$('qArea').clientWidth)||700,cols=Math.max(1,Math.min(4,Math.floor((w-24)/192)));return `grid-template-columns:repeat(${cols},max-content);grid-template-rows:repeat(${Math.ceil(n/cols)},auto);grid-auto-flow:column;justify-content:space-around`}
@@ -1802,7 +1803,7 @@ function blitzNext(){const g=blitz.g;if(!g.deck.length)g.deck=shuf(examPool(stat
   const f=$('bfill'),t=$('btime');if(f){f.style.width=Math.max(0,g.left/(blitz.sec*1000)*100)+'%';f.style.background=g.left<10000?'#e0675a':g.left<blitz.sec*400?'#f2c35b':'#5fae78'}if(t)t.textContent=Math.max(0,Math.ceil(g.left/1000))+'s';
   if(g.left<=0)blitzAnswer(null)},100)}
 function blitzRender(){const g=blitz.g,q=g.q;
- $('qArea').innerHTML=`<div class="ebar"><span class="qcount" style="font-size:20px">${hearts(g.lives)}</span><span class="qcount">⭐ ${g.score.toLocaleString()}</span><span class="qcount">🔥 ${g.streak} <small style="color:#c0645a">×${mult(g.streak)}</small></span><span class="timer" id="btime">${blitz.sec}s</span></div>
+ $('qArea').innerHTML=`<div class="ebar"><span class="qcount" style="font-size:20px" id="bH">${hearts(g.lives)}</span><span class="qcount" id="bS">⭐ ${g.score.toLocaleString()}</span><span class="qcount" id="bK">🔥 ${g.streak} <small style="color:#c0645a">×${mult(g.streak)}</small></span><span class="timer" id="btime">${blitz.sec}s</span></div>
   <div class="hpbar" style="margin-top:8px;height:12px"><div class="hpfill" id="bfill" style="width:100%;background:#5fae78;transition:none"></div></div>
   <div class="meta"><span class="chip">${topicIcon(q.course,q.t)} ${esc(topicName(q.course,q.t))}</span>${q.k?'<button type="button" class="chip calc">🧮 Calculator</button>':''}<span class="chip">#${g.n+1}</span></div>
   <p class="prompt">${qHTML(q)}</p><div class="options">${g.order.map((k,i)=>`<button class="opt" data-k="${k}"${optAria(q,k,'ABCD'[i])}><span class="L">${'ABCD'[i]}</span><span>${optHTML(q,k)}</span></button>`).join('')}</div><div id="bfb" role="status" aria-live="polite"></div>
@@ -1815,6 +1816,8 @@ function blitzAnswer(k){const g=blitz.g;if(g.locked)return;g.locked=true;clearIn
  if(ok){g.streak++;g.right++;g.bestStreak=Math.max(g.bestStreak,g.streak);const bonus=Math.round(100*Math.max(0,g.left)/(blitz.sec*1000)),pts=Math.round((100+bonus)*mult(g.streak));g.score+=pts;
   msg=`<div class="fb good">✅ +${pts} (speed bonus ${bonus}, ×${mult(g.streak)})@@NEXT@@<div style="margin-top:6px">${q.w}</div>${whyHTML(q)}`;if(g.streak%5===0){toast(`🔥 ${g.streak} in a row!`);confetti(40)}}
  else{g.lives--;g.streak=0;g.res.push(q.id);msg=`<div class="fb bad">${k==null?'⏰ Time!':'❌ Not quite.'}${k!=null&&q.x&&q.x[k]?` <b>Your pick:</b> ${q.x[k]}`:''}@@NEXT@@<div style="margin-top:6px"><b>Answer:</b> ${optHTML(q,0)}</div><div style="margin-top:6px">${q.w}</div>${whyHTML(q)}`}
+ /* the top bar shows the new score, streak and lives right away (it used to wait for Next) */
+ {const h=$('bH'),sc=$('bS'),k2=$('bK');if(h)h.innerHTML=hearts(g.lives);if(sc)sc.textContent='⭐ '+g.score.toLocaleString();if(k2)k2.innerHTML=`🔥 ${g.streak} <small style="color:#c0645a">×${mult(g.streak)}</small>`}
  /* the clock is stopped here, so students can read why each answer is right or wrong before moving on */
  $('bfb').innerHTML=noWrapChem(msg.replace('@@NEXT@@',`<div class="fbnext"><button class="btn coral" type="button" id="bNext">${g.lives<=0?'See results 🏁':'Next ▸'}</button></div>`)+'</div>');
  const nb=$('bNext');nb.onclick=()=>{if(state.mode!=='blitz'||blitz.g!==g)return;g.lives<=0?blitzOver():blitzNext();const t=$('practice');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'})};try{nb.focus({preventScroll:true})}catch(e){}}
@@ -1946,7 +1949,7 @@ BADGES.push(['flask','👾 Flask Breaker','KO the boss logo',j=>(j.fb&&j.fb.ko||
 if(!matchMedia('(max-width:1000px)').matches){$('journey').open=true;$('videoPanel').open=true}
 /* offline play: sw.js saves the page and every course bank a student opens (https only; skipped where not allowed, e.g. some embeds) */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-fetchBanks([state.course]).then(()=>{buildModes();buildCourses();refs();renderJ();start();fetchBanks(bankNeeds(state.course));if(state.deepScroll)setTimeout(()=>{const e=$('practice');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-8)},150)});
+fetchBanks([state.course]).then(()=>{if(!BANK_JSON[state.course]&&!BANK_DATA[state.course]){const pa=$('practice')||document.body;pa.insertAdjacentHTML('afterbegin',`<div class="fb bad" role="alert" style="margin:12px 0">📶 <b>The ${esc(COURSES[state.course].name)} questions did not load.</b> Check the internet connection, then <button class="btn coral" type="button" onclick="location.reload()">↻ Reload</button></div>`);buildCourses();return}buildModes();buildCourses();refs();renderJ();start();fetchBanks(bankNeeds(state.course));if(state.deepScroll)setTimeout(()=>{const e=$('practice');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-8)},150)});
 </script>
 <style>
 /* ---------- Class Game: teacher-run team game on the projector; teams answer on whiteboards ---------- */
@@ -2188,7 +2191,7 @@ function classSetup(){clearInterval(cg.tick);const c=state.course,s=cgSet();if(!
  $('qArea').querySelectorAll('.cgSeasonR').forEach(b=>b.onclick=()=>{s.season=b.dataset.v;LS.set('-cgsetup',s);classSetup()});
  if($('cgSeasonReset'))$('cgSeasonReset').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Start counting from today? Tap again';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='↺ Start a new season'}},4000);return}
   LS.set('-cgseason0-'+cgSeasonKey(c,s.section),Date.now());classSetup()};
- if($('cgRematch'))$('cgRematch').onclick=()=>{const L=LS.get('-cglast',null),R=cgRematchPick(L);if(!R.length)return;cgNew({id:'rematch',name:'Rematch the misses',ids:R.map(x=>+x.id.split('-')[1])})};
+ if($('cgRematch'))$('cgRematch').onclick=()=>{const L=LS.get('-cglast',null),R=cgRematchPick(L);if(!R.length)return;cgNew({id:'rematch',name:'Rematch the misses',ids:R.map(x=>x.id.startsWith(c+'-')?+x.id.split('-')[1]:x.id)})};
  if($('cgResume'))$('cgResume').onclick=()=>{cg.g=LS.get('-class',null);cgOpen()};
  $('cgGo').onclick=()=>{if(saved&&saved.phase!=='end'&&!cgGo.arm){cgGo.arm=1;$('cgGo').textContent='Start over? The saved game is erased. Tap again';setTimeout(()=>{cgGo.arm=0;if($('cgGo'))$('cgGo').textContent='🎉 Start the Class Game'},4000);return}cgGo.arm=0;cgNew()}}
 function cgGo(){}
@@ -2277,7 +2280,7 @@ function cgDrawDiscuss(){const g=cg.g,d=g.r1&&g.r1.dist,max=d?Math.max(1,...d):1
 const cgAK=()=>{const g=cg.g;return g.round===2?g.i+'r':String(g.i)};
 function cgShiftLine(){const g=cg.g,r1=g.r1;if(!r1||!g.net||r1.pct==null)return '';const right=g.order.indexOf(0),d2=g.dist||[0,0,0,0],n2=d2.reduce((a,b)=>a+b,0),p2=n2?Math.round(d2[right]/n2*100):0;
  return `<div class="shift">🗣️ After discussion: <b>${r1.pct}%</b> → <b>${p2}%</b> right ${p2>r1.pct?'📈':p2<r1.pct?'📉':''}<small> • first vote ${r1.dist.map((n,i)=>`${'ABCD'[i]} ${n}`).join(' · ')}</small></div>`}
-function cgReveal(){if(cg.g.net)cgNetMark();cg.g.phase='reveal';cgSave();cgSfx.ding();cgDrawReveal()}
+function cgReveal(){if(cg.g.net&&!cgN.ansReady){toast('📶 Still loading the phones’ answers… try again in a second.');return}if(cg.g.net)cgNetMark();cg.g.phase='reveal';cgSave();cgSfx.ding();cgDrawReveal()}
 function cgPts(t){const g=cg.g;if(cgIsWager())return +(g.wagers[g.teams.indexOf(t)]||0);return Math.round((cgIsDbl()?200:100)*cgMult(t))}
 function cgDrawReveal(){const g=cg.g,q=cgQ(),wag=cgIsWager();
  $('cg').innerHTML=cgTop()+`<div class="body rev">${cgQBody(true)}<div class="why">✅ <b>${optHTML(q,0)}</b><br>${q.w}</div>${cgShiftLine()}${cgConfLine()}${cgWhyNot()}
@@ -2341,7 +2344,9 @@ function cgDrawWager(){const g=cg.g;if(g.net&&g.net.how==='solo')return cgDrawWa
  $('cg').querySelectorAll('.wagg input').forEach(inp=>inp.oninput=()=>{const i=+inp.dataset.i,cap=Math.max(100,g.teams[i].score);let v=Math.round(+inp.value||0);v=Math.max(0,Math.min(cap,v));g.wagers[i]=v;cgSave()});
  $('cg').querySelectorAll('.wagg input').forEach(inp=>inp.onchange=()=>{inp.value=g.wagers[+inp.dataset.i]??''});
  $('cgWgo').onclick=()=>{$('cg').querySelectorAll('.wagg input').forEach(inp=>{const i=+inp.dataset.i,cap=Math.max(100,g.teams[i].score);g.wagers[i]=Math.max(0,Math.min(cap,Math.round(+inp.value||0)))});g.wagerSet=1;g.phase='intro';cgDraw()}}
-const cgSetURL=g=>{const u=new URL(location.href.split('#')[0]);u.search='';u.searchParams.set('course',g.course);return u.toString()+'&set='+g.ids.map(id=>id.split('-')[1]).join('.')};
+/* the game's questions for a practice link: "781" for the game's own course, "28A-781" for a 28A question in a 28B game; no tie-breakers */
+const cgSetIds=g=>g.ids.slice(0,g.ids.length-(g.tb?g.tb.n:0)).map(id=>id.startsWith(g.course+'-')?id.split('-')[1]:id);
+const cgSetURL=g=>{const u=new URL(location.href.split('#')[0]);u.search='';u.searchParams.set('course',g.course);return u.toString()+'&set='+cgSetIds(g).join('.')};
 function cgQR(el,url){const draw=()=>{try{const qr=qrcode(0,'M');qr.addData(url);qr.make();el.innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true,alt:'QR code: practice these questions'})}catch(e){el.textContent=''}};
  if(typeof qrcode==='function')return draw();const sc=document.createElement('script');sc.src='assets/qrcode.js';sc.onload=draw;document.head.appendChild(sc)}
 function cgDrawEnd(){const g=cg.g,R=cgRanked(),top=R.slice(0,3),N=g.per.length,right=g.teams.reduce((s,t)=>s+t.right,0),pct=N?Math.round(right/(N*g.teams.length)*100):0;
@@ -2367,6 +2372,7 @@ cg.proj=!!LS.get('-cgproj',false);if(cg.proj&&state.classOnly)document.body.clas
 {let t;document.addEventListener('mousemove',()=>{document.body.classList.remove('cgIdle');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('cgIdle'),3000)})}
 /* keyboard for the teacher's clicker or laptop */
 document.addEventListener('keydown',e=>{const g=cg.g;if(!g||$('cg').classList.contains('hidden'))return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+ if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return; /* Cmd+R reloads, a held Enter does not run Award and Next */
  const k=e.key;
  if(k==='f'||k==='F'){cgFull();e.preventDefault();return}
  if((k==='j'||k==='J')&&g.net){cgJoinPop();e.preventDefault();return}
@@ -2374,7 +2380,7 @@ document.addEventListener('keydown',e=>{const g=cg.g;if(!g||$('cg').classList.co
  if(k==='Escape'&&$('cgRemOv')){cgRemPop();e.preventDefault();return}
  if(k==='Escape'&&$('cgJoinOv')){cgJoinPop();e.preventDefault();return}
  if(k===' '&&g.phase==='q'){cgPause();e.preventDefault();return}
- if(/^[0-9]$/.test(k)&&g.phase==='reveal'){cgMark(k==='0'?9:+k-1);e.preventDefault();return}
+ if(/^[0-9]$/.test(k)&&g.phase==='reveal'&&!(g.net&&(g.net.how==='solo'||g.net.how==='mix'))){cgMark(k==='0'?9:+k-1);e.preventDefault();return}
  if(k==='Enter'||k==='ArrowRight'||k==='PageDown'){const b=g.phase==='lobby'?$('cgStart'):g.phase==='discuss'?$('cgVote2'):g.phase==='q'?$('cgUp'):g.phase==='up'?$('cgRev'):g.phase==='reveal'?$('cgAward'):g.phase==='board'?$('cgNext'):g.phase==='wager'?$('cgWgo'):null;if(b){b.click();e.preventDefault()}}});
 </script>
 <script>
@@ -2386,7 +2392,7 @@ function cgPlayURL(code){const u=new URL('play/',location.href.split('#')[0].spl
 function cgNetNew(g,s,prev){const keep=prev&&prev.net&&prev.net.how===s.how&&cgN.net?prev.net.code:null;
  g.net={how:s.how,code:keep||CGNET.code()};g.phase='lobby';
  if(s.how==='solo'){g.teams=[];g.bossMax=4;g.boss=4}
- if(keep){cgN.net.remove(`games/${keep}/ans`);cgN.net.remove(`games/${keep}/wag`)}}
+ if(keep){['ans','wag','pu','cut'].forEach(k=>cgN.net.remove(`games/${keep}/${k}`))}}
 async function cgNetAttach(){const g=cg.g;cgN.un.forEach(u=>u());cgN.un=[];if(cgN.ansUn)cgN.ansUn();cgN.ansUn=null;cgN.ansI=-1;cgN.players={};cgN.ans={};cgN.wag={};
  try{cgN.net=await CGNET.open()}catch(e){toast('Phones could not connect. Check the internet, or switch to whiteboards.');return}
  if(cg.g!==g)return;
@@ -2398,12 +2404,12 @@ async function cgNetAttach(){const g=cg.g;cgN.un.forEach(u=>u());cgN.un=[];if(cg
  cgN.un.push(cgN.net.on(base+'/pu',v=>cgNetPU(v||{})));
  cgN.net.onConn(ok=>{cg.netOK=ok;if(!ok)toast('⚠️ Phone link lost. Reconnecting…')});
  if(g.phase==='lobby')cgDrawLobby()}
-function cgNetWatchAns(){const g=cg.g;if(!g||!g.net||!cgN.net)return;const k=cgAK();if(cgN.ansI===k&&cgN.ansUn)return;if(cgN.ansUn)cgN.ansUn();cgN.ansI=k;cgN.ans={};
- cgN.ansUn=cgN.net.on(`games/${g.net.code}/ans/${k}`,v=>{if(cgN.ansI!==k)return;cgN.ans=v||{};cgNetAnsUpdate()})}
+function cgNetWatchAns(){const g=cg.g;if(!g||!g.net||!cgN.net)return;const k=cgAK();if(cgN.ansI===k&&cgN.ansUn)return;if(cgN.ansUn)cgN.ansUn();cgN.ansI=k;cgN.ans={};cgN.ansReady=false;
+ cgN.ansUn=cgN.net.on(`games/${g.net.code}/ans/${k}`,v=>{if(cgN.ansI!==k)return;cgN.ansReady=true;cgN.ans=v||{};cgNetAnsUpdate()})}
 function cgPub(){const g=cg.g;if(!g||!g.net||!cgN.net)return;cgNetWatchAns();
  const q=BYID[g.ids[g.i]],ph=g.phase,rank={};g.teams.forEach((t,i)=>{rank[i]=1+g.teams.filter(u=>u.score>t.score).length});
  const sc={};g.teams.forEach((t,i)=>{const k=g.net.how==='solo'?t.pid:String(i);if(k)sc[k]=[t.score,rank[i],g.delta?g.delta[i]||0:0,g.delta&&g.sb?g.sb[i]||0:0]});
- const p={mode:g.net.how,phase:ph,i:g.i,ik:cgAK(),round:g.round||1,n:g.ids.length,nP:g.teams.length,sc,course:g.course,q:{dbl:!!cgIsDbl(),wager:!!cgIsWager()}};
+ const p={gid:g.date||0,mode:g.net.how,phase:ph,i:g.i,ik:cgAK(),round:g.round||1,n:g.ids.length,nP:g.teams.length,sc,course:g.course,q:{dbl:!!cgIsDbl(),wager:!!cgIsWager()}};
  if(g.net.how==='team'||g.net.how==='mix')p.teams=g.teams.map(t=>({name:t.name,color:t.color,m:t.m??null}));
  if(cgIsTb()){p.q.tb=g.tb.teams.map(i=>g.net.how==='solo'?g.teams[i].pid:String(i));p.q.tbn=g.tb.teams.map(i=>g.teams[i].name)}
  if(cgIsRage())p.q.rage=1;if(g.bdg&&Object.keys(g.bdg).length)p.bd=g.bdg;
@@ -2411,11 +2417,11 @@ function cgPub(){const g=cg.g;if(!g||!g.net||!cgN.net)return;cgNetWatchAns();
  if(g.opts&&g.opts.pu){p.q.pu=1;p.q.dd=g.net.how!=='mix'&&!cgIsWager()?1:0;const u=g.puUsed||{};p.pu={};Object.keys(u).forEach(k=>{p.pu[k]=[u[k].f!=null?1:0,u[k].d!=null?1:0]})}
  if(g.frac&&(ph==='reveal'||ph==='board'))p.tr=g.teams.map((t,i)=>[g.rc[i]||0,g.mem[i]||0]);
  if(q&&g.order&&(ph==='q'||ph==='up'||ph==='reveal'||ph==='discuss')){p.q.stem=qHTML(q);p.q.opts=g.order.map(k=>optHTML(q,k));p.q.long=p.q.stem.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]+>/g,'').length>450}
- if(ph==='q'){p.paused=!!g.paused;p.left=Math.max(0,Math.round(g.left));p.endsAt=Math.round((cgN.net.now()+g.left)/1000)*1000}
+ if(ph==='q'){p.paused=!!g.paused;if(g.paused)p.left=Math.max(0,Math.round(g.left));else p.endsAt=cgEndsAt()}
  if((ph==='reveal'||ph==='board')&&g.order)p.right=g.order.indexOf(0);
  if(ph==='reveal'&&q&&g.order){p.q.whyx=g.order.map(k=>k===0?'':(q.x&&q.x[k])||'');p.q.w=q.w||''}
  if(ph==='discuss'&&g.r1&&g.r1.dist)p.split=g.r1.dist;
- if(ph==='end'){p.set=cgSetURL(g);p.ids=g.ids.map(id=>id.split('-')[1]);p.top=cgRanked().slice(0,3).map(({t,i})=>[t.name,t.score,t.color,rank[i],t.m??null])}
+ if(ph==='end'){p.set=cgSetURL(g);p.ids=cgSetIds(g);p.top=cgRanked().slice(0,3).map(({t,i})=>[t.name,t.score,t.color,rank[i],t.m??null])}
  const j=JSON.stringify(p);if(j===cg.lastPub)return;cg.lastPub=j;cgN.net.set(`games/${g.net.code}/pub`,p).catch(e=>console.warn('pub',e&&e.message))}
 function cgNetPlayers(){const g=cg.g;if(!g||!g.net)return;const P=cgN.players;
  g.pnames=g.pnames||{};let pn=0;Object.keys(P).forEach(uid=>{const p=P[uid];if(p&&p.name){const o=g.pnames[uid];if(!o||o.name!==p.name||o.team!==+p.team){g.pnames[uid]={name:p.name,team:+p.team};pn=1}}});if(pn&&g.net.how!=='solo')cgSave();
@@ -2505,7 +2511,7 @@ function cgDrawWagerSolo(){const g=cg.g;const n=Object.keys(g.wagers||{}).length
  cgWireTop();$('cgWgo').onclick=()=>{g.wagerSet=1;g.phase='intro';cgDraw()}}
 function cgDrawLobby(soft){const g=cg.g;if(!g||!g.net||g.phase!=='lobby'||$('cg').classList.contains('hidden'))return;const url=cgPlayURL(g.net.code),P=cgN.players,team=g.net.how==='team',mix=g.net.how==='mix';
  const joined=Object.keys(P).map(u=>[u,P[u]]).filter(([u,p])=>p&&p.name!=null);
- const list=mix?`<div class="tiles">${g.teams.map((t,i)=>{const n=joined.filter(([u,p])=>+p.team===i).length;return `<div class="tile ${n?'on':''}" style="--tc:${t.color}"><span class="n">${(i+1)%10}</span>${cgTN(t)}<span class="chk">${n?'👤'+n:''}</span></div>`}).join('')}</div><div class="names" style="margin-top:.5em">${joined.map(([u,p])=>`<button class="nm" data-u="${attrEsc(u)}" style="--tc:${(g.teams[+p.team]||{}).color||'#999'}" title="Tap twice to remove">${p.m!=null&&CG_M[p.m]?CG_M[p.m]+' ':''}${esc(p.name)}</button>`).join('')}</div>`
+ const list=mix?`<div class="tiles">${g.teams.map((t,i)=>{const n=joined.filter(([u,p])=>+p.team===i).length;return `<div class="tile ${n?'on':''}" style="--tc:${t.color}"><span class="n">${(i+1)%10}</span>${cgTN(t)}<span class="chk">${n?'👤'+n:''}</span></div>`}).join('')}</div><div class="names" style="margin-top:.5em">${joined.map(([u,p])=>`<button class="nm" data-u="${attrEsc(u)}" style="--tc:${(g.teams[+p.team]||{}).color||'#999'}" title="Tap twice to remove">${cgMOk(p.m)?cgMI(p.m)+' ':''}${esc(p.name)}</button>`).join('')}</div>`
   :team?`<div class="tiles">${g.teams.map((t,i)=>{const n=joined.filter(([u,p])=>+p.team===i).length;return `<div class="tile ${n?'on':''}" style="--tc:${t.color}"><span class="n">${(i+1)%10}</span>${cgTN(t)}<span class="chk">${n?'📱'+(n>1?'×'+n:''):''}</span></div>`}).join('')}</div>`
   :`<div class="names">${g.teams.map(t=>`<button class="nm" data-u="${attrEsc(t.pid)}" style="--tc:${t.color}" title="Tap twice to remove">${cgTN(t)}</button>`).join('')||'<span class="cgnote">Waiting for the first player…</span>'}</div>`;
  const cnt=mix?`${joined.length} joined • ${g.teams.filter((t,i)=>joined.some(([u,p])=>+p.team===i)).length} of ${g.teams.length} teams`:team?`${g.teams.filter((t,i)=>joined.some(([u,p])=>+p.team===i)).length} of ${g.teams.length} teams have a phone`:`${g.teams.length} joined`;
@@ -2597,11 +2603,14 @@ function cgRemCmd(k){const g=cg.g;if(!g||$('cg').classList.contains('hidden'))re
  if(k==='join'&&g.net){cgJoinPop();return}
  if(k==='proj'){cgFull();return}}
 /* what the remote shows: phase, question and answer (the teacher's phone only), the screen's buttons, team taps, scores */
+/* when the clock runs out, in server time; it only moves when the clock is changed (+30 s, pause, a new question), so
+   the ticking clock does not re-send the game to every phone (that redrew phones and the remote 5 times a second) */
+function cgEndsAt(){const e=Math.round((cgN.net.now()+cg.g.left)/1000)*1000;if(!cg.endsAtV||Math.abs(e-cg.endsAtV)>1500)cg.endsAtV=e;return cg.endsAtV}
 function cgRemPub(){const g=cg.g;if(!g||!cgR.code||!cgN.net||cgRemCode(g)!==cgR.code)return;const q=cgQ(),ph=g.phase,el=$('cg');if(!el)return;
  const btns=[...el.querySelectorAll('.bar button[id]')].filter(b=>!['cgDone','cgRepBtn','cgQrBig'].includes(b.id)&&!b.disabled).map(b=>[b.id,b.textContent.replace(/\s+/g,' ').trim().slice(0,40),b.className.replace(/\bbig\b/,'').trim()]);
  if(ph==='lobby'&&$('cgStart')&&!btns.some(b=>b[0]==='cgStart'))btns.push(['cgStart',$('cgStart').textContent.trim().slice(0,40),'green']);
  const r={ph,i:g.i,n:g.ids.length-(g.tb?g.tb.n:0),tb:cgIsTb()?g.tb.teams.map(i=>g.teams[i].name):null,rage:cgIsRage()?1:0,dbl:cgIsDbl()?1:0,wager:cgIsWager()?1:0,join:g.net?g.net.code:null,how:g.net?g.net.how:'boards',btns,proj:cg.proj?1:0};
- if(ph==='q'){r.paused=g.paused?1:0;r.left=Math.max(0,Math.round(g.left));r.endsAt=Math.round((cgN.net.now()+g.left)/1000)*1000}
+ if(ph==='q'){r.paused=g.paused?1:0;if(g.paused)r.left=Math.max(0,Math.round(g.left));else r.endsAt=cgEndsAt()}
  if(q&&g.order&&['q','up','reveal','discuss','board'].includes(ph)){r.q=cgTxt(qHTML(q)).slice(0,600);const k=g.order.indexOf(0);r.ans='ABCD'[k]+'. '+cgTxt(optHTML(q,0)).slice(0,160)}
  if(g.net&&(ph==='q'||ph==='up'))r.cnt=cgAnsText();
  if(ph==='reveal'&&!(g.net&&(g.net.how==='solo'||g.net.how==='mix'))&&!g.frac)r.tiles=g.teams.map((t,i)=>[t.name,t.color,g.marks.includes(i)||(g.stealMode&&g.steal.includes(i))?1:0]).map((x,i)=>cgIsTb()&&!g.tb.teams.includes(i)?null:x);
@@ -2613,7 +2622,10 @@ function cgRemPopDraw(){const o=$('cgRemOv');if(!o||!cg.g)return;const g=cg.g,ur
  cgQR($('cgRemQr'),url);$('cgRemX').onclick=()=>o.remove();
  if($('cgRemOff'))$('cgRemOff').onclick=()=>{g.rok={};LS.set('-class',g);const c=cgRemCode(g);cgN.net.remove(`games/${c}/rq`);cgN.net.remove(`games/${c}/rauth`);cgR.asked={};toast('Remotes disconnected')}}
 async function cgRemPop(){const o=$('cgRemOv');if(o){o.remove();return}if(!cg.g)return;if(!(window.CGNET&&CGNET.ready)){toast('The remote needs the free Firebase link, like phone answering.');return}
- if(!await cgRemOn())return;const d=document.createElement('div');d.id='cgRemOv';d.className='cgjoin';d.setAttribute('role','dialog');d.setAttribute('aria-label','Teacher remote');document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};cgRemPopDraw()}
+ if(!await cgRemOn())return;
+ /* a phone that got ✖ No can scan again and be asked again */
+ if(cgR.auth)Object.keys(cgR.auth).forEach(u=>{if(cgR.auth[u]===false){delete cgR.asked[u];cgN.net.remove(`games/${cgR.code}/rauth/${u}`).catch(()=>{});cgN.net.remove(`games/${cgR.code}/rq/${u}`).catch(()=>{})}});
+ const d=document.createElement('div');d.id='cgRemOv';d.className='cgjoin';d.setAttribute('role','dialog');d.setAttribute('aria-label','Teacher remote');document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};cgRemPopDraw()}
 function cgRemEnd(g){if(g&&!g.net&&g.rcode&&cgN.net)cgN.net.remove('games/'+g.rcode).catch(()=>{});if(g&&cgR.code===cgRemCode(g)){cgR.un.forEach(u=>u());cgR.un=[];cgR.code=null;cgR.n=0}}
 
 /* Class Game teacher report (v74): what the class got right and wrong, by question, topic, team and student,
@@ -2711,7 +2723,7 @@ function cgReport(g){if(!g||!g.rep||!g.rep.length){toast('No questions have been
  <p class="rsub">${cgSheetOK()?'Each finished game is also saved to your Google Sheet "Final Boss Class Game reports" (one tab each for games, questions, teams and students). ':''}The last finished game's report can also be reopened from the Class Game setup page.</p></div>`;
  document.body.appendChild(d);document.body.classList.add('cgRepOn');
  $('rX').onclick=cgRepClose;if($('rSheet'))$('rSheet').onclick=()=>{$('rSheet').disabled=true;$('rSheet').textContent='Saving…';cgSheetSend(g,true).then(ok=>{const b=$('rSheet');if(b){b.disabled=false;b.textContent=ok?'✓ Saved to Google Sheet':'☁️ Save to Google Sheet'}})};$('rPrint').onclick=()=>{d.querySelectorAll('details').forEach(x=>x.open=true);window.print()};
- const stamp=new Date(g.date).toISOString().slice(0,10),csv=rows=>rows.map(r=>r.map(v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+ const stamp=new Date(g.date).toISOString().slice(0,10),csv=rows=>rows.map(r=>r.map(v=>{v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v)&&!/^-?\d/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
  const dl=(name,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
  $('rCsvQ').onclick=()=>dl(`class-game-${g.course}-${stamp}-questions.csv`,csv([['#','Bank id','Topic','Question','Correct letter','Correct answer','Right','Out of','% right','A','B','C','D','Sure','Sure and right','Guessing','Guessing and right','Sure but wrong','Most common wrong letter','Wrong answer text','Why it is wrong','Before discussion % right']].concat(D.qs.map(x=>[x.j+1,x.q.id,topicName(g.course,x.q.t),qText(x),'ABCD'[x.right],cgTxt(optHTML(x.q,0)),x.nr,x.of,x.pct].concat(x.r.dist||['','','',''],x.c?[x.c.sure,x.c.sureR,x.c.guess,x.c.guessR,x.sw]:['','','','',''],[x.wi!=null?'ABCD'[x.wi]:'',x.wi!=null?cgTxt(optHTML(x.q,x.r.order[x.wi])):'',cgTxt(x.why),x.r.r1?x.r.r1.pct:''])))));
  if($('rCsvT'))$('rCsvT').onclick=()=>dl(`class-game-${g.course}-${stamp}-teams.csv`,csv([['Team','Score',D.mix?'Majority right':'Right','Out of'].concat(D.mix?['Average % of members right']:[],D.how==='team'?['Answered','Sure but wrong']:[],['Missed questions'])].concat(D.teams.map(p=>[p.name,p.score,p.right,D.qs.length].concat(D.mix?[p.avg]:[],D.how==='team'?[p.ans,p.sw]:[],[p.missed.join(' ')])))));
