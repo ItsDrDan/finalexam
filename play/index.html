@@ -157,7 +157,7 @@ const rKey=()=>'cgp-r-'+S.code+'-'+((S.pub&&S.pub.gid)||'');
 const stemOpen=()=>S.stemK===S.lastI;
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.stem:not(.expl)'))S.stemK=d.open?S.lastI:null},true);
 /* ---------- 📋 attendance check-in (the classroom computer turns it on; CHEM 3A Roll Call form) ----------
-   The projector shows a 4-digit code that changes every 30 s; pub carries only fingerprints of the current and last code.
+   The projector shows a 4-digit code that changes every minute (P.att.s seconds); pub carries only fingerprints of the current and last code.
    The phone checks the typed code, then submits the Roll Call Google Form itself (name, ID and section go nowhere else).
    One check-in per phone per day. On a test server (localhost) nothing is sent: it is logged to the console instead. */
 const ATT_FORMS={'3A':{u:'https://docs.google.com/forms/d/e/1FAIpQLSd_1CKGHYPZcAK88Gu0yiIuta6PY8y9vMC2uDObfWQIj5UQwg/formResponse',first:'entry.192042871',last:'entry.337087786',id:'entry.19756883',sec:'entry.1641267505',code:'entry.132278081',secs:['Tuesday Lab','Thursday Lab','Saturday 8 am','Saturday 1130 am']}};
@@ -172,7 +172,7 @@ function screenAtt(){const p=S.pub,F=ATT_FORMS[p.att.f];let me={};try{me=JSON.pa
  <label class="f" for="aI">Student ID #</label><input id="aI" type="text" inputmode="numeric" maxlength="12" autocomplete="off" value="${esc(me.i||'')}">
  <label class="f" for="aS">Lab section</label><select id="aS" class="f2"><option value="">Pick your lab</option>${F.secs.map(x=>`<option${me.s===x?' selected':''}>${esc(x)}</option>`).join('')}</select>
  <label class="f" for="aC">Code on the classroom screen</label><input id="aC" class="code" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····">
- <p class="note" style="margin:4px 0 0">📋 The code changes every 30 seconds. Type the one showing now.</p>
+ <p class="note" style="margin:4px 0 0">📋 The code changes every minute. Type the one showing now.</p>
  <button class="go" id="aGo">✅ Check in</button></div>`;
  const go=async()=>{const v=id=>$(id).value.trim().replace(/\s+/g,' '),f=v('aF'),l=v('aL'),i=v('aI').replace(/\D/g,''),sec=$('aS').value,code=v('aC').replace(/\D/g,'');
   const err=t=>{const e=document.querySelector('#attF .err');if(e)e.remove();$('aGo').insertAdjacentHTML('beforebegin',`<div class="err" role="alert">${t}</div>`);$('aGo').disabled=false;$('aGo').textContent='✅ Check in'};
@@ -180,8 +180,8 @@ function screenAtt(){const p=S.pub,F=ATT_FORMS[p.att.f];let me={};try{me=JSON.pa
   $('aGo').disabled=true;$('aGo').textContent='⏳ Checking…';localStorage.setItem('cgp-att-me',JSON.stringify({f,l,i,s:sec}));
   const P=S.pub;if(!P||!P.att){S.key='';return draw()}
   let h='';try{h=await attHash(code,P.gid)}catch(e){}
-  const k=Math.floor(S.net.now()/30000)-(P.att.w0||0),H=P.att.h||[];
-  if(!h||!(H[k]===h||H[k-1]===h)){$('aC').value='';return err('That code doesn\'t match the screen. It changes every 30 seconds: type the one showing now.')}
+  const k=Math.floor(S.net.now()/(1000*(+P.att.s||30)))-(P.att.w0||0),H=P.att.h||[];
+  if(!h||!(H[k]===h||H[k-1]===h)){$('aC').value='';return err('That code doesn\'t match the screen. It changes every minute: type the one showing now.')}
   const body=new URLSearchParams();body.set(F.first,f);body.set(F.last,l);body.set(F.id,i);if(sec)body.set(F.sec,sec);body.set(F.code,code);
   try{if(/^(localhost|127\.|\[::1\])/.test(location.hostname)){console.log('[attendance test] would send',Object.fromEntries(body));window.__attSent=(window.__attSent||[]).concat([Object.fromEntries(body)])}
    else await fetch(F.u,{method:'POST',mode:'no-cors',body})}catch(e){return err('That did not go through. Check the Wi-Fi and try again.')}

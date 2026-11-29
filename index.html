@@ -531,24 +531,25 @@ function cgxTake(d,c){const stamp=(+d.made).toString(36),R=LS.get('-cgx',{})||{}
  LS.set('-cgx',R);cgxReg();return ids}
 const cgxSrc=g=>{for(const id of g.ids){const q=id.startsWith('X-')&&BYID[id];if(q&&q.xs)return q.xs}return null};
 /* ---------- 📋 attendance check-in (CHEM 3A Roll Call form) ----------
-   The projector shows a 4-digit code that changes every 30 s (made from a secret seed kept only on this computer).
-   pub carries only scrambled fingerprints of the codes for the next 30 minutes (one per 30-s window, counted on the
+   The projector shows a 4-digit code that changes every 60 s (made from a secret seed kept only on this computer).
+   pub carries only scrambled fingerprints of the codes for the next hour (one per 60-s window, counted on the
    shared server clock), so a phone can check what the student typed against the current window without pub being
-   rewritten every 30 s; the phone then submits the Roll Call Google Form itself. Names never reach the game database. */
+   rewritten every minute; the phone then submits the Roll Call Google Form itself. Names never reach the game database. */
 const CGA={list:null,w:null,tk:null,busy:0};
 const cgNowS=()=>cgN.net&&cgN.net.now?cgN.net.now():Date.now();
-const cgAttW=()=>Math.floor(cgNowS()/30000);
+const CGA_S=60; /* seconds each code lasts (phones also accept the code just before) */
+const cgAttW=()=>Math.floor(cgNowS()/(CGA_S*1000));
 function cgAttCode(g,w){let h=2166136261;for(const ch of g.att.seed+':'+w){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}h^=h>>>13;h=Math.imul(h,2246822507)>>>0;return String(h%10000).padStart(4,'0')}
 async function cgAttHash(code,gid){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code+'|'+gid+'|fb-att'));return [...new Uint8Array(b)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}
 const cgAttOn=g=>!!(g&&g.att&&g.att.open&&g.net&&g.phase!=='end');
-/* fingerprints for windows w0 … w0+59 (the window before now included); remade when fewer than 10 minutes are left */
+/* fingerprints for windows w0 … w0+59 (the window before now included); remade when fewer than 10 windows are left */
 const cgAttList=g=>CGA.list&&CGA.list.gid===g.date&&cgAttW()-CGA.list.w0<50?{w0:CGA.list.w0,h:CGA.list.h}:null;
 function cgAttPrep(g){if(!window.crypto||!crypto.subtle||CGA.busy||cgAttList(g))return;CGA.busy=1;const w0=cgAttW()-1;
  Promise.all([...Array(60).keys()].map(i=>cgAttHash(cgAttCode(g,w0+i),g.date))).then(h=>{CGA.list={gid:g.date,w0,h};CGA.busy=0;if(cg.g===g)cgPub()}).catch(()=>{CGA.busy=0})}
-function cgAttTick(){const g=cg.g;if(!cgAttOn(g))return;const w=cgAttW();if(CGA.w!==w){CGA.w=w;cgAttPrep(g)}const code=cgAttCode(g,w),left=30-Math.floor(cgNowS()/1000)%30;
- document.querySelectorAll('.attcode').forEach(e=>{if(e.textContent!==code)e.textContent=code});document.querySelectorAll('.attbar i').forEach(e=>{e.style.width=Math.round(left/30*100)+'%'})}
+function cgAttTick(){const g=cg.g;if(!cgAttOn(g))return;const w=cgAttW();if(CGA.w!==w){CGA.w=w;cgAttPrep(g)}const code=cgAttCode(g,w),left=CGA_S-Math.floor(cgNowS()/1000)%CGA_S;
+ document.querySelectorAll('.attcode').forEach(e=>{if(e.textContent!==code)e.textContent=code});document.querySelectorAll('.attbar i').forEach(e=>{e.style.width=Math.round(left/CGA_S*100)+'%'})}
 function cgAttStart(){clearInterval(CGA.tk);CGA.tk=null;if(cg.g&&cg.g.att){CGA.w=null;cgAttTick();CGA.tk=setInterval(cgAttTick,500)}}
-const cgAttBox=g=>cgAttOn(g)?`<div class="attbox">📋 Attendance code <b class="attcode">${cgAttCode(g,cgAttW())}</b><span class="attbar" aria-hidden="true"><i></i></span><small>Type it on your phone to check in. It changes every 30 seconds.</small></div>`:'';
+const cgAttBox=g=>cgAttOn(g)?`<div class="attbox">📋 Attendance code <b class="attcode">${cgAttCode(g,cgAttW())}</b><span class="attbar" aria-hidden="true"><i></i></span><small>Type it on your phone to check in. It changes every minute.</small></div>`:'';
 /* 📅 Today's Daily 5 for the class: five questions from five different topics, the same five all day on this computer */
 function cgDaily5(c){const A=LS.get('-cgdaily',{})||{},L=A[c];if(L&&L.date===today()&&L.ids&&L.ids.length===5&&L.ids.every(id=>BYID[id]))return L.ids;
  const pool=shuf(cgPool(c,'all')),used={},seen=new Set(),ids=[];for(const q of pool){if(ids.length>=5)break;if(used[q.t]||(q.g&&seen.has(q.g)))continue;used[q.t]=1;if(q.g)seen.add(q.g);ids.push(q.id)}
@@ -2217,7 +2218,7 @@ function classSetup(){clearInterval(cg.tick);const c=state.course,s=cgSet();if(!
   ${(s.how||'boards')!=='boards'&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgPU" ${s.pu!==false?'checked':''}><span>⚡ <b>Power-ups</b><small>Each ${s.how==='team'?'team':'student'} gets one ✂️ 50/50 (two wrong answers vanish)${s.how==='mix'?'':' and one 🎲 Double Down (right = 2× points, wrong = lose the points)'} per game.</small></span></label>`:''}
   ${(s.how||'boards')!=='boards'&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgConf" ${s.conf!==false?'checked':''}><span>😎 <b>Sure or guessing?</b><small>Phones lock in with "I'm sure" or "I'm guessing". The reveal shows who was sure but wrong.</small></span></label>`:''}
   ${(s.how||'boards')!=='boards'&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgSpd" ${s.spd!==false?'checked':''}><span>⏱️ <b>Speed bonus</b><small>A right answer earns up to +50 more the faster it comes in (+100 on Double questions). Mock presets leave it off so nobody rushes.</small></span></label>`:''}
-  ${c==='3A'&&(s.how==='solo'||s.how==='mix')&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgAtt" ${s.att?'checked':''}><span>📋 <b>Attendance check-in</b><small>Each phone asks for first and last name, student ID, lab section and a code on the projector that changes every 30 seconds, then sends the CHEM 3A Roll Call form (the same one the QR scan uses). Names go only to that form, never to the game.</small></span></label>`:''}
+  ${c==='3A'&&(s.how==='solo'||s.how==='mix')&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgAtt" ${s.att?'checked':''}><span>📋 <b>Attendance check-in</b><small>Each phone asks for first and last name, student ID, lab section and a code on the projector that changes every minute, then sends the CHEM 3A Roll Call form (the same one the QR scan uses). Names go only to that form, never to the game.</small></span></label>`:''}
   <label><input type="checkbox" id="cgBoss" ${s.boss?'checked':''}><span>👾 <b>Class vs. Boss</b><small>Every right answer hits the Boss. Can the class knock it out?</small></span></label></div>
  <p class="tl">📅 Today's Daily 5</p><p class="tip" style="margin:2px 0 0">Five quick questions from five different topics, the same five all day on this computer. With 📋 Attendance check-in on, it's a daily attendance warm-up.</p><div class="row"><button class="chipb" id="cgDaily">📅 Start today's Daily 5</button></div>
  ${CG_MOCKS[c]?`<p class="tl">📄 Or go over a printed ${COURSES[c].n===70?'55':'30'}-minute mock ${c==='3B'?'exam':'final'}</p><p class="tip" style="margin:2px 0 0">All ${CG_MOCKS[c][0].ids.length} questions in the booklet's order, with the same A–D letters. Uses the teams, seconds and extras above.</p><div class="row">${CG_MOCKS[c].map(m=>`<button class="chipb cgMock" data-m="${m.id}">📄 ${m.name}</button>`).join('')}</div>`:''}
@@ -2481,7 +2482,7 @@ function cgPub(){const g=cg.g;if(!g||!g.net||!cgN.net)return;cgNetWatchAns();
  if((ph==='reveal'||ph==='board')&&g.order)p.right=g.order.indexOf(0);
  if(ph==='reveal'&&q&&g.order){p.q.whyx=g.order.map(k=>k===0?'':(q.x&&q.x[k])||'');p.q.w=q.w||''}
  if(ph==='discuss'&&g.r1&&g.r1.dist)p.split=g.r1.dist;
- if(cgAttOn(g)){const L=cgAttList(g);p.att=L?{f:'3A',w0:L.w0,h:L.h}:{f:'3A',w0:0,h:[]}}if(ph==='end'){p.set=cgSetURL(g);p.ids=cgSetIds(g);{const xs=cgxSrc(g);if(xs&&!p.ids.length)p.xn=xs.i+' '+xs.n}p.top=cgRanked().slice(0,3).map(({t,i})=>[t.name,t.score,t.color,rank[i],t.m??null])}
+ if(cgAttOn(g)){const L=cgAttList(g);p.att=L?{f:'3A',s:CGA_S,w0:L.w0,h:L.h}:{f:'3A',s:CGA_S,w0:0,h:[]}}if(ph==='end'){p.set=cgSetURL(g);p.ids=cgSetIds(g);{const xs=cgxSrc(g);if(xs&&!p.ids.length)p.xn=xs.i+' '+xs.n}p.top=cgRanked().slice(0,3).map(({t,i})=>[t.name,t.score,t.color,rank[i],t.m??null])}
  const j=JSON.stringify(p);if(j===cg.lastPub)return;cg.lastPub=j;cgN.net.set(`games/${g.net.code}/pub`,p).catch(e=>console.warn('pub',e&&e.message))}
 function cgNetPlayers(){const g=cg.g;if(!g||!g.net)return;const P=cgN.players;
  g.pnames=g.pnames||{};let pn=0;Object.keys(P).forEach(uid=>{const p=P[uid];if(p&&p.name){const o=g.pnames[uid];if(!o||o.name!==p.name||o.team!==+p.team){g.pnames[uid]={name:p.name,team:+p.team};pn=1}}});if(pn&&g.net.how!=='solo')cgSave();
