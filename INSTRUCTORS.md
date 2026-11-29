@@ -265,6 +265,17 @@ With the Final Boss on, once the class knocks the Boss down to **25% HP or less*
 ### 🙈 Nickname filter (phones)
 Phones refuse nicknames with common swears, slurs and sexual words, including tricks like 5h1t, f.u.c.k and BigDick ("That nickname isn't school-friendly. Pick another one."). The classroom computer checks again, so a name that sneaks around the phone page shows as **🙈 Player 12** on the projector, the scoreboard and the report. Normal names that happen to contain a word (Dickens, Hancock, Cassandra) are fine. In the lobby you can still tap a name twice to remove it. The word lists are in assets/namefilter.js.
 
+### 📺 Present a study game (Equilibrium Park, Nuclear Glow Up)
+Two study games can send their own Skill Check questions to the Class Game, so a warm-up uses the projector, phones, teams, scores and teacher report you already know. It's a hidden teacher switch, so students never see a button:
+
+1. Open the game with **?present** at the end of the link: [itsdrdan.github.io/equilibrium/?present](https://itsdrdan.github.io/equilibrium/?present) or [itsdrdan.github.io/nuclear/?present](https://itsdrdan.github.io/nuclear/?present). On a laptop already showing the game, **Shift+P** does the same.
+2. Pick **⚡ Warm-up: 5 questions** or **🎯 Full Skill Check: 10 questions**. Each run makes a fresh set from the game's Skill Check topics, one per topic.
+3. The Class Game opens with a **📺 … questions ready** box at the top. Choose whiteboards or phones, seconds and extras as usual, then press **▶ Start the warm-up** (or ✕ Not now).
+
+How the game's questions become A–D: typed-number questions (Calculate K, half-life, dose math) list the right value with the game's own common mistakes as the wrong choices (upside-down K, divided by 2n, stopped at n…), and each "Why not?" gives that mistake's reason. Nuclear fill-in-the-box equations show a dashed **?** box and ask which nuclide or particle fills it; a wrong choice's reason says which numbers don't add up ("the top numbers don't add up: 13 on the left, 12 on the right"). Equilibrium questions with three choices (toward products / toward reactants / no change) get a fourth choice from a common misconception ("The reaction stops until the stress is removed"). Lab tasks and build-the-K questions are skipped.
+
+Speed bonus, power-ups, the teacher report, the Google Sheet report, Play again and 🔁 Rematch the misses all work as usual. At the end, the practice QR code and each phone's button send students to that game's Skill Check (new questions) instead of the same set. The sets stay on that computer (the last 20), so a saved game or Rematch still works after a reload.
+
 ### ⏱️ Speed bonus (phones)
 Turn on **⏱️ Speed bonus** in setup (it shows once you pick a phone mode; it is on by default). A right answer earns up to **+50** more the faster it comes in (**+100** on Double questions), counted from the classroom clock: answering with 90% of the time left earns +45, with half left +25. The scoreboard shows the speed part (⏱️ +45) and each phone shows it under its score. With one phone per team, the team's locked-in answer counts; with every phone in teams, the team gets the average of its members' bonuses. No bonus on the Final Wager or a tie-breaker, and the printed mock presets leave it off so nobody rushes.
 

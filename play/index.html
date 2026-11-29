@@ -309,7 +309,7 @@ function cheer(p,st){const q=p.q||{},dbl=q.dbl,sure=S.ans&&S.ans.c===1;
 /* "Practice what you missed": a personal set of the questions this phone got wrong or did not answer */
 function practiceLinks(p,m){if(!p.set)return '';const base=String(p.set).split('&set=')[0],ids=p.ids||[];
  const miss=ids.filter((id,i)=>m[i]!==1),all=`<a class="go alt" style="display:grid;place-items:center;text-decoration:none" href="${esc(p.set)}">📱 Practice all ${ids.length||''} questions</a>`;
- if(!ids.length)return `<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(p.set)}">📱 Practice these questions</a><p class="note">Same questions, on your own, with hints and explanations.</p>`;
+ if(!ids.length)return p.xn?`<a class="go" style="display:grid;place-items:center;text-align:center;text-decoration:none" href="${esc(p.set)}">📱 Keep practicing in ${esc(p.xn)}</a><p class="note">Its Skill Check: new questions, hints and step-by-step help.</p>`:`<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(p.set)}">📱 Practice these questions</a><p class="note">Same questions, on your own, with hints and explanations.</p>`;
  if(!miss.length)return `<p class="note" style="font-size:17px">🏆 You got every question right!</p>`+all;
  return `<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(base+'&set='+miss.join('.'))}">🎯 Practice the ${miss.length} you missed</a><p class="note">Just your misses, with hints and step-by-step explanations.</p>`+all}
 function party(n=36,E=['🎉','✨','🎊','⭐','🧪']){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='party';box.setAttribute('aria-hidden','true');
