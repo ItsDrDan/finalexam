@@ -16,6 +16,8 @@ h1{font-size:26px;margin:6px 0 4px;text-align:center}
 .card{background:#fff;border:2px solid #e2e8ee;border-radius:18px;padding:14px;margin:8px 0}
 label.f{display:block;font-weight:800;margin:6px 0 4px}
 input[type=text],input[type=number]{width:100%;font:inherit;font-size:22px;font-weight:800;padding:12px 14px;border:2px solid #d8e2ea;border-radius:14px;background:#fff;color:#263440}
+select.f2{width:100%;font:inherit;font-size:20px;font-weight:800;padding:12px 14px;border:2px solid #d8e2ea;border-radius:14px;background:#fff;color:#263440}
+.attok{background:#eaf7ee;border:2px solid #9fd3ae;color:#21593a;border-radius:14px;padding:8px 12px;font-weight:800;text-align:center;margin:10px 0 0}
 input.code{text-transform:uppercase;letter-spacing:.25em;text-align:center;font-size:30px}
 input:focus{outline:3px solid #5b9fd3;outline-offset:1px}
 button{font:inherit;cursor:pointer}
@@ -154,11 +156,46 @@ const rKey=()=>'cgp-r-'+S.code+'-'+((S.pub&&S.pub.gid)||'');
 /* a long question the student opened stays open when the screen is redrawn */
 const stemOpen=()=>S.stemK===S.lastI;
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.stem:not(.expl)'))S.stemK=d.open?S.lastI:null},true);
+/* ---------- 📋 attendance check-in (the classroom computer turns it on; CHEM 3A Roll Call form) ----------
+   The projector shows a 4-digit code that changes every 30 s; pub carries only fingerprints of the current and last code.
+   The phone checks the typed code, then submits the Roll Call Google Form itself (name, ID and section go nowhere else).
+   One check-in per phone per day. On a test server (localhost) nothing is sent: it is logged to the console instead. */
+const ATT_FORMS={'3A':{u:'https://docs.google.com/forms/d/e/1FAIpQLSd_1CKGHYPZcAK88Gu0yiIuta6PY8y9vMC2uDObfWQIj5UQwg/formResponse',first:'entry.192042871',last:'entry.337087786',id:'entry.19756883',sec:'entry.1641267505',code:'entry.132278081',secs:['Tuesday Lab','Thursday Lab','Saturday 8 am','Saturday 1130 am']}};
+const attDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const attKey=f=>'cgp-att-'+f+'-'+attDay();
+const attDone=p=>{try{return JSON.parse(localStorage.getItem(attKey(p.att.f))||'null')}catch(e){return null}};
+async function attHash(code,gid){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code+'|'+gid+'|fb-att'));return [...new Uint8Array(b)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function screenAtt(){const p=S.pub,F=ATT_FORMS[p.att.f];let me={};try{me=JSON.parse(localStorage.getItem('cgp-att-me')||'{}')}catch(e){}
+ $('app').innerHTML=`<h1>📋 Check in for attendance</h1><p class="sub">This goes to Dr. Dan's attendance sheet, not the game screen.</p>
+ <div class="card" id="attF"><label class="f" for="aF">First name</label><input id="aF" type="text" maxlength="40" autocomplete="given-name" value="${esc(me.f||'')}">
+ <label class="f" for="aL">Last name</label><input id="aL" type="text" maxlength="40" autocomplete="family-name" value="${esc(me.l||'')}">
+ <label class="f" for="aI">Student ID #</label><input id="aI" type="text" inputmode="numeric" maxlength="12" autocomplete="off" value="${esc(me.i||'')}">
+ <label class="f" for="aS">Lab section</label><select id="aS" class="f2"><option value="">Pick your lab</option>${F.secs.map(x=>`<option${me.s===x?' selected':''}>${esc(x)}</option>`).join('')}</select>
+ <label class="f" for="aC">Code on the classroom screen</label><input id="aC" class="code" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····">
+ <p class="note" style="margin:4px 0 0">📋 The code changes every 30 seconds. Type the one showing now.</p>
+ <button class="go" id="aGo">✅ Check in</button></div>`;
+ const go=async()=>{const v=id=>$(id).value.trim().replace(/\s+/g,' '),f=v('aF'),l=v('aL'),i=v('aI').replace(/\D/g,''),sec=$('aS').value,code=v('aC').replace(/\D/g,'');
+  const err=t=>{const e=document.querySelector('#attF .err');if(e)e.remove();$('aGo').insertAdjacentHTML('beforebegin',`<div class="err" role="alert">${t}</div>`);$('aGo').disabled=false;$('aGo').textContent='✅ Check in'};
+  if(f.length<1||l.length<1)return err('Type your first and last name.');if(i.length<5)return err('Type your student ID number.');if(code.length!==4)return err('Type the 4-digit code from the classroom screen.');
+  $('aGo').disabled=true;$('aGo').textContent='⏳ Checking…';localStorage.setItem('cgp-att-me',JSON.stringify({f,l,i,s:sec}));
+  const P=S.pub;if(!P||!P.att){S.key='';return draw()}
+  let h='';try{h=await attHash(code,P.gid)}catch(e){}
+  const k=Math.floor(S.net.now()/30000)-(P.att.w0||0),H=P.att.h||[];
+  if(!h||!(H[k]===h||H[k-1]===h)){$('aC').value='';return err('That code doesn\'t match the screen. It changes every 30 seconds: type the one showing now.')}
+  const body=new URLSearchParams();body.set(F.first,f);body.set(F.last,l);body.set(F.id,i);if(sec)body.set(F.sec,sec);body.set(F.code,code);
+  try{if(/^(localhost|127\.|\[::1\])/.test(location.hostname)){console.log('[attendance test] would send',Object.fromEntries(body));window.__attSent=(window.__attSent||[]).concat([Object.fromEntries(body)])}
+   else await fetch(F.u,{method:'POST',mode:'no-cors',body})}catch(e){return err('That did not go through. Check the Wi-Fi and try again.')}
+  localStorage.setItem(attKey(P.att.f),JSON.stringify({f,l,t:Date.now()}));vib(60);S.key='';draw()};
+ $('aGo').onclick=go;$('aC').onkeydown=e=>{if(e.key==='Enter')go()};
+ [['aC',4],['aI',12]].forEach(([id,n])=>$(id).oninput=e=>{const v=e.target.value.replace(/\D/g,'').slice(0,n);if(v!==e.target.value)e.target.value=v});
+ setTimeout(()=>{const x=['aF','aL','aI','aC'].map($).find(e=>!e.value);if(x)x.focus()},50)}
 function draw(){const p=S.pub;clearInterval(S.tick);
  /* a new game on the same code: forget this phone's Double Down and podium cheer from the last one */
  if(p&&p.gid!==S.gid){if(S.gid!==undefined){S.dd={};S.partied=0;S.stemK=null}S.gid=p.gid}if(!p||p.phase!=='q'||qk(p)!==S.lastI||S.ans)closeAsk();
  if(!p){$('app').innerHTML=`<h1>👋 The game has ended</h1><p class="sub">Thanks for playing!</p><button class="go" id="again">Join another game</button>`;$('again').onclick=()=>{localStorage.removeItem('cgp-code');S.code='';screenCode()};return}
  if(!S.me||S.me.name==null){const k='join|'+p.mode+'|'+JSON.stringify(p.teams||'');if(S.key===k&&$('nm'))return;S.key=k;return screenJoin()}
+ /* attendance check-in comes right after joining (and for a phone that rejoins later) */
+ if(p.att&&ATT_FORMS[p.att.f]&&p.phase!=='end'&&!attDone(p)){if(S.key==='att'&&$('attF'))return;S.key='att';closeAsk();return screenAtt()}
  checkBadges(p);
  /* redraw only when something this phone shows has changed, so typing a bet is never wiped */
  const mine=(p.sc||{})[p.mode==='team'?String(S.me.team):S.net.uid];
@@ -212,7 +249,7 @@ async function enter(me){const path=`games/${S.code}/players/${S.net.uid}`;
   $('app').insertAdjacentHTML('afterbegin',`<div class="err nmerr" role="alert">🙅 That nickname isn't school-friendly. Pick another one.</div>`);const n=$('nm');if(n){n.value='';n.focus()}return}
  try{localStorage.setItem('cgp-m',myM);await S.net.update(path,{name:me.name,team:me.team,m:myM,t:CGNET.TS});S.onPath=path+'/on';S.net.presence(S.onPath)}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="err">That did not go through. Try again.</div>`)}}
 
-function screenWait(icon,text){$('app').innerHTML=`${S.pub.phase==='lobby'?'':head()}<div class="big">${icon}</div><p class="msg">${esc(text)}</p>${myTeam()?`<p class="note">${S.pub.mode==='mix'?'You\'re on team':'Answering for team'} <b>${esc(myTeam().name)}</b>.</p>`:''}${S.pub.phase==='lobby'?`<p class="note">Wrong team or name? <a href="#" id="redo">Change it</a></p>`:''}`;
+function screenWait(icon,text){$('app').innerHTML=`${S.pub.phase==='lobby'?'':head()}<div class="big">${icon}</div><p class="msg">${esc(text)}</p>${myTeam()?`<p class="note">${S.pub.mode==='mix'?'You\'re on team':'Answering for team'} <b>${esc(myTeam().name)}</b>.</p>`:''}${S.pub.att&&attDone(S.pub)?`<div class="attok">📋 Checked in for attendance: ${esc(attDone(S.pub).f)} ✓</div>`:''}${S.pub.phase==='lobby'?`<p class="note">Wrong team or name? <a href="#" id="redo">Change it</a></p>`:''}`;
  if($('redo'))$('redo').onclick=e=>{e.preventDefault();S.net.update(`games/${S.code}/players/${S.net.uid}`,{name:null,team:null})}}
 
 function screenQ(){const p=S.pub,q=p.q||{},open=p.phase==='q',rev=p.phase==='reveal'&&p.right!=null;const mine=S.ans&&S.ans.a;

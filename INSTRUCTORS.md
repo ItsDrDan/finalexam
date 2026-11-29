@@ -265,6 +265,17 @@ With the Final Boss on, once the class knocks the Boss down to **25% HP or less*
 ### 🙈 Nickname filter (phones)
 Phones refuse nicknames with common swears, slurs and sexual words, including tricks like 5h1t, f.u.c.k and BigDick ("That nickname isn't school-friendly. Pick another one."). The classroom computer checks again, so a name that sneaks around the phone page shows as **🙈 Player 12** on the projector, the scoreboard and the report. Normal names that happen to contain a word (Dickens, Hancock, Cassandra) are fine. In the lobby you can still tap a name twice to remove it. The word lists are in assets/namefilter.js.
 
+### 📅 Today's Daily 5 and 📋 attendance check-in (CHEM 3A)
+**📅 Start today's Daily 5** (Class Game setup, under the extras) runs five quick questions from five different topics. The same five come up all day on that computer, so every section that day gets the same warm-up.
+
+**📋 Attendance check-in** (a checkbox under the extras for CHEM 3A, with 📱 Every student's phone or 📱👥 Every phone, in teams) turns any Class Game into an attendance check: the Daily 5, a study-game warm-up, or a regular game.
+1. The lobby shows a yellow **📋 Attendance code** box under the join code: 4 digits that change every 30 seconds. During questions the code stays in the top-left corner (📋 2630) for late arrivals, and the 📱 Join pop-up shows it too.
+2. After a student joins, the phone asks for **first name, last name, student ID, lab section** and **the code on the screen**. Name, ID and section are remembered on that phone for next time, so most days it's just the code.
+3. A wrong or old code is refused ("That code doesn't match the screen…"): a code texted to a friend stops working within a minute. A right code sends the **CHEM 3A Attendance Sheet** Google Form (the same one the QR scan uses), with the code in its Top Secret Code column, and the phone shows "📋 Checked in for attendance ✓". One check-in per phone per day, even if you play again.
+4. **Tap the 📋 code pill twice** to close check-in early; it also closes when the game ends.
+
+Names, IDs and sections go only to that Google Form, never to the game, the projector, the report or the game database. The projector publishes only scrambled fingerprints of the codes, which the phones use to check what was typed. Your weekly Roll Call sync to Canvas reads the Form's responses sheet as usual. The projector doesn't count check-ins; the responses sheet is the record.
+
 ### 📺 Present a study game (Equilibrium Park, Nuclear Glow Up)
 Two study games can send their own Skill Check questions to the Class Game, so a warm-up uses the projector, phones, teams, scores and teacher report you already know. It's a hidden teacher switch, so students never see a button:
 
