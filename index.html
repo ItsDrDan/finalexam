@@ -740,6 +740,7 @@ const state={mode:MODES.some(m=>m.id===ui.mode)?ui.mode:'boss',course:COURSES[ur
 let R=LS.get('-rec',{})||{};let holdSave=0;const saveR=()=>{if(!holdSave)LS.set('-rec',R)};
 function qver(q){let h=2166136261>>>0;const t=String(q.q)+'|'+q.c.join('|');for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
 function record(q,ok,pick,more){const s=R[q.id]||(R[q.id]={r:0,w:0,last:0});ok?s.r++:s.w++;s.last=ok?1:0;s.t=Date.now();/* fx: right answers since the last miss (Weak Spots keeps a missed question until it is right twice) */if(ok){if(s.fx!=null)s.fx++}else s.fx=0;saveR();
+ if(more&&more.blank)return;   /* a Boss Battle question left blank at submit stays a miss on this device, but is not sent: blanks made the class stats look far worse than students' real answers */
  try{window.ddTrack&&ddTrack({game:'finalboss',course:'CHEM '+q.course,mode:MODES.find(m=>m.id===state.mode)?.title||state.mode,topic:topicName(q.course,q.t),correct:ok,item:q.id,pick:pick==null?'':pick,key:0,ver:qver(q),ex:more&&more.ex||'',sec:more&&more.sec!=null?more.sec:secOn()})}catch(e){}}
 /* seconds since the current practice question appeared (anonymous timing, for checking exam length) */
 const secOn=()=>state.t0?Math.min(3600,Math.round((Date.now()-state.t0)/1000)):'';
@@ -1799,7 +1800,7 @@ function bossRender(){const ex=boss.ex,id=ex.qids[ex.i],q=BYID[id],n=ex.qids.len
 function sheetStyle(n){const w=($('qArea')&&$('qArea').clientWidth)||700,cols=Math.max(1,Math.min(4,Math.floor((w-24)/192)));return `grid-template-columns:repeat(${cols},max-content);grid-template-rows:repeat(${Math.ceil(n/cols)},auto);grid-auto-flow:column;justify-content:space-around`}
 function scoreOf(ex){const r=ex.qids.filter(id=>ex.ans[id]===0).length;return {r,n:ex.qids.length,pct:Math.round(r/ex.qids.length*100)}}
 function bossSubmit(timeUp){const ex=boss.ex;clearInterval(boss.tick);if(ex.done)return;ex.done=true;ex.timeUp=timeUp;LS.set(EK(),ex);
- ex.bid=ex.bid||Math.random().toString(36).slice(2,10);holdSave=1;try{ex.qids.forEach(id=>record(BYID[id],ex.ans[id]===0,ex.ans[id],{ex:ex.bid,sec:Math.min(3600,Math.round((ex.tq||{})[id]||0))}))}finally{holdSave=0}saveR();saveJ();
+ ex.bid=ex.bid||Math.random().toString(36).slice(2,10);holdSave=1;try{ex.qids.forEach(id=>record(BYID[id],ex.ans[id]===0,ex.ans[id],{ex:ex.bid,sec:Math.min(3600,Math.round((ex.tq||{})[id]||0)),blank:ex.ans[id]==null}))}finally{holdSave=0}saveR();saveJ();
  const s=scoreOf(ex),c=bossKey(ex.course,ex.exam),b=J.boss[c]||(J.boss[c]={n:0,fullBest:null,halfBest:null,last:0});b.n++;b.last=s.pct;
  if(ex.len==='full')b.fullBest=Math.max(b.fullBest||0,s.pct);else b.halfBest=Math.max(b.halfBest||0,s.pct);
  J.correct+=s.r;addXP(s.r*5+25);checkBadges();if(s.pct>=70)confetti(110);bossResult(ex)}
