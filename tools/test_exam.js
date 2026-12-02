@@ -7,9 +7,11 @@ const grab = re => { const m = html.match(re); if (!m) throw new Error('not foun
 const N = +(process.argv[2] || 400);
 const src = [grab(/const COURSES=\{[\s\S]*?\nconst MODES=/).replace(/\nconst MODES=$/, ''), grab(/const TOPIC_W=\{[\s\S]*?\};\n/),
   grab(/function buildExam\(len\)\{[\s\S]*?\nfunction bossStart/).replace(/\nfunction bossStart$/, ''),
-  grab(/const stillWeak=[^\n]*/)].join('\n');
+  grab(/const stillWeak=[^\n]*/), grab(/const mixTopics=[\s\S]*?return out\};/)].join('\n');
 const BANK = {}, BYID = {};
-for (const c of ['3A', '3B', '1A', '1B', '28A', '28B']) { BANK[c] = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'bank-' + c + '.json'))); BANK[c].forEach((q, i) => { q.id = c + '-' + i; q.course = c; BYID[q.id] = q; }); }
+for (const c of ['3A', '3B', '1A', '1B', '28A', '28B']) { BANK[c] = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'bank-' + c + '.json'))); BANK[c].forEach((q, i) => { q.id = c + '-' + i; q.course = c; BYID[q.id] = q; }); BANK[c] = BANK[c].filter(q => !q.off); }
+/* retired questions (off:1) never reach a mode; 3A osmolality was retired 2026-12-01 */
+assert(!BANK['3A'].some(q => /osmolality/i.test(q.q)), '3A osmolality question is back in play');
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const state = { course: '' }; let cur = null; const R = {};
 const G = new Function('BANK', 'state', 'shuf', 'R', 'curIn', src + `
@@ -31,7 +33,7 @@ for (const [c, b] of Object.entries(BANK)) b.forEach(q => {
 for (const c of Object.keys(G.COURSES)) {
   const cfg = G.COURSES[c];
   for (const e of (cfg.exams ? cfg.exams.map(x => x.id) : ['final'])) for (const len of ['full', 'half']) {
-    state.course = c; cur = e; let first = null; const dmix = [];
+    state.course = c; cur = e; let first = null; const dmix = []; let inOrder = 0, firstQ = new Set(), adjBad = 0;
     for (let r = 0; r < N; r++) {
       const ex = G.buildExam(len), n = len === 'full' ? cfg.n : Math.round(cfg.n / 2);
       ok(ex.qids.length === n, `${c}/${e}/${len}: ${ex.qids.length} questions, want ${n}`);
@@ -43,11 +45,19 @@ for (const c of Object.keys(G.COURSES)) {
       ok(ex.qids.every(id => ex.ord[id].slice().sort().join() === '0,1,2,3'), `${c}: answer order is not a permutation`);
       const tc = {}; ex.qids.forEach(id => { const q = BYID[id], k = (q.course !== c ? q.course + ':' : '') + q.t; tc[k] = (tc[k] || 0) + 1; });
       const lo = {}; ex.qids.forEach(id => { if (BYID[id].lo) lo[BYID[id].t] = (lo[BYID[id].t] || 0) + 1; });
-      if (!first) first = JSON.stringify(tc); else ok(JSON.stringify(tc) === first, `${c}/${e}: topic counts differ between exams`);
+      const tcs = JSON.stringify(Object.keys(tc).sort().map(k => [k, tc[k]])); if (!first) first = tcs; else ok(tcs === first, `${c}/${e}: topic counts differ between exams`);
+      /* order: random, not chapter by chapter; same-topic neighbors only when one topic is over half the exam */
+      const tk = ex.qids.map(id => (BYID[id].course !== c ? BYID[id].course + ':' : '') + BYID[id].t), units = [...new Set(tk)];
+      const rank = k => { const [cc, t] = k.includes(':') ? k.split(':') : [c, k]; return (cc === c ? 0 : 100) + G.COURSES[cc].topics.findIndex(x => x[0] === t); }, tix = tk.map(rank); if (tix.every((v, i) => !i || v >= tix[i - 1])) inOrder++;
+      firstQ.add(tk[0]); const mx = Math.max(...Object.values(tc));
+      if (mx * 2 <= tk.length + 1) adjBad += tk.filter((k, i) => i && k === tk[i - 1]).length;
       const d = [1, 2, 3].map(L => ex.qids.filter(id => BYID[id].d === L).length); dmix.push(d);
       /* scoring: picking the stored key (0) through the shuffled order scores right */
       const ans = {}; ex.qids.forEach(id => ans[id] = ex.ord[id][ex.ord[id].indexOf(0)]); ok(ex.qids.every(id => ans[id] === 0), 'key mapping');
     }
+    ok(inOrder === 0, `${c}/${e}/${len}: ${inOrder} of ${N} exams came out in chapter order`);
+    ok(adjBad === 0, `${c}/${e}/${len}: ${adjBad} same-topic neighbors that could have been avoided`);
+    ok(firstQ.size >= Math.min(5, JSON.parse(first).length), `${c}/${e}/${len}: question 1 is always from the same few topics (${[...firstQ]})`);
     for (let L = 0; L < 3; L++) { const v = dmix.map(x => x[L]); ok(Math.max(...v) - Math.min(...v) <= 2, `${c}/${e}/${len}: difficulty-${L + 1} count ranges ${Math.min(...v)}-${Math.max(...v)} (should be balanced)`); }
   }
 }
