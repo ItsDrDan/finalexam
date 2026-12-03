@@ -36,5 +36,33 @@
   ],
   "logo": "logo.png",
   "status": "working",
-  "version": "v90"
+  "version": "v90",
+  "provides": [
+    {
+      "what": "Class Game phone link over Firebase",
+      "where": "assets/cgnet.js"
+    },
+    {
+      "what": "Present to class: any game sends its questions to the Class Game",
+      "where": "assets/present.js",
+      "use": "CGPresent.init({src, icon, course, make}); ?present or Shift+P"
+    },
+    {
+      "what": "Lab Crew mascots and badges",
+      "where": "assets/mascots.js + assets/crew/"
+    },
+    {
+      "what": "Nickname filter",
+      "where": "assets/namefilter.js"
+    },
+    {
+      "what": "QR code maker",
+      "where": "assets/qrcode.js"
+    },
+    {
+      "what": "Final Boss banks by course with tools",
+      "where": "data/bank-<course>.json",
+      "use": "Edit with tools/bankio.js; check with tools/validate_bank.js"
+    }
+  ]
 }
