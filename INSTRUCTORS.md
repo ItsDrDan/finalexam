@@ -131,7 +131,7 @@ Example: https://itsdrdan.github.io/finalexam/?course=1A&mode=topic&topic=measur
 
 <details><summary><b>CHEM 1B (Gen chem II)</b>: 744 questions</summary>
 
-`colligative` is practice-only: it never appears in a Boss Battle.
+`colligative` (colligative properties, including osmosis) appears in Boss Battles at a small weight (about 3 of 70) and at most 2 per random Class Game. Colligative properties are also in CHEM 1A, inside `solutions`.
 
 | Key | Topic | Questions |
 |---|---|---|

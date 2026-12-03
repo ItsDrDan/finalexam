@@ -19,7 +19,7 @@ const TOPICS = {
   '28A': ['structure','nomenclature','acidbase','conform','stereo','mechanism','subst','elim','addition','alkynes','radical','synthesis','irms','nmr','alcohols','ethers'],
   '28B': ['alcohols','ethers','conjugated','aromatic','eas','carbonyl','acidderiv','enolates','amines','spectro','synthesis','biomol'] };
 const FIG = ['lattice','hybrid','vsepr','newman','chair','energy','nmr','ir','ms','table','eq','plot','mo','modiag','particles','cylinder','buret','ruler','balance','targets','cycle','path','fischer','haworth','orbitals','ptgrid','cell','spectrum','enzyme'];
-const TAG_OK = /^<\/?(b|i|sub|sup|br|em|strong|u|small)>$|^<span class="(nw|ss|ss pre)">$|^<\/span>$/;
+const TAG_OK = /^<\/?(b|i|sub|sup|br|em|strong|u|small)>$|^<span class="(nw|ss|ss pre|qeq|qdata|qd|qk|qv)">$|^<\/span>$/;
 const MASS = {H:1.008,He:4.003,Li:6.941,Be:9.012,B:10.81,C:12.01,N:14.01,O:16.00,F:19.00,Ne:20.18,Na:22.99,Mg:24.31,Al:26.98,Si:28.09,P:30.97,S:32.07,Cl:35.45,Ar:39.95,K:39.10,Ca:40.08,Sc:44.96,Ti:47.88,V:50.94,Cr:52.00,Mn:54.94,Fe:55.85,Co:58.93,Ni:58.69,Cu:63.55,Zn:65.39,Ga:69.72,Ge:72.61,As:74.92,Se:78.96,Br:79.90,Kr:83.80,Rb:85.47,Sr:87.62,Zr:91.22,Mo:95.94,Ag:107.9,Cd:112.4,Sn:118.7,Sb:121.8,Te:127.6,I:126.9,Xe:131.3,Cs:132.9,Ba:137.3,W:183.8,Pt:195.1,Au:197.0,Hg:200.6,Pb:207.2,Bi:209.0,U:238.0};
 
 const bank = {};
@@ -29,6 +29,15 @@ for (const c of Object.keys(TOPICS)) {
   bank[c] = JSON.parse(m[1]);
 }
 
+/* stems may set an equation on its own line (<span class="qeq">) or list values in rows (<span class="qd">): treat both
+   edges as line breaks, so an equation is not read together with the words around it */
+function lineBreaks(h) {
+  const st = [];
+  return String(h).replace(/<\/?span[^>]*>/g, t => {
+    if (t[1] === '/') { const top = st.pop(); return top ? '<br>' : t; }
+    const blk = /class="(qeq|qdata|qd|qk|qv)"/.test(t); st.push(blk); return blk ? '<br>' : t;
+  });
+}
 /* reviewed warnings that are fine as they stand: tools/validate_allow.json holds {"id code": "reason"} */
 const allowFile = path.join(__dirname, 'validate_allow.json');
 const ALLOW = fs.existsSync(allowFile) ? JSON.parse(fs.readFileSync(allowFile, 'utf8')) : {};
@@ -260,7 +269,7 @@ for (const c of Object.keys(bank)) {
       if (['cylinder', 'buret'].includes(f.type) && !(f.level >= f.lo && f.level <= f.hi)) flag('ERROR', id, 'figure', f.type + ' level is off the scale');
     });
     const needsFig = /\b(shown|below|above|in the (table|figure|graph|plot|diagram|picture|box|boxes|drawing)|pictured|diagram)\b/i.test(strip(q.q));
-    if (needsFig && !q.f && !q.s && !q.cs && !/shown (in|by) the (name|formula|equation)|as shown|below (its|the|their|\d)|above (its|the|their|\d|room|or)|(above|below) (which|what)|or (above|below)/i.test(strip(q.q))) flag('WARN', id, 'no-figure', 'stem points to something "shown" but the question has no figure or drawing');
+    if (needsFig && !q.f && !q.s && !q.cs && !/class="q(eq|data)"/.test(q.q) && !/shown (in|by) the (name|formula|equation)|as shown|below (its|the|their|\d)|above (its|the|their|\d|room|or)|(above|below) (which|what)|or (above|below)/i.test(strip(q.q))) flag('WARN', id, 'no-figure', 'stem points to something "shown" but the question has no figure or drawing');
     [['s', q.s], ['cs', q.cs]].forEach(([nm, arr]) => (arr || []).forEach((o, j) => {
       if (o === null || typeof o === 'string' || (o && o.arrow !== undefined)) return;
       stats.struct++;
@@ -279,7 +288,7 @@ for (const c of Object.keys(bank)) {
     /* chemistry that code can check: balanced equations and stated molar masses */
     const eqTexts = [];
     (q.f || []).forEach(f => { if (f.type === 'eq' && f.text) eqTexts.push(['figure', f.text]); });
-    [['stem', q.q], ['explanation', q.w], ['answer', q.c[0]]].forEach(([nm, v]) => String(v).split(/<br>|[;:]\s|\.\s|,\s(?=[A-Z0-9])/).forEach(seg => { if (/→|⇌/.test(seg)) eqTexts.push([nm, seg.replace(/<\/?b>/g, '').replace(/[.]\s*$/, '')]); }));
+    [['stem', lineBreaks(q.q)], ['explanation', q.w], ['answer', q.c[0]]].forEach(([nm, v]) => String(v).split(/<br>|[;:]\s|\.\s|,\s(?=[A-Z0-9])/).forEach(seg => { if (/→|⇌/.test(seg)) eqTexts.push([nm, seg.replace(/<\/?b>/g, '').replace(/[.]\s*$/, '')]); }));
     const unbal = /\bbalanc|coefficient|unbalanced|skeleton/i.test(strip(q.q));
     eqTexts.forEach(([nm, t]) => {
       const r = checkEquation(t); if (!r) return; stats.eqChecked++;
