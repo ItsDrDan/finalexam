@@ -2357,7 +2357,7 @@ function cgDrawQ(){const g=cg.g;clearInterval(cg.tick); /* Pause/Resume redraw t
  const tk=cg.tick=setInterval(()=>{if(cg.g!==g||g.phase!=='q'||cg.tick!==tk){clearInterval(tk);return}const now=Date.now(),dt=now-last;last=now;if(g.paused||dt>3000)return;g.left-=dt;cgClock();const s=Math.ceil(g.left/1000);
   if(s!==lastS){lastS=s;if(s<=5&&s>0)cgSfx.tick();if(s%5===0)cgSave()}if(g.left<=0)cgBoardsUp()},200)}
 function cgThinkBtn(){const sp=$('cg').querySelector('.top .sp');if(!sp)return;const mb=document.createElement('button');mb.className='tb';mb.id='cgMusicBtn';const on=()=>LS.get('-cgmusic',true)!==false;
- const lab=()=>{mb.textContent=on()?'🎵':'🎵 off';mb.title='Question music '+(on()?'on':'off')+' (M)';mb.setAttribute('aria-pressed',on())};lab();sp.after(mb);
+ const lab=()=>{mb.textContent=on()?'🎵 '+CG_SONGS[cgSongNow()].name:'🎵 off';mb.title='Question music '+(on()?'on: a different song each question':'off')+' (M)';mb.setAttribute('aria-pressed',on())};lab();sp.after(mb);
  mb.onclick=()=>{LS.set('-cgmusic',!on());lab();if(on())cgMusic.start('think');else cgMusic.stop()}}
 function cgPause(){const g=cg.g;if(g.phase!=='q')return;g.paused=!g.paused;cgSave();cgDrawQ()}
 function cgBoardsUp(){const g=cg.g;clearInterval(cg.tick);g.left=Math.max(0,g.left);g.paused=false;g.phase='up';cgSave();cgSfx.buzz();cgDrawUp()}
@@ -2635,27 +2635,48 @@ function cgDrawLobby(soft){const g=cg.g;if(!g||!g.net||g.phase!=='lobby'||$('cg'
  const mb=document.createElement('button');mb.className='tb';mb.id='cgMusicBtn';const on=LS.get('-cgmusic',true)!==false;mb.textContent=on?'🎵 Music on':'🎵 Music off';mb.title='Lobby music on/off';
  const tb=$('cg').querySelector('.top .sp');if(tb)tb.after(mb);mb.onclick=()=>{const now=LS.get('-cgmusic',true)===false;LS.set('-cgmusic',now);mb.textContent=now?'🎵 Music on':'🎵 Music off';now?cgMusic.start():cgMusic.stop()};cgMusic.start()}
 /* lobby music: chiptune-style loop while students join (C–G–Am–F, 120 bpm), quiet; follows 🔊 and its own 🎵 switch */
-/* Two soft synth loops, no audio files: 'lobby' (bouncy) while phones join, 'think' (calm, quieter) while a question's
-   clock runs. Think music stops by itself on pause, boards up, time's up or leaving the question, and speeds up in the last 10 s.
-   One setting (🎵) covers both; 🔊 mutes everything. */
+/* Soft synth music, no audio files: 'lobby' (bouncy) while phones join, 'think' while a question's clock runs.
+   Think music rotates through CG_SONGS, one song per question (the 🎵 button names it). It stops by itself on pause,
+   boards up, time's up or leaving the question, and speeds up in the last 10 s. One setting (🎵) covers both; 🔊 mutes everything. */
+const CG_SONGS=[{name:'Lab Night',spb:.3},{name:'Soft Focus',spb:.34},{name:'Bubbles',spb:.26},{name:'Countdown',spb:.28}];
+const cgSongNow=()=>{const g=cg.g;return g?((g.i||0)+((g.date||0)>>10))%CG_SONGS.length:0};
 const cgMusic={on:false,kind:null,t:null,step:0,next:0,
  thinkOK(){const g=cg.g;return !!g&&g.phase==='q'&&!g.paused&&g.left>0&&!$('cg').classList.contains('hidden')},
  start(kind){kind=kind||'lobby';if(this.on&&this.kind===kind)return;if(this.on)this.stop();if(cg.muted||LS.get('-cgmusic',true)===false)return;if(kind==='think'&&!this.thinkOK())return;try{cgAC=cgAC||new (window.AudioContext||window.webkitAudioContext)();if(cgAC.state==='suspended')cgAC.resume()}catch(e){return}
-  this.on=true;this.kind=kind;this.step=0;this.next=cgAC.currentTime+.08;this.t=setInterval(()=>this.tick(),25)},
+  this.on=true;this.kind=kind;this.song=kind==='think'?cgSongNow():0;this.step=0;this.next=cgAC.currentTime+.08;this.t=setInterval(()=>this.tick(),25)},
  stop(){this.on=false;this.kind=null;clearInterval(this.t);this.t=null},
  tick(){if(!this.on||!cgAC)return;if(this.kind==='think'&&!this.thinkOK())return this.stop();
-  const think=this.kind==='think',spb=think?(cg.g.left<=10000?.2:.3):.25;while(this.next<cgAC.currentTime+.12){think?this.tnote(this.step,this.next):this.note(this.step,this.next);this.step=(this.step+1)%32;this.next+=spb}},
- /* think: gentle minor arpeggio over a soft clock-like pulse */
- tnote(i,t){const ch=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]][Math.floor(i/8)],f=n=>440*Math.pow(2,(n-69)/12);
-  const play=(fr,dur,type,vol)=>{const o=cgAC.createOscillator(),g=cgAC.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(cgAC.destination);o.start(t);o.stop(t+dur+.03)};
-  if(i%4===0)play(f(ch[0]-24),.5,'sine',.06);
-  play(f(ch[[0,1,2,1][i%4]]+(i%8<4?0:12)),.28,'triangle',.028);
-  if(i%2===1)play(2000,.03,'sine',.012)},
+  const think=this.kind==='think',spb=think?CG_SONGS[this.song].spb*(cg.g.left<=10000?.67:1):.25;while(this.next<cgAC.currentTime+.12){think?this.tnote(this.step,this.next):this.note(this.step,this.next);this.step=(this.step+1)%32;this.next+=spb}},
+ /* think songs (32 steps each, 4 chords x 8 steps) */
+ tnote(i,t){const f=n=>440*Math.pow(2,(n-69)/12),c=Math.floor(i/8);
+  const play=(fr,dur,type,vol,at)=>{const t0=at||t,o=cgAC.createOscillator(),g=cgAC.createGain();g.gain.value=.0001;o.type=type;o.frequency.setValueAtTime(fr,t0);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(cgAC.destination);o.start(t0);o.stop(t0+dur+.03)};
+  const hat=vol=>{const n=cgAC.createBufferSource(),b=cgAC.createBuffer(1,1100,44100),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=(Math.random()*2-1)*(1-k/d.length);n.buffer=b;const hp=cgAC.createBiquadFilter();hp.type='highpass';hp.frequency.value=6000;const g=cgAC.createGain();g.gain.value=vol;g.gain.setValueAtTime(vol,t);n.connect(hp).connect(g).connect(cgAC.destination);n.start(t)};
+  const s=this.song;
+  if(s===0){ /* Lab Night: gentle minor arpeggio over a soft clock-like pulse (Am F C G) */
+   const ch=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]][c];
+   if(i%4===0)play(f(ch[0]-24),.5,'sine',.06);
+   play(f(ch[[0,1,2,1][i%4]]+(i%8<4?0:12)),.28,'triangle',.028);
+   if(i%2===1)play(2000,.03,'sine',.012)}
+  else if(s===1){ /* Soft Focus: warm pad and a slow bell melody (Fmaj7 Em7 Dm7 Cmaj7) */
+   const ch=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][c];
+   if(i%8===0){ch.forEach(n=>play(f(n),2.6,'sine',.0095));play(f(ch[0]-12),2.4,'sine',.034)}
+   if(i%2===0)play(f(ch[[3,1,2,0][(i/2)%4]]+12),.6,'sine',.019)}
+  else if(s===2){ /* Bubbles: bright pentatonic plucks over a light bass (C Am F G) */
+   const P=[60,62,64,67,69,72,74,76],root=[36,33,41,43][c];
+   if(i%8===0||i%8===5)play(f(root),.35,'triangle',.07);
+   if(i%4!==3)play(f(P[(i*5+c*3)%8]),.16,'sine',.042);
+   if(i%8===6)play(f(P[(i+c)%8]+12),.08,'sine',.02)}
+  else{ /* Countdown: soft bass pulse, hi-hat ticks and a long lead (Em C G D) */
+   const ch=[[52,55,59],[48,52,55],[55,59,62],[50,54,57]][c];
+   if(i%2===0)play(f(ch[0]-(i%4===0?24:12)),.16,'square',.04);
+   if(i%2===1)hat(.04);
+   if(i%8===0)play(f(ch[2]+12),1.4,'triangle',.04);
+   if(i%8===4)play(f(ch[1]+12),.9,'triangle',.03)}},
  note(i,t){const ch=[[48,52,55],[43,47,50],[45,48,52],[41,45,48]][Math.floor(i/8)],f=n=>440*Math.pow(2,(n-69)/12);
-  const play=(fr,dur,type,vol)=>{const o=cgAC.createOscillator(),g=cgAC.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(cgAC.destination);o.start(t);o.stop(t+dur+.02)};
+  const play=(fr,dur,type,vol)=>{const o=cgAC.createOscillator(),g=cgAC.createGain();g.gain.value=vol;o.type=type;o.frequency.setValueAtTime(fr,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(cgAC.destination);o.start(t);o.stop(t+dur+.02)};
   if(i%2===0)play(f(ch[0]-12),.22,'triangle',.07);
   const mel=[0,1,2,1,2,0,1,2][i%8];play(f(ch[mel]+12),.16,'square',.018);
-  if(i%4===2){const n=cgAC.createBufferSource(),b=cgAC.createBuffer(1,2205,44100),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=(Math.random()*2-1)*(1-k/d.length);n.buffer=b;const g=cgAC.createGain();g.gain.setValueAtTime(.05,t);n.connect(g).connect(cgAC.destination);n.start(t)}}};
+  if(i%4===2){const n=cgAC.createBufferSource(),b=cgAC.createBuffer(1,2205,44100),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=(Math.random()*2-1)*(1-k/d.length);n.buffer=b;const g=cgAC.createGain();g.gain.value=.05;g.gain.setValueAtTime(.05,t);n.connect(g).connect(cgAC.destination);n.start(t)}}};
 /* join code during the game: late arrivals and dropped phones (a phone that comes back goes straight into the game) */
 function cgJoinPop(){const o=$('cgJoinOv');if(o){o.remove();return}const g=cg.g;if(!g||!g.net)return;const url=cgPlayURL(g.net.code);
  const d=document.createElement('div');d.id='cgJoinOv';d.className='cgjoin';d.setAttribute('role','dialog');d.setAttribute('aria-label','Join code');
