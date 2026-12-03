@@ -40,6 +40,7 @@ for (const c of Object.keys(G.COURSES)) {
       ok(new Set(ex.qids).size === n, `${c}/${e}: repeated question`);
       ok(ex.qids.every(id => BYID[id]), `${c}: unknown id`);
       ok(ex.qids.every(id => !(cfg.noExam || []).includes(BYID[id].t) || BYID[id].course !== c), `${c}: practice-only topic on exam`);
+      if (c === '1A') { const sc = {}; ex.qids.forEach(id => { const u = BYID[id].sub; if (u) sc[u] = (sc[u] || 0) + 1; }); ok(Object.values(sc).every(v => v <= 1), `1A/${len}: more than one question of a sub-topic (colligative or unit cell) ${JSON.stringify(sc)}`); }
       const exT = cfg.exams ? cfg.exams.find(x => x.id === e).topics : null;
       if (exT) ok(ex.qids.every(id => exT.includes(BYID[id].t)), `${c}/${e}: topic from the other exam`);
       ok(ex.qids.every(id => ex.ord[id].slice().sort().join() === '0,1,2,3'), `${c}: answer order is not a permutation`);
