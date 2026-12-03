@@ -65,6 +65,7 @@ button,input,select{font:inherit;color:inherit}.hidden{display:none!important}
 .examline{margin-top:8px;font-size:14px;font-weight:700;color:#3d5260}
 .daily{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 12px;border:2px solid #f0c4d3;border-radius:16px;background:linear-gradient(135deg,#fff0f5,#fff)}.daily .dt{flex:1;min-width:0;font-size:14px;color:#3d5260}.daily .dt b{display:block;font-size:15px;color:#2d3f4b}.daily button{min-height:44px;padding:0 16px;border-radius:14px;border:0;background:#cf3d70;color:#fff;font-weight:900;font-size:15px;cursor:pointer}.daily button:disabled{background:#c9d6e0;cursor:default}
 .examline b{color:#c0645a}
+.howto-row{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.howto-row>details.howto{flex:1;min-width:0;margin:0}.howto-row #tourSlot .ddtour-btn{min-height:56px;margin-top:0}body.classonly .howto-row{display:none!important}
 details.howto{margin:10px 0;border:2px solid #9fb6e8;border-bottom-width:5px;border-radius:18px;background:linear-gradient(120deg,#f7f3ff,#eef7ff)}
 details.howto>summary{list-style:none;cursor:pointer;padding:12px 18px;font-weight:900;font-size:18px;min-height:48px;display:flex;justify-content:space-between;align-items:center}
 details.howto>summary::-webkit-details-marker{display:none}
@@ -270,11 +271,11 @@ html.dd-autosize .calc-dock{position:absolute;bottom:auto}
 <div class="logo" id="fbLogo"></div>
 </section>
 <div class="daily" id="daily"></div>
-<details class="howto"><summary>📘 How to use this game</summary><ul>
+<div class="howto-row"><details class="howto"><summary>📘 How to use this game</summary><ul>
  <li><b>Pick your course</b>, then a mode.</li>
  <li><b>⏱️ Boss Battle</b> is a timed practice final. Answers show at the end.</li>
  <li><b>🎯 Topic Training</b> and <b>⚡ Quick 10</b> give hints and step-by-step help.</li>
- <li><b>🩹 Weak Spots</b> brings back what you missed. <b>💥 Blitz</b> races the clock.</li></ul></details>
+ <li><b>🩹 Weak Spots</b> brings back what you missed. <b>💥 Blitz</b> races the clock.</li></ul></details><div id="tourSlot"></div></div>
 <nav class="modes" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
 <section class="card" id="practice">
@@ -2858,4 +2859,18 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cgRep'))cgRepClose()});
 #cgRep small{color:#5d6d79}#cgRep .rd{white-space:nowrap}#cgRep .rw{color:#b23b30}
 @media print{body.cgRepOn>*:not(#cgRep){display:none!important}#cgRep{position:static;overflow:visible;background:#fff}#cgRep .rtop button{display:none}#cgRep .rt{font-size:11px}#cgRep tr{break-inside:avoid}}
 </style>
+<script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
+<script>
+/* first-time tour (games/brand/tour.v1.js): once per device for a new student, never on the teacher's Class Game page or a
+   deep link (class set, a mode or topic link, a textbook box); 🧭 Tour replays it any time */
+if(window.ddTour&&!state.classOnly)ddTour.init({id:'finalexam',button:'#tourSlot',isNew:()=>!J.xp&&!Object.keys(J.modes||{}).length,
+ auto:()=>{const P=new URLSearchParams(location.search);return !P.get('mode')&&!P.get('set')&&!P.get('topic')&&!P.get('exam')},steps:[
+ ['#coursePick','Pick <b>your course</b> first. Every mode below uses that course’s questions.'],
+ ['#daily','📅 <b>Daily 5</b>: five quick questions on what you missed or haven’t seen lately. A good warm-up.'],
+ ['#modes','The modes. <b>⏱️ Boss Battle</b> is a timed practice final. <b>🎯 Topic Training</b> and <b>⚡ Quick 10</b> give hints and help. <b>🩹 Weak Spots</b> brings back what you missed.'],
+ ['#practice','Your work area. In a Boss Battle, choose the length and style, then start. Answers show at the end, like the real exam.'],
+ ['#refPanel','🧠 <b>Reference</b>: the periodic table, the exam data sheet and a calculator, just like on exam day.'],
+ ['#journey','🧭 Your progress: XP, level and badges, saved on this device.'],
+ ['#videoPanel','🎥 Short videos from Dr. Dan for the topic you are on.']]});
+</script>
 </body></html>
