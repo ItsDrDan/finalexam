@@ -504,11 +504,13 @@ const PT=[[1,"H","1.008"],[2,"He","4.003"],[3,"Li","6.941"],[4,"Be","9.012"],[5,
 const BANK={},BANK_DATA={},BYID_T={};
 /* question banks: data/bank-<course>.json, one file per course; BANK_V holds each file's version stamp (written by tools/bankio.js) */
 const BANK_V={"3A":"3f0904e7fd","3B":"6c466718b1","1A":"844995bc7e","1B":"1d1cd62f20","28A":"440309b17c","28B":"c7a9c7b953"};
-const BANK_JSON={},bankURL=c=>'data/bank-'+c+'.json?v='+(BANK_V[c]||'0');
+/* copies of this page that carry only index.html (the FCC-Chem/tools catalog copies index.html, meta.json and assets/) have no data/ folder: BANK_LIVE is the fallback */
+const BANK_LIVE='https://itsdrdan.github.io/finalexam/';
+const BANK_JSON={},bankURL=(c,live)=>(live?BANK_LIVE:'')+'data/bank-'+c+'.json?v='+(BANK_V[c]||'0');
 /* the course's own bank is fetched before drawing; a borrowed bank (28B's Boss Battle uses 28A topics) is fetched right after, in the background; anything still missing falls back to a synchronous load in loadCourse */
 const bankNeeds=c=>{const n=[c],m=COURSES[c]&&COURSES[c].mix;if(m)n.push(m.from);return n};
-function fetchBanks(list){return Promise.all(list.filter(c=>BANK_V[c]&&!BANK_JSON[c]&&!BANK_DATA[c]).map(c=>fetch(bankURL(c)).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{BANK_JSON[c]=j}).catch(()=>{})))}
-function syncBank(c){try{const x=new XMLHttpRequest();x.open('GET',bankURL(c),false);x.send();if(x.status===200||(x.status===0&&x.responseText))return JSON.parse(x.responseText)}catch(e){}return null}
+function fetchBanks(list){return Promise.all(list.filter(c=>BANK_V[c]&&!BANK_JSON[c]&&!BANK_DATA[c]).map(c=>{const get=live=>fetch(bankURL(c,live)).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});return get().catch(()=>get(1)).then(j=>{BANK_JSON[c]=j}).catch(()=>{})}))}
+function syncBank(c){for(const live of [0,1]){try{const x=new XMLHttpRequest();x.open('GET',bankURL(c,live),false);x.send();if(x.status===200||(x.status===0&&x.responseText))return JSON.parse(x.responseText)}catch(e){}}return null}
 
 /* ============================ ENGINE ============================ */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
