@@ -25,6 +25,7 @@ button{font:inherit;cursor:pointer}
 .go:disabled{opacity:.45}
 .go:active{transform:translateY(3px);box-shadow:0 2px 0 #0000001f}
 .teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.team.newt{--tc:#9aa7b3;border-style:dashed}#newBox{grid-column:1/-1}#newBox input{margin-top:4px}.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media (prefers-reduced-motion:reduce){.shake{animation:none}}
 .team{border:3px solid var(--tc);background:#fff;border-radius:14px;min-height:56px;font-weight:900;font-size:17px;color:#263440;padding:6px 8px;display:flex;align-items:center;gap:8px;text-align:left}
 .team .dot{width:16px;height:16px;border-radius:50%;background:var(--tc);flex:none}
 .team.on{background:var(--tc);color:#fff}.team.on .dot{background:#fff}
@@ -195,7 +196,8 @@ function draw(){const p=S.pub;clearInterval(S.tick);
  /* a new game on the same code: forget this phone's Double Down and podium cheer from the last one */
  if(p&&p.gid!==S.gid){if(S.gid!==undefined){S.dd={};S.partied=0;S.stemK=null}S.gid=p.gid}if(!p||p.phase!=='q'||qk(p)!==S.lastI||S.ans)closeAsk();
  if(!p){$('app').innerHTML=`<h1>👋 The game has ended</h1><p class="sub">Thanks for playing!</p><button class="go" id="again">Join another game</button>`;$('again').onclick=()=>{localStorage.removeItem('cgp-code');S.code='';screenCode()};return}
- if(!S.me||S.me.name==null){const k='join|'+p.mode+'|'+JSON.stringify(p.teams||'');if(S.key===k&&$('nm'))return;S.key=k;return screenJoin()}
+ if(!S.me||S.me.name==null){const k='join|'+p.mode+'|'+JSON.stringify(p.teams||'')+'|'+p.phase;if(S.key===k&&$('nm'))return;S.key=k;return screenJoin()}
+ if(p.self&&teamish()&&selfTeam(p))return;
  /* attendance check-in comes right after joining (and for a phone that rejoins later) */
  if(p.att&&ATT_FORMS[p.att.f]&&p.phase!=='end'&&!attDone(p)){if(S.key==='att'&&$('attF'))return;S.key='att';closeAsk();return screenAtt()}
  checkBadges(p);
@@ -228,7 +230,47 @@ function myKey(){return teamish()?String(S.me.team):S.net.uid}
 function myTeam(){const p=S.pub;return teamish()&&p.teams?p.teams[S.me.team]:null}
 function head(extra=''){const p=S.pub,t=myTeam();return `<div class="top">${p.q&&p.q.tb?'<span class="pill tbp">⚔️ Tie-breaker</span>':`<span class="pill">Q ${Math.min((p.i|0)+1,p.n)} / ${p.n}</span>`}${p.q&&p.q.rage&&p.phase!=='board'?'<span class="pill ragep">👾 Boss rage</span>':''}${p.q&&p.q.dbl&&p.phase!=='board'?'<span class="pill dbl">⚡ Double</span>':''}${p.q&&p.q.wager&&p.phase!=='board'?'<span class="pill dbl">💰 Wager</span>':''}<span class="sp"></span>${extra}</div><p class="note" style="margin:0 0 8px;text-align:left">${t?`${cgMOk(t.m)&&p.mode==='team'?cgMI(t.m)+' ':cgMOk(S.me.m)?cgMI(S.me.m)+' ':''}Team <b style="color:${esc(t.color)}">${esc(t.name)}</b>${p.mode==='mix'&&S.me.name?` • <b>${esc(S.me.name)}</b>`:''}`:`${cgMOk(S.me.m)?cgMI(S.me.m)+' ':''}<b>${esc(S.me.name)}</b>`}</p>`}
 
+/* 🙋 Students make the teams (p.self): start a team (players/<uid>/tn = its name; the classroom computer makes it and lists it
+   with by = this phone), join one, or switch until the game starts. At Start the teams are renumbered (p.tmap, version p.tver):
+   this phone rewrites its own team number. Returns true when it drew a screen. */
+const myPath=()=>`games/${S.code}/players/${S.net.uid}`;
+const liveT=p=>(p.teams||[]).map((t,i)=>({t,i})).filter(x=>x.t&&!x.t.x);
+function selfTeam(p){const me=S.me,t=me.team!=null?+me.team:-1;
+ if(p.tver&&(+me.tv||0)!==p.tver){if(t>=0){const n=p.tmap&&p.tmap[t];S.net.update(myPath(),{team:n==null?-1:+n,tv:p.tver}).catch(()=>{});screenWait('👀','Get ready…');return true}S.net.update(myPath(),{tv:p.tver}).catch(()=>{})}
+ const T=p.teams||[],mine=t>=0&&T[t]&&!T[t].x;
+ if(mine){if(me.tn)S.net.update(myPath(),{tn:null}).catch(()=>{});return false}
+ if(me.tn){const i=T.findIndex(x=>x&&!x.x&&x.by===S.net.uid);if(i>=0){S.net.update(myPath(),{team:i,tn:null,tv:p.tver||0}).catch(()=>{});return true}
+  if(p.phase==='lobby'&&!p.full){if(S.key!=='mk')screenWait('⏳',`Making your team "${me.tn}"…`);S.key='mk';return true}
+  S.net.update(myPath(),{tn:null}).catch(()=>{})}
+ if(t>=0)S.net.update(myPath(),{team:-1}).catch(()=>{});
+ const k='pick|'+p.phase+'|'+JSON.stringify(T)+'|'+(p.full?1:0);if(S.key===k&&$('pickT'))return true;S.key=k;screenPick(p);return true}
+function teamBtns(p){return liveT(p).map(({t,i})=>`<button class="team" data-i="${i}" style="--tc:${esc(t.color)}">${cgMOk(t.m)?`<span class="tm">${cgMI(t.m)}</span>`:'<span class="dot"></span>'}${esc(t.name)}</button>`).join('')}
+function newTeamBox(p){return p.phase==='lobby'&&!p.full?`<button class="team newt" id="newT"><span class="dot" style="background:#fff;border:2px dashed #9aa7b3"></span>➕ Start a new team</button><div id="newBox" hidden><label class="f" for="tn">Team name (school-friendly)</label><input id="tn" type="text" maxlength="18" autocomplete="off" placeholder="e.g. The Moles"></div>`:p.full?'<p class="note">All 12 team colors are taken: join one of these teams.</p>':''}
+function teamNameOK(){const v=($('tn')&&$('tn').value||'').trim().replace(/\s+/g,' ').slice(0,18);if(v.length<2){$('tn').focus();$('tn').placeholder='Type a team name';return null}
+ if(window.cgBadName&&cgBadName(v)){$('tn').value='';$('tn').focus();$('tn').placeholder='Pick a school-friendly name';return null}return v}
+function wirePick(onPick){let pick=null;const sel=b=>{document.querySelectorAll('.team').forEach(x=>x.classList.toggle('on',x===b))};
+ document.querySelectorAll('.team[data-i]').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;sel(b);if($('newBox'))$('newBox').hidden=true;onPick&&onPick()});
+ if($('newT'))$('newT').onclick=()=>{pick='new';sel($('newT'));$('newBox').hidden=false;setTimeout(()=>{const t=$('tn');if(t)t.focus()},30);onPick&&onPick()};return ()=>pick}
+function screenPick(p){
+ $('app').innerHTML=`<h1>👥 Pick a team</h1><p class="sub">${p.phase==='lobby'?'Start a team or join one. You can switch until the game starts.':'The game has started: join a team.'}</p>
+  <div class="teams" id="pickT">${teamBtns(p)||(p.phase==='lobby'?'<p class="note">No teams yet. Be the first!</p>':'')}${newTeamBox(p)}</div>
+  <button class="go" id="go" disabled>Join ▸</button>`;
+ const pick=wirePick(()=>$('go').disabled=false);
+ $('go').onclick=()=>{const v=pick();if(v==null)return;if(v==='new'){const n=teamNameOK();if(!n)return;S.net.update(myPath(),{tn:n,team:-1}).catch(()=>{})}else S.net.update(myPath(),{team:v,tn:null,tv:p.tver||0}).catch(()=>{});vib(30)};
+ if($('tn'))$('tn').onkeydown=e=>{if(e.key==='Enter')$('go').click()}}
 function screenJoin(){const p=S.pub;
+ if(p.self&&(p.mode==='team'||p.mode==='mix')){const mix=p.mode==='mix';
+  $('app').innerHTML=`<h1>👥 Join game ${esc(S.code)}</h1><p class="sub">${mix?'Everyone answers on their own phone. Your team scores its share of right answers.':'One phone per team answers for the team.'} Start a team, or join one your friends started.</p>
+  <label class="f" for="nm">${mix?'Nickname (school-friendly)':'Your first name'}</label><input id="nm" type="text" maxlength="16" autocomplete="off" value="${esc(localStorage.getItem('cgp-name')||'')}">
+  <p class="f" style="margin-top:14px">Your team</p><div class="teams" id="pickT">${teamBtns(p)}${newTeamBox(p)}</div>
+  ${mGrid(mix?'Your mascot':'Pick a mascot for your team')}
+  <button class="go" id="go">Join ▸</button>`;wireM();
+  const pick=wirePick();
+  $('go').onclick=()=>{const nm=$('nm').value.trim().replace(/\s+/g,' ').slice(0,16);if(nm.length<2){$('nm').focus();$('nm').placeholder='Type a name first';return}
+   const v=pick();if(v==null){const t=$('pickT');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');return}
+   let tn=null;if(v==='new'){tn=teamNameOK();if(!tn)return}localStorage.setItem('cgp-name',nm);enter(v==='new'?{name:nm,team:-1,tn}:{name:nm,team:v,tv:p.tver||0})};
+  const nm=$('nm');if(nm&&!nm.value)setTimeout(()=>nm.focus(),50);return}
+
  if(p.mode==='team'||p.mode==='mix'){const mix=p.mode==='mix';
   $('app').innerHTML=`<h1>👥 Pick your team</h1><p class="sub">Game ${esc(S.code)}. ${mix?'Everyone answers on their own phone. Your team scores its share of right answers.':'Only one phone per team is needed. If teammates join too, the last answer sent counts for the team.'}</p>
   <div class="teams">${(p.teams||[]).map((t,i)=>`<button class="team" data-i="${i}" style="--tc:${esc(t.color)}">${cgMOk(t.m)?`<span class="tm">${cgMI(t.m)}</span>`:'<span class="dot"></span>'}${esc(t.name)}</button>`).join('')}</div>
@@ -249,10 +291,10 @@ async function enter(me){const path=`games/${S.code}/players/${S.net.uid}`;
  /* rude nicknames never leave the phone (the classroom computer checks again) */
  if(me.name&&window.cgBadName&&cgBadName(me.name)){localStorage.removeItem('cgp-name');const e=document.querySelector('.err.nmerr');if(e)e.remove();
   $('app').insertAdjacentHTML('afterbegin',`<div class="err nmerr" role="alert">🙅 That nickname isn't school-friendly. Pick another one.</div>`);const n=$('nm');if(n){n.value='';n.focus()}return}
- try{localStorage.setItem('cgp-m',myM);await S.net.update(path,{name:me.name,team:me.team,m:myM,t:CGNET.TS});S.onPath=path+'/on';S.net.presence(S.onPath)}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="err">That did not go through. Try again.</div>`)}}
+ try{localStorage.setItem('cgp-m',myM);await S.net.update(path,Object.assign({name:me.name,team:me.team,m:myM,t:CGNET.TS},me.tn?{tn:me.tn}:{},me.tv!=null?{tv:me.tv}:{}));S.onPath=path+'/on';S.net.presence(S.onPath)}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="err">That did not go through. Try again.</div>`)}}
 
 function screenWait(icon,text){$('app').innerHTML=`${S.pub.phase==='lobby'?'':head()}<div class="big">${icon}</div><p class="msg">${esc(text)}</p>${myTeam()?`<p class="note">${S.pub.mode==='mix'?'You\'re on team':'Answering for team'} <b>${esc(myTeam().name)}</b>.</p>`:''}${S.pub.att&&attDone(S.pub)?`<div class="attok">📋 Checked in for attendance: ${esc(attDone(S.pub).f)} ✓</div>`:''}${S.pub.phase==='lobby'?`<p class="note">Wrong team or name? <a href="#" id="redo">Change it</a></p>`:''}`;
- if($('redo'))$('redo').onclick=e=>{e.preventDefault();S.net.update(`games/${S.code}/players/${S.net.uid}`,{name:null,team:null})}}
+ if($('redo'))$('redo').onclick=e=>{e.preventDefault();S.net.update(`games/${S.code}/players/${S.net.uid}`,{name:null,team:null,tn:null})}}
 
 function screenQ(){const p=S.pub,q=p.q||{},open=p.phase==='q',rev=p.phase==='reveal'&&p.right!=null;const mine=S.ans&&S.ans.a;
  const cTag=S.ans&&S.ans.c===1?' 😎 sure':S.ans&&S.ans.c===0?' 🤔 guessing':'';

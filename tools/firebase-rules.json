@@ -36,6 +36,12 @@
             "m": {
               ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99"
             },
+            "tn": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 18"
+            },
+            "tv": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
             "$other": {
               ".validate": false
             }
