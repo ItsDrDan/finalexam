@@ -2921,18 +2921,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cgRep'))cgRepClose()});
 #cgRep small{color:#5d6d79}#cgRep .rd{white-space:nowrap}#cgRep .rw{color:#b23b30}
 @media print{body.cgRepOn>*:not(#cgRep){display:none!important}#cgRep{position:static;overflow:visible;background:#fff}#cgRep .rtop button{display:none}#cgRep .rt{font-size:11px}#cgRep tr{break-inside:avoid}}
 </style>
-<script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script>
-/* first-time tour (games/brand/tour.v1.js): once per device for a new student, never on the teacher's Class Game page or a
+/* first-time tour (games/brand/tour.v2.js): once per device for a new student, never on the teacher's Class Game page or a
    deep link (class set, a mode or topic link, a textbook box); 🧭 Tour replays it any time */
 if(window.ddTour&&!state.classOnly)ddTour.init({id:'finalexam',button:'#tourSlot',isNew:()=>!J.xp&&!Object.keys(J.modes||{}).length,
  auto:()=>{const P=new URLSearchParams(location.search);return !P.get('mode')&&!P.get('set')&&!P.get('topic')&&!P.get('exam')},steps:[
- ['#coursePick','Pick <b>your course</b> first. Every mode below uses that course’s questions.'],
- ['#daily','📅 <b>Daily 5</b>: five quick questions on what you missed or haven’t seen lately. A good warm-up.'],
- ['#modes','The modes. <b>⏱️ Boss Battle</b> is a timed practice final. <b>🎯 Topic Training</b> and <b>⚡ Quick 10</b> give hints and help. <b>🩹 Weak Spots</b> brings back what you missed.'],
- ['#practice','Your work area. In a Boss Battle, pick the length and style. <b>Practice</b> gives hints and checks each answer as you go; <b>Exam Day</b> saves answers for the end, like the real exam.'],
+ ['#coursePick','Pick your class first. Every mode below uses that class’s questions.'],
+ ['#modes','The modes. <b>⏱️ Boss Battle</b> is a timed practice final. <b>🎯 Topic Training</b> and <b>⚡ Quick 10</b> give hints.'],
+ ['#daily','🗓️ <b>Daily 5</b>: five quick questions on what you missed or haven’t seen lately. A good warm-up.'],
+ ['#practice','Your work area. For a Boss Battle, pick how long and which style, then <b>Start the Battle</b>.'],
  ['#refPanel','🧠 <b>Reference</b>: the periodic table, the exam data sheet and a calculator, just like on exam day.'],
- ['#journey','🧭 Your progress: XP, level and badges, saved on this device.'],
- ['#videoPanel','🎥 Short videos from Dr. Dan for the topic you are on.']]});
+ ['#journey','<b>Chemistry Journey</b>: your XP, level and badges. Saved on this device.']]});
 </script>
 </body></html>
