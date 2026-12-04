@@ -235,14 +235,14 @@ function head(extra=''){const p=S.pub,t=myTeam();return `<div class="top">${p.q&
    this phone rewrites its own team number. Returns true when it drew a screen. */
 const myPath=()=>`games/${S.code}/players/${S.net.uid}`;
 const liveT=p=>(p.teams||[]).map((t,i)=>({t,i})).filter(x=>x.t&&!x.t.x);
-function selfTeam(p){const me=S.me,t=me.team!=null?+me.team:-1;
- if(p.tver&&(+me.tv||0)!==p.tver){if(t>=0){const n=p.tmap&&p.tmap[t];S.net.update(myPath(),{team:n==null?-1:+n,tv:p.tver}).catch(()=>{});screenWait('👀','Get ready…');return true}S.net.update(myPath(),{tv:p.tver}).catch(()=>{})}
+function selfTeam(p){/* writes wait until this draw is done: Firebase echoes a phone's own write at once, and that echo redraws the screen */const put=o=>setTimeout(()=>S.net.update(myPath(),o).catch(()=>{}),0);const me=S.me,t=me.team!=null?+me.team:-1;
+ if(p.tver&&(+me.tv||0)!==p.tver){if(t>=0){const n=p.tmap&&p.tmap[t];put({team:n==null?-1:+n,tv:p.tver});screenWait('👀','Get ready…');return true}put({tv:p.tver})}
  const T=p.teams||[],mine=t>=0&&T[t]&&!T[t].x;
- if(mine){if(me.tn)S.net.update(myPath(),{tn:null}).catch(()=>{});return false}
- if(me.tn){const i=T.findIndex(x=>x&&!x.x&&x.by===S.net.uid);if(i>=0){S.net.update(myPath(),{team:i,tn:null,tv:p.tver||0}).catch(()=>{});return true}
+ if(mine){if(me.tn)put({tn:null});return false}
+ if(me.tn){const i=T.findIndex(x=>x&&!x.x&&x.by===S.net.uid);if(i>=0){put({team:i,tn:null,tv:p.tver||0});return true}
   if(p.phase==='lobby'&&!p.full){if(S.key!=='mk')screenWait('⏳',`Making your team "${me.tn}"…`);S.key='mk';return true}
-  S.net.update(myPath(),{tn:null}).catch(()=>{})}
- if(t>=0)S.net.update(myPath(),{team:-1}).catch(()=>{});
+  put({tn:null})}
+ if(t>=0)put({team:-1});
  const k='pick|'+p.phase+'|'+JSON.stringify(T)+'|'+(p.full?1:0);if(S.key===k&&$('pickT'))return true;S.key=k;screenPick(p);return true}
 function teamBtns(p){return liveT(p).map(({t,i})=>`<button class="team" data-i="${i}" style="--tc:${esc(t.color)}">${cgMOk(t.m)?`<span class="tm">${cgMI(t.m)}</span>`:'<span class="dot"></span>'}${esc(t.name)}</button>`).join('')}
 function newTeamBox(p){return p.phase==='lobby'&&!p.full?`<button class="team newt" id="newT"><span class="dot" style="background:#fff;border:2px dashed #9aa7b3"></span>➕ Start a new team</button><div id="newBox" hidden><label class="f" for="tn">Team name (school-friendly)</label><input id="tn" type="text" maxlength="18" autocomplete="off" placeholder="e.g. The Moles"></div>`:p.full?'<p class="note">All 12 team colors are taken: join one of these teams.</p>':''}
