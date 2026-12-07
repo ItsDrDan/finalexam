@@ -21,11 +21,13 @@ Practice for standardized multiple-choice chemistry finals in **CHEM 3A, 3B, 1A,
 
 - 🧪 **Organic (28A/28B):** skeletal structures with wedges and dashes, curved-arrow mechanisms with lone pairs, Newman projections, chair conformations, energy diagrams, and ¹H/¹³C NMR, IR and mass spectra drawn in the game, using real measured peaks (NIST WebBook IR and MS, literature NMR shifts; sources in tools/organic/SPECTRA_SOURCES_28A.md and _28B.md). Combined-spectra unknowns.
 
+- 🔢 **New numbers (CHEM 1A pilot):** in Topic Training, pick *🔢 New numbers every time* for endless calculation practice (density, molecules, element mass, stoichiometry, limiting reactant, molarity, dilution, q = mcΔT, q = n·ΔH, PV = nRT, combined gas law). After a CHEM 1A calculation question, *🔢 Practice … with new numbers* gives another one. Wrong choices come from real mistakes (°C instead of K, mole ratio skipped, q = m·ΔH), each with its reason. Practice only: Boss Battle, Quick 10, Daily 5, Blitz and the Class Game keep their fixed questions. Templates are in `assets/gen.js`; `tools/check_gen.js` re-solves 3,000 versions of each from the question text.
+
 - 📶 **Fast and offline:** each course's questions are their own file (`data/bank-<course>.json`), so a phone downloads only the course it opens. After one visit, a course works offline.
 
 All questions are original. Not affiliated with or endorsed by any exam publisher.
 
-Current version: v96
+Current version: v97
 
 For editors: the question banks live in `data/`. The tools in `tools/` (append_questions.js, apply_fixes.js, validate_bank.js, organic/install_banks.js) read and write them through `tools/bankio.js`, which also refreshes the version stamps in index.html so browsers and the offline cache fetch updated files.
 

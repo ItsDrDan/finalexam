@@ -55,7 +55,7 @@ button,input,select{font:inherit;color:inherit}.hidden{display:none!important}
 @media(max-width:700px){.fbmini{flex-basis:92px;width:92px}.fbrow{gap:8px}}
 @media(max-width:480px){.fbrow{flex-direction:column;align-items:stretch}.fbmini{flex:0 0 auto;width:auto;display:flex;align-items:center;gap:10px;text-align:left;padding-top:0}.fbmini svg{flex:0 0 60px;width:60px}.fb .nw,.hintbox .nw{white-space:normal}}
 .report{margin-top:10px;text-align:left;font-size:14px}.report summary{cursor:pointer;color:#666;font-weight:700}.report .qidtag{font-weight:800;color:#444;margin-right:6px}.report fieldset{border:0;margin:6px 0;padding:0}.report legend{font-weight:800;padding:0}.report label{display:block;margin:4px 0}.report .rnote textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;margin-top:4px}.report .btn{margin-top:6px;min-height:44px;padding:8px 16px}.report .rdone{font-weight:700}
-.fb,.hintbox{overflow-wrap:break-word}.fbnext{margin-top:14px}.fbnext .btn{width:100%}
+.fb,.hintbox{overflow-wrap:break-word}.fbnext{margin-top:14px}.fbnext .btn{width:100%}.fbnext .btn+.btn{margin-top:8px}
 @media(max-width:560px){.ddfb-float{width:42px!important;height:42px!important;opacity:.6}.ddfb-float svg{width:19px;height:19px}body.fb-reading .ddfb-float{opacity:0!important;pointer-events:none!important}}.opt>span:last-child{min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){.ftab{display:block;max-width:100%;overflow-x:auto}.prompt .nw,.opt .nw{white-space:normal}}body.calc-open .ddfb-float{display:none!important}
 .course{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -300,6 +300,8 @@ html.dd-autosize .calc-dock{position:absolute;bottom:auto}
  <div class="mhead"><b style="font-size:18px">🧪 Periodic table</b><button class="btn plain" id="ptClose">Close ✕</button></div>
  <p class="tip swipe" style="display:none">Swipe sideways to see the whole table →</p><div class="ptwrap"><div class="pt" id="ptGrid"></div></div>
  <p class="tip">Atomic number, symbol and atomic mass, matching the exam data sheet. Radioactive elements with no stable isotope show no mass.</p></div></div>
+<script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number display (ChemParse.fmt), used by assets/gen.js -->
+<script src="assets/gen.js?v=1"></script><!-- 🔢 new-numbers calculation templates (CHEM 1A pilot); check with tools/check_gen.js -->
 <script>
 const Calc=(()=>{
 /* ---------- entry model ----------
@@ -744,7 +746,8 @@ const state={mode:MODES.some(m=>m.id===ui.mode)?ui.mode:'boss',course:COURSES[ur
 (()=>{const P=new URLSearchParams(location.search),m=(P.get('mode')||'').trim(),t=(P.get('topic')||'').trim();
  if(m&&MODES.some(x=>x.id===m))state.mode=m;
  if(m==='class')state.classOnly=1;
- if(t){const ok=t.split(',').map(x=>x.trim()).filter(x=>COURSES[state.course].topics.some(y=>y[0]===x));
+ if(t==='gen'&&window.FBGEN&&window.ChemParse&&FBGEN.list(state.course).length){state.topic='gen';if(!m)state.mode='topic'}   /* ?topic=gen: 🔢 new numbers (a Canvas link can open it) */
+ else if(t){const ok=t.split(',').map(x=>x.trim()).filter(x=>COURSES[state.course].topics.some(y=>y[0]===x));
   if(ok.length===1)state.topic=ok[0];else if(ok.length>1)state.topic='mix:'+ok.join(',');
   if(ok.length&&!m)state.mode='topic'}
  const st=(P.get('set')||'').trim();if(/^(\d+|[0-9]{1,2}[AB]-\d+)(\.(\d+|[0-9]{1,2}[AB]-\d+))*$/.test(st)){state.setReq=[...new Set(st.split('.'))].slice(0,60).map(n=>/^\d+$/.test(n)?state.course+'-'+n:n).filter(id=>COURSES[id.split('-')[0]]);state.mode='quick'}
@@ -754,9 +757,9 @@ const state={mode:MODES.some(m=>m.id===ui.mode)?ui.mode:'boss',course:COURSES[ur
 /* per-question record: R[id]={r,w,last} (first-try results) */
 let R=LS.get('-rec',{})||{};let holdSave=0;const saveR=()=>{if(!holdSave)LS.set('-rec',R)};
 function qver(q){let h=2166136261>>>0;const t=String(q.q)+'|'+q.c.join('|');for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
-function record(q,ok,pick,more){const s=R[q.id]||(R[q.id]={r:0,w:0,last:0});ok?s.r++:s.w++;s.last=ok?1:0;s.t=Date.now();/* fx: right answers since the last miss (Weak Spots keeps a missed question until it is right twice) */if(ok){if(s.fx!=null)s.fx++}else s.fx=0;saveR();
+function record(q,ok,pick,more){const rk=q.gen||q.id,s=R[rk]||(R[rk]={r:0,w:0,last:0});ok?s.r++:s.w++;s.last=ok?1:0;s.t=Date.now();/* fx: right answers since the last miss (Weak Spots keeps a missed question until it is right twice) */if(ok){if(s.fx!=null)s.fx++}else s.fx=0;saveR();
  if(more&&more.blank)return;   /* a Boss Battle question left blank at submit stays a miss on this device, but is not sent: blanks made the class stats look far worse than students' real answers */
- try{window.ddTrack&&ddTrack({game:'finalboss',course:'CHEM '+q.course,mode:more&&more.mode||MODES.find(m=>m.id===state.mode)?.title||state.mode,topic:topicName(q.course,q.t),correct:ok,item:q.id,pick:pick==null?'':pick,key:0,ver:qver(q),ex:more&&more.ex||'',sec:more&&more.sec!=null?more.sec:secOn()})}catch(e){}}
+ try{window.ddTrack&&ddTrack({game:'finalboss',course:'CHEM '+q.course,mode:more&&more.mode||MODES.find(m=>m.id===state.mode)?.title||state.mode,topic:topicName(q.course,q.t),correct:ok,item:q.gen||q.id,pick:pick==null?'':pick,key:0,ver:q.gen?'s'+q.seed:qver(q),ex:more&&more.ex||'',sec:more&&more.sec!=null?more.sec:secOn()})}catch(e){}}
 /* seconds since the current practice question appeared (anonymous timing, for checking exam length) */
 const secOn=()=>state.t0?Math.min(3600,Math.round((Date.now()-state.t0)/1000)):'';
 const topicName=(c,t)=>(COURSES[c].topics.find(x=>x[0]===t)||[t,t])[1];
@@ -847,9 +850,9 @@ function start(){clearInterval(boss.tick);clearInterval(blitz.tick);if(typeof cg
  else if(state.mode==='quick'){state.quick={list:shuf(newFirst(examPool(state.course)).slice(0,10)),i:0,score:0,res:[]};if(C().exams){$('topicRow').innerHTML=examPick('qex');$('topicRow').querySelectorAll('.qex').forEach(b=>b.onclick=()=>{setExam(b.dataset.e);state.quick=null;start()})}}
  next()}
 /* ---------- topic chips ---------- */
-function topicChips(){const c=state.course,cfg=C(),mixOk=state.topic.startsWith('mix:')&&state.topic.slice(4).split(',').every(x=>cfg.topics.some(y=>y[0]===x)),valid=['all',...cfg.topics.map(t=>t[0]),...(cfg.exams||[]).map(e=>'grp:'+e.id)];if(!mixOk&&!valid.includes(state.topic))state.topic='all';
+function topicChips(){const c=state.course,cfg=C(),mixOk=state.topic.startsWith('mix:')&&state.topic.slice(4).split(',').every(x=>cfg.topics.some(y=>y[0]===x)),valid=['all',...cfg.topics.map(t=>t[0]),...(cfg.exams||[]).map(e=>'grp:'+e.id),...(genKeys(c).length?['gen']:[])];if(!mixOk&&!valid.includes(state.topic))state.topic='all';
  const opt=([t,n,ic])=>{const a=topicAcc(c,t);return `<option value="${t}" ${state.topic===t?'selected':''}>${ic} ${esc(n)}${a.n?` (${Math.round(a.p*100)}%)`:''}</option>`};
- let h=(mixOk?`<option value="${state.topic}" selected>📘 This chapter: ${state.topic.slice(4).split(',').map(x=>esc(topicName(c,x))).join(' + ')}</option>`:'')+`<option value="all" ${state.topic==='all'?'selected':''}>🎲 All topics (mixed)</option>`;
+ let h=(mixOk?`<option value="${state.topic}" selected>📘 This chapter: ${state.topic.slice(4).split(',').map(x=>esc(topicName(c,x))).join(' + ')}</option>`:'')+`<option value="all" ${state.topic==='all'?'selected':''}>🎲 All topics (mixed)</option>`+(genKeys(c).length?`<option value="gen" ${state.topic==='gen'?'selected':''}>🔢 New numbers every time (calculations)</option>`:'');
  if(cfg.exams)cfg.exams.forEach(e=>{h+=`<optgroup label="${e.icon} ${e.name}"><option value="grp:${e.id}" ${state.topic==='grp:'+e.id?'selected':''}>${e.icon} All ${e.name} topics</option>${cfg.topics.filter(t=>e.topics.includes(t[0])).map(opt).join('')}</optgroup>`});
  else h+=cfg.topics.map(opt).join('');
  $('topicRow').innerHTML=`<label class="tpick"><span>Topic</span><select id="topicSel">${h}</select></label>`;
@@ -859,6 +862,15 @@ function topicChips(){const c=state.course,cfg=C(),mixOk=state.topic.startsWith(
 function newFirst(L){return shuf(L.filter(q=>!R[q.id])).concat(shuf(L.filter(q=>R[q.id])).sort((a,b)=>(R[a.id].t||0)-(R[b.id].t||0)))}
 function draw(pool,key){if(!pool.length)return null;let d=state.deck[key];const ids=new Set(pool.map(q=>q.id));if(!d||!d.length||d.some(id=>!ids.has(id)))d=state.deck[key]=newFirst(pool).map(q=>q.id).reverse();
  let id=d.pop();if(id===state.lastId&&d.length){d.unshift(id);id=d.pop()}return BYID[id]}
+/* 🔢 New numbers (CHEM 1A pilot, 2026-12-07): assets/gen.js builds calculation questions whose numbers change every time.
+   Practice only (Topic Training and Weak Spots), never Boss Battle, Quick 10, Daily 5, Blitz or Class Game, so exams and their stats stay fixed.
+   The id names the template and seed (1A-gen.molarity.123), so a report can be rebuilt; records and stats go under the template (q.gen). */
+const GEN=()=>window.FBGEN&&window.ChemParse?window.FBGEN:null;
+const genKeys=(c,t)=>{const G=GEN();return G?G.list(c).filter(k=>!t||G.T[k].t===t):[]};
+function genQ(key){const q=GEN().make(key,1+Math.floor(Math.random()*1e9));if(q){q.tpl=key;BYID_T[q.id]=q}return q}
+function genNext(){const c=state.course,ks=genKeys(c);let d=state.deck[c+':gen'];if(!d||!d.length)d=state.deck[c+':gen']=shuf(ks);
+ let k=d.pop();if(state.q&&state.q.tpl===k&&d.length){d.unshift(k);k=d.pop()}return genQ(k)}
+function genMore(){const q=state.q,ks=genKeys(q.course,q.t);state.genReq=q.tpl||ks[Math.floor(Math.random()*ks.length)];fbNext()}
 /* a missed question stays until it has been answered right twice since the miss (one lucky right answer is not mastery); records from before v62 have no fx and count as fixed once right */
 const stillWeak=s=>!!s&&(s.last===0||(s.fx!=null&&s.fx<2));
 function weakPool(){const c=state.course,missed=BANK[c].filter(q=>stillWeak(R[q.id]));
@@ -866,7 +878,9 @@ function weakPool(){const c=state.course,missed=BANK[c].filter(q=>stillWeak(R[q.
  const extra=BANK[c].filter(q=>weakT.includes(q.t)&&!(R[q.id]&&R[q.id].last===1)&&!stillWeak(R[q.id]));return {missed,extra,weakT}}
 /* ---------- practice question ---------- */
 function next(){const c=state.course;let q=null;state.sel=null;state.done=false;state.tries=0;state.assisted=false;$('hintBox').className='hintbox';fb('','');
- if(state.mode==='topic'){const g=state.topic.startsWith('grp:')?examDef(c,state.topic.slice(4)).topics:state.topic.startsWith('mix:')?state.topic.slice(4).split(','):null;const pool=state.topic==='all'?BANK[c]:BANK[c].filter(x=>g?g.includes(x.t):x.t===state.topic);q=draw(pool,c+':'+state.topic)}
+ if(state.genReq&&(state.mode==='topic'||state.mode==='weak')&&GEN()){q=genQ(state.genReq);state.genReq=null}
+ else if(state.mode==='topic'&&state.topic==='gen'&&GEN())q=genNext();
+ else if(state.mode==='topic'){const g=state.topic.startsWith('grp:')?examDef(c,state.topic.slice(4)).topics:state.topic.startsWith('mix:')?state.topic.slice(4).split(','):null;const pool=state.topic==='all'||state.topic==='gen'?BANK[c]:BANK[c].filter(x=>g?g.includes(x.t):x.t===state.topic);q=draw(pool,c+':'+state.topic)}
  else if(state.mode==='weak'){const w=weakPool();if(!w.missed.length&&!w.extra.length){$('qArea').innerHTML=`<div class="fb info" style="margin-top:14px">🎉 <b>No weak spots yet for ${C().name}.</b><br>Play a <b>Boss Battle</b> or <b>Quick 10</b> first. Anything you miss shows up here until you get it right twice.</div>`;
    $('btnRow').classList.add('hidden');return}$('btnRow').classList.remove('hidden');
   q=(w.missed.length&&(Math.random()<.75||!w.extra.length))?draw(w.missed,c+':missed'):draw(w.extra,c+':weakT');
@@ -1674,7 +1688,7 @@ const qHTML=q=>noWrapChem(q.q)+structBlock(q.s)+figBlock(q.f);
 /* a reagent sequence written "1. … 2. … 3. …" shows as a numbered list, one step per line */
 const stepList=h=>{const s=String(h).trim();if(!/^1\.\s/.test(s))return null;const parts=s.split(/\s+(?=\d+\.\s)/);if(parts.length<2||parts.some((x,i)=>!x.startsWith((i+1)+'. ')))return null;return '<ol class="steps">'+parts.map(x=>'<li>'+noWrapChem(x.replace(/^\d+\.\s+/,''))+'</li>').join('')+'</ol>'};
 const optHTML=(q,k)=>(String(q.c[k]).startsWith('§')?'':stepList(q.c[k])||noWrapChem(q.c[k]))+(q.cs&&q.cs[k]?`<span class="optmol">${q.cs[k].smi?smiHTML(q.cs[k].smi,q.cs[k].st,0.75):molSVG(q.cs[k],0.8)}</span>`:'');
-function qMeta(q,extra=''){return `<div class="meta">${extra}<span class="chip">${topicIcon(q.course,q.t)} ${esc(topicName(q.course,q.t))}</span>${q.k?'<button type="button" class="chip calc">🧮 Calculator</button>':'<span class="chip">💭 Concept</span>'}<span class="chip lvl">${['','● Easy','●● Medium','●●● Hard'][q.d]||''}</span></div>`}
+function qMeta(q,extra=''){return `<div class="meta">${extra}<span class="chip">${topicIcon(q.course,q.t)} ${esc(topicName(q.course,q.t))}</span>${q.k?'<button type="button" class="chip calc">🧮 Calculator</button>':'<span class="chip">💭 Concept</span>'}<span class="chip lvl">${['','● Easy','●● Medium','●●● Hard'][q.d]||''}</span>${q.gen?'<span class="chip" title="The numbers change every time">🔢 New numbers</span>':''}</div>`}
 function renderQ(){const q=state.q;const quick=state.mode==='quick'?(state.quick.daily?`<span class="chip" style="background:#fff0f5;border-color:#f0c4d3">🗓️ Daily 5 • ${state.quick.off+state.quick.i+1} of 5</span>`:`<span class="chip" style="background:#e5f6ea;border-color:#bfe2c8">${state.quick.set?'📱':'⚡'} ${state.quick.i+1} of ${state.quick.list.length} • score ${state.quick.score}</span>`):'';
  $('qArea').innerHTML=qMeta(q,quick)+`<p class="prompt">${qHTML(q)}</p><div class="options">${state.order.map((k,i)=>`<button class="opt" data-k="${k}" aria-pressed="false"${optAria(q,k,'ABCD'[i])}><span class="L">${'ABCD'[i]}</span><span>${optHTML(q,k)}</span></button>`).join('')}</div>`;
  ['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
@@ -1686,7 +1700,8 @@ function finish(revealed){state.done=true;const mine=state.fwId===state.q.id?sta
  else{const first=state.tries===0;state.correct++;state.streak=first?state.streak+1:0;if(first)record(q,true,0);if(first)confetti(18,true);fb('good',(first?'✅ Correct! ':'✅ Got it on a retry. ')+q.w+whyHTML(q,mine)+(first?'':`<br><small>Retries don't count as first-try correct.${vb}</small>`));award(!first)}
  if(state.mode==='quick'){const Q=state.quick;const ok=!revealed&&state.tries===0;if(ok)Q.score++;Q.res.push([q.id,ok]);Q.i++;if(Q.daily)dailyFinish(ok);$('newBtn').textContent=Q.i>=Q.list.length?'See Results 🏁':'Next ▸'}
  else $('newBtn').textContent='Next Question ▸';
- $('fb').insertAdjacentHTML('beforeend',`<div class="fbnext"><button class="btn ${$('newBtn').className.replace(/\bbtn\b/,'').trim()}" type="button" onclick="fbNext()">${esc($('newBtn').textContent)}</button></div>`);
+ const gm=(state.mode==='topic'||state.mode==='weak')&&(q.tpl||q.k&&genKeys(q.course,q.t).length);
+ $('fb').insertAdjacentHTML('beforeend',`<div class="fbnext"><button class="btn ${$('newBtn').className.replace(/\bbtn\b/,'').trim()}" type="button" onclick="fbNext()">${esc($('newBtn').textContent)}</button>${gm?`<button class="btn plain" type="button" onclick="genMore()">🔢 ${q.tpl?'Same type, new numbers':'Practice '+esc(topicName(q.course,q.t))+' with new numbers'}</button>`:''}</div>`);
  stats();renderIntel();if(state.mode==='topic')topicChips()}
 /* Phones: keep figure labels at least 10 px on screen, and hide the floating feedback button while an explanation is on screen. */
 function fitSvgText(root){const small=innerWidth<=700;(root||document).querySelectorAll('svg[viewBox]').forEach(sv=>{if(sv.closest('.fbInst'))return; /* the boss mascot animates (sloshing liquid): measuring it mid-motion resized it on every clock tick, so it shook */const vb=sv.viewBox.baseVal,w=sv.getBoundingClientRect().width;if(!vb||!vb.width||!w)return;const sc=w/vb.width;sv.querySelectorAll('text').forEach(t=>{if(t.dataset.fs0===undefined){if(!small)return;t.dataset.fs0=t.style.fontSize||''}t.style.fontSize=t.dataset.fs0;if(!small)return;const fs=parseFloat(getComputedStyle(t).fontSize);if(fs*sc<10)t.style.fontSize=(10/sc).toFixed(2)+'px'});
@@ -2937,7 +2952,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cgRep'))cgRepClose()});
 if(window.ddTour&&!state.classOnly)ddTour.init({id:'finalexam',button:'#tourSlot',isNew:()=>!J.xp&&!Object.keys(J.modes||{}).length,
  auto:()=>{const P=new URLSearchParams(location.search);return !P.get('mode')&&!P.get('set')&&!P.get('topic')&&!P.get('exam')},steps:[
  ['#coursePick','Pick your class first. Every mode below uses that class’s questions.'],
- ['#modes','The modes. <b>⏱️ Boss Battle</b> is a timed practice final. <b>🎯 Topic Training</b> and <b>⚡ Quick 10</b> give hints.'],
+ ['#modes','The modes. <b>⏱️ Boss Battle</b> is a timed practice final. <b>🎯 Topic Training</b> and <b>⚡ Quick 10</b> give hints. In CHEM 1A, Topic Training’s <b>🔢 New numbers</b> topic gives endless calculation practice.'],
  ['#daily','🗓️ <b>Daily 5</b>: five quick questions on what you missed or haven’t seen lately. A good warm-up.'],
  ['#practice','Your work area. For a Boss Battle, pick how long and which style, then <b>Start the Battle</b>.'],
  ['#refPanel','🧠 <b>Reference</b>: the periodic table, the exam data sheet and a calculator, just like on exam day.'],
