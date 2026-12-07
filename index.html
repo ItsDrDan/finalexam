@@ -844,7 +844,7 @@ function start(){clearInterval(boss.tick);clearInterval(blitz.tick);if(typeof cg
  if(state.mode==='topic')topicChips();
  if(state.mode==='quick'&&state.setReq){const ids=state.setReq;state.setReq=null;state.quick={list:ids.map(id=>BYID[id]).filter(Boolean),i:0,score:0,res:[],set:ids};$('modeTitle').textContent='📱 Class practice set'}
  else if(state.mode==='quick'&&state.dailyReq){state.dailyReq=0;dailyRefresh();const c=state.course,done=DAILY.done[c]||0;const ids=DAILY.sets[c].slice(done);state.quick={list:ids.map(id=>BYID[id]),i:0,score:0,res:[],daily:1,n:5,off:done,day:DAILY.date,c};$('modeTitle').textContent='🗓️ Daily 5';if(!ids.length){renderDaily();practiceChrome(false);$('qArea').innerHTML=`<div class="fb info" style="margin-top:14px">🗓️ <b>Daily 5 is done for today.</b> Come back tomorrow!</div>`;return}}
- else if(state.mode==='quick'){state.quick={list:shuf(examPool(state.course)).slice(0,10),i:0,score:0,res:[]};if(C().exams){$('topicRow').innerHTML=examPick('qex');$('topicRow').querySelectorAll('.qex').forEach(b=>b.onclick=()=>{setExam(b.dataset.e);state.quick=null;start()})}}
+ else if(state.mode==='quick'){state.quick={list:shuf(newFirst(examPool(state.course)).slice(0,10)),i:0,score:0,res:[]};if(C().exams){$('topicRow').innerHTML=examPick('qex');$('topicRow').querySelectorAll('.qex').forEach(b=>b.onclick=()=>{setExam(b.dataset.e);state.quick=null;start()})}}
  next()}
 /* ---------- topic chips ---------- */
 function topicChips(){const c=state.course,cfg=C(),mixOk=state.topic.startsWith('mix:')&&state.topic.slice(4).split(',').every(x=>cfg.topics.some(y=>y[0]===x)),valid=['all',...cfg.topics.map(t=>t[0]),...(cfg.exams||[]).map(e=>'grp:'+e.id)];if(!mixOk&&!valid.includes(state.topic))state.topic='all';
@@ -855,7 +855,9 @@ function topicChips(){const c=state.course,cfg=C(),mixOk=state.topic.startsWith(
  $('topicRow').innerHTML=`<label class="tpick"><span>Topic</span><select id="topicSel">${h}</select></label>`;
  $('topicSel').onchange=e=>{state.topic=e.target.value;ui.topic=state.topic;saveUI();next()}}
 /* draw without repeats until a deck runs out */
-function draw(pool,key){if(!pool.length)return null;let d=state.deck[key];const ids=new Set(pool.map(q=>q.id));if(!d||!d.length||d.some(id=>!ids.has(id)))d=state.deck[key]=shuf(pool.map(q=>q.id));
+/* questions you haven't answered come first, then the ones answered longest ago (student request 2026-11-25, same as Scrub In) */
+function newFirst(L){return shuf(L.filter(q=>!R[q.id])).concat(shuf(L.filter(q=>R[q.id])).sort((a,b)=>(R[a.id].t||0)-(R[b.id].t||0)))}
+function draw(pool,key){if(!pool.length)return null;let d=state.deck[key];const ids=new Set(pool.map(q=>q.id));if(!d||!d.length||d.some(id=>!ids.has(id)))d=state.deck[key]=newFirst(pool).map(q=>q.id).reverse();
  let id=d.pop();if(id===state.lastId&&d.length){d.unshift(id);id=d.pop()}return BYID[id]}
 /* a missed question stays until it has been answered right twice since the miss (one lucky right answer is not mastery); records from before v62 have no fx and count as fixed once right */
 const stillWeak=s=>!!s&&(s.last===0||(s.fx!=null&&s.fx<2));
@@ -1868,8 +1870,8 @@ function blitzSetup(){clearInterval(blitz.tick);blitz.g=null;const c=state.cours
  <div class="btnrow" style="grid-template-columns:1fr"><button class="btn coral" id="blitzGo" style="font-size:19px">💥 Start Blitz</button></div>`;
  $('qArea').querySelectorAll('.bsec').forEach(b=>b.onclick=()=>{blitz.sec=+b.dataset.t;LS.set('-bsec',blitz.sec);blitzSetup()});
  $('qArea').querySelectorAll('.bex').forEach(b=>b.onclick=()=>{setExam(b.dataset.e);blitzSetup()});
- $('blitzGo').onclick=()=>{blitz.g={lives:3,score:0,streak:0,bestStreak:0,n:0,right:0,res:[],deck:shuf(examPool(state.course).map(q=>q.id))};J.modes.blitz=1;saveJ();blitzNext()}}
-function blitzNext(){const g=blitz.g;if(!g.deck.length)g.deck=shuf(examPool(state.course).map(q=>q.id));
+ $('blitzGo').onclick=()=>{blitz.g={lives:3,score:0,streak:0,bestStreak:0,n:0,right:0,res:[],deck:newFirst(examPool(state.course)).map(q=>q.id).reverse()};J.modes.blitz=1;saveJ();blitzNext()}}
+function blitzNext(){const g=blitz.g;if(!g.deck.length)g.deck=newFirst(examPool(state.course)).map(q=>q.id).reverse();
  g.q=BYID[g.deck.pop()];state.t0=Date.now();g.order=shuf([0,1,2,3]);g.left=blitz.sec*1000;g.locked=false;blitzRender();
  clearInterval(blitz.tick);let last=Date.now();
  blitz.tick=setInterval(()=>{const now=Date.now(),dt=now-last;last=now;if(document.visibilityState!=='visible'||dt>3000||g.locked)return;g.left-=dt;
