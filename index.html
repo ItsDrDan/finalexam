@@ -175,6 +175,7 @@ details.rev>summary{cursor:pointer;padding:10px 12px;font-weight:800;min-height:
 details.rev .rb{padding:0 12px 12px}
 .yours{color:#b5483d;font-weight:800}.correct{color:#2f7d4a;font-weight:800}
 .h3{font-size:19px;font-weight:900;margin:18px 0 4px}
+.dsrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:12px 0 0}.dsrow .dsl{font-weight:900}.dsrow .seg button{padding:6px 12px}.dsrow small{flex-basis:100%;color:#5c6a75;font-size:13px}
 .seg{display:inline-flex;border:2px solid #d5dce2;border-radius:999px;overflow:hidden}.seg button{border:0;background:#fff;padding:6px 14px;font-weight:800;min-height:40px;cursor:pointer}.seg button.on{background:#263840;color:#fff}
 /* side panels */
 .side{padding:0}.side>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:900;font-size:17px;min-height:48px;display:flex;align-items:center;gap:8px;border-radius:22px}
@@ -276,7 +277,8 @@ html.dd-autosize .calc-dock{position:absolute;bottom:auto}
  <li><b>Pick your course</b>, then a mode.</li>
  <li><b>⏱️ Boss Battle</b> is a timed practice final. <b>Practice</b> style checks each answer as you go (the clock pauses while you read); <b>Exam Day</b> shows answers at the end.</li>
  <li><b>🎯 Topic Training</b> and <b>⚡ Quick 10</b> give hints and step-by-step help.</li>
- <li><b>🩹 Weak Spots</b> brings back what you missed. <b>💥 Blitz</b> races the clock.</li></ul></details><div id="tourSlot"></div></div>
+ <li><b>🩹 Weak Spots</b> brings back what you missed. <b>💥 Blitz</b> races the clock.</li>
+ <li><b>♿ DSPS extended time</b>: on the Boss Battle or Blitz start screen, pick <b>1.5×</b> or <b>2×</b> time. It stays on for this device.</li></ul></details><div id="tourSlot"></div></div>
 <nav class="modes" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
 <section class="card" id="practice">
@@ -1792,23 +1794,30 @@ function buildExam(len){const c=state.course,cfg=C(),ed=examDef(c,curExam()),n=l
  /* question order is random, not chapter by chapter, and two questions from one topic are never side by side when avoidable */
  const qids=mixTopics(plan.flatMap(p=>p.got),q=>q.t).map(q=>q.id);
  const ord={};qids.forEach(id=>ord[id]=shuf([0,1,2,3]));
- return {course:c,exam:ed.id,len,qids,ord,bid:Math.random().toString(36).slice(2,10),tq:{},ans:{},flag:{},i:0,used:0,dur:(len==='full'?cfg.min:Math.round(cfg.min/2))*60,done:false,date:Date.now()}}
+ return {course:c,exam:ed.id,len,qids,ord,bid:Math.random().toString(36).slice(2,10),tq:{},ans:{},flag:{},i:0,used:0,dur:Math.round((len==='full'?cfg.min:Math.round(cfg.min/2))*60*dsX()),x:dsX(),done:false,date:Date.now()}}
+/* ♿ DSPS extended time (student's choice, saved on this device): multiplies the Boss Battle clock and Blitz seconds.
+   The setting is read when a battle or Blitz run starts, so changing it never alters one already under way. */
+const DS_OK=[1,1.5,2],dsX=()=>{try{const v=+LS.get('-dsps',1);return DS_OK.includes(v)?v:1}catch(e){return 1}};
+const dsLbl=x=>x===1?'Off':x+'×';
+function dsRow(){const x=dsX();return `<div class="dsrow" id="dsRow"><span class="dsl">♿ DSPS extended time</span><div class="seg" role="radiogroup" aria-label="DSPS extended time">${DS_OK.map(v=>`<button type="button" class="dsb ${v===x?'on':''}" data-x="${v}" role="radio" aria-checked="${v===x}">${dsLbl(v)}</button>`).join('')}</div><small>For students with DSPS extended-time accommodations. Saved on this device.</small></div>`}
+function dsWire(redraw){$('qArea').querySelectorAll('.dsb').forEach(b=>b.onclick=()=>{LS.set('-dsps',+b.dataset.x);redraw()})}
 function bossStart(){const ex=LS.get(EK(),null),ok=ex&&ex.qids.every(id=>BYID[id]);if(ok&&!ex.done)return bossRun(ex);bossSetup(ok?ex:null)}
 function bossSetup(last){const cfg=C(),h=Math.round(cfg.n/2),hm=Math.round(cfg.min/2),ed=examDef(state.course,curExam());video();
- $('qArea').innerHTML=`${cfg.exams?`<p class="tip" style="font-weight:900;margin:10px 0 0">Which exam?</p><div class="setup two" style="margin-top:6px">${cfg.exams.map(e=>`<button class="lenbtn exbtn ${e.id===ed.id?'on':''}" data-e="${e.id}"><b>${e.icon} ${e.name}</b><span>${e.short}</span></button>`).join('')}</div>`:''}<p class="prompt" style="margin-bottom:4px">Ready to face the ${cfg.name} ${cfg.exams?ed.name:'Final'} Boss?</p><p class="tip" style="font-size:14.5px">A practice exam built like the real thing: multiple choice, timed, ${cfg.given}.${cfg.mix&&!cfg.exams?' '+cfg.mix.note:''} ${cfg.n} questions in ${cfg.min} minutes is about <b>${Math.round(cfg.min*60/cfg.n)} seconds per question</b>.</p>
- <p class="tip" style="font-weight:900;margin:12px 0 0">How long?</p><div class="setup two" style="margin-top:6px"><button class="lenbtn ${boss.len==='full'?'on':''}" data-l="full"><b>⚔️ Full Battle</b><span>${cfg.n} questions • ${cfg.min} min</span></button><button class="lenbtn ${boss.len==='half'?'on':''}" data-l="half"><b>🗡️ Half Battle</b><span>${h} questions • ${hm} min</span></button></div>
+ $('qArea').innerHTML=`${cfg.exams?`<p class="tip" style="font-weight:900;margin:10px 0 0">Which exam?</p><div class="setup two" style="margin-top:6px">${cfg.exams.map(e=>`<button class="lenbtn exbtn ${e.id===ed.id?'on':''}" data-e="${e.id}"><b>${e.icon} ${e.name}</b><span>${e.short}</span></button>`).join('')}</div>`:''}<p class="prompt" style="margin-bottom:4px">Ready to face the ${cfg.name} ${cfg.exams?ed.name:'Final'} Boss?</p><p class="tip" style="font-size:14.5px">A practice exam built like the real thing: multiple choice, timed, ${cfg.given}.${cfg.mix&&!cfg.exams?' '+cfg.mix.note:''} ${cfg.n} questions in ${Math.round(cfg.min*dsX())} minutes${dsX()>1?` (♿ ${dsX()}× time)`:''} is about <b>${Math.round(cfg.min*60*dsX()/cfg.n)} seconds per question</b>.</p>
+ <p class="tip" style="font-weight:900;margin:12px 0 0">How long?</p><div class="setup two" style="margin-top:6px"><button class="lenbtn ${boss.len==='full'?'on':''}" data-l="full"><b>⚔️ Full Battle</b><span>${cfg.n} questions • ${Math.round(cfg.min*dsX())} min</span></button><button class="lenbtn ${boss.len==='half'?'on':''}" data-l="half"><b>🗡️ Half Battle</b><span>${h} questions • ${Math.round(hm*dsX())} min</span></button></div>
  <p class="tip" style="font-weight:900;margin:12px 0 0">What style?</p><div class="setup two" style="margin-top:6px"><button class="lenbtn stylebtn ${!boss.strict?'on':''}" data-s="0"><b>🎮 Practice</b><span>Hints and instant feedback; the clock pauses while you read</span></button><button class="lenbtn stylebtn ${boss.strict?'on':''}" data-s="1"><b>🎓 Exam Day</b><span>Real-exam feel: directions, bubble sheet, data sheet only</span></button></div>
  <ul class="rules">${boss.strict?'<li>Answers and explanations show <b>at the end</b>, like the real exam.</li>':'<li><b>💡 Hint</b> and <b>✅ Check</b> on every question: you see right or wrong and the explanation at once. The clock <b>pauses while you read</b>.</li><li>A checked answer is locked in. Hints are fine; your results show which questions used one.</li>'}<li>Stuck? <b>🚩 Flag it</b>, move on, come back later.</li><li>Never leave one blank. Guess if you must.</li><li>Use a <b>non-programmable</b> calculator and scratch paper. Open the periodic table in the Reference panel.</li></ul>
+ ${dsRow()}
  <div class="btnrow" style="grid-template-columns:1fr"><button class="btn coral" id="bossGo" style="font-size:19px">⚔️ Start the Battle</button></div>
  ${last?`<p class="tip" style="text-align:center;margin-top:10px">Last battle: <b>${scoreOf(last).pct}%</b> <button class="linkbtn" id="lastRes">See results and explanations</button></p>`:''}`;
- $('qArea').querySelectorAll('.stylebtn').forEach(b=>b.onclick=()=>{boss.strict=b.dataset.s==='1';LS.set('-strict',boss.strict);bossSetup(last)});
+ $('qArea').querySelectorAll('.stylebtn').forEach(b=>b.onclick=()=>{boss.strict=b.dataset.s==='1';LS.set('-strict',boss.strict);bossSetup(last)});dsWire(()=>bossSetup(last));
  $('qArea').querySelectorAll('.lenbtn:not(.exbtn):not(.stylebtn)').forEach(b=>b.onclick=()=>{boss.len=b.dataset.l;LS.set('-len',boss.len);bossSetup(last)});
  $('qArea').querySelectorAll('.exbtn').forEach(b=>b.onclick=()=>{boss.exam[state.course]=b.dataset.e;LS.set('-examsel',boss.exam);bossStart()});
  $('bossGo').onclick=()=>{const ex=buildExam(boss.len);ex.strict=boss.strict;ex.learn=!boss.strict;ex.chk={};ex.hint={};LS.set(EK(),ex);J.modes.boss=1;saveJ();bossRun(ex)};
  if(last)$('lastRes').onclick=()=>bossResult(last)}
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function examDirections(ex){const cfg=COURSES[ex.course],one=ex.course[0]==='1';practiceChrome(false);document.body.classList.add('examday');
- $('qArea').innerHTML=`<div class="booklet"><h3>📝 Exam Day directions</h3><ul><li>This exam has <b>${ex.qids.length} multiple-choice questions</b>. You have <b>${Math.round(ex.dur/60)} minutes</b>. The clock starts when you press Begin.</li><li>Pick the <b>one best answer</b> for each question. Tap the choice or fill in its bubble on the answer sheet.</li><li>Your score is the <b>number you get right</b>, so answer every question. A blank is always wrong.</li><li>Allowed: a non-programmable calculator, scratch paper and the data sheet (periodic table${one?' plus constants':''}). No notes, hints or videos.</li><li>You get a warning with 5 minutes left. Results and explanations appear after you submit.</li><li>🔒 <b>Exam Day locks the game.</b> Other modes, the course picker, hints and videos stay hidden until you <b>🏁 Submit</b> or press <b>✖ Quit battle</b> at the bottom of the page.</li></ul></div><div class="btnrow" style="grid-template-columns:1fr 1fr"><button class="btn coral" id="eBegin" style="font-size:19px">✏️ Begin exam</button><button class="btn plain" id="eBack">◀ Back</button></div>`;
+ $('qArea').innerHTML=`<div class="booklet"><h3>📝 Exam Day directions</h3><ul><li>This exam has <b>${ex.qids.length} multiple-choice questions</b>. You have <b>${Math.round(ex.dur/60)} minutes</b>${ex.x>1?` (♿ DSPS extended time, ${ex.x}×)`:''}. The clock starts when you press Begin.</li><li>Pick the <b>one best answer</b> for each question. Tap the choice or fill in its bubble on the answer sheet.</li><li>Your score is the <b>number you get right</b>, so answer every question. A blank is always wrong.</li><li>Allowed: a non-programmable calculator, scratch paper and the data sheet (periodic table${one?' plus constants':''}). No notes, hints or videos.</li><li>You get a warning with 5 minutes left. Results and explanations appear after you submit.</li><li>🔒 <b>Exam Day locks the game.</b> Other modes, the course picker, hints and videos stay hidden until you <b>🏁 Submit</b> or press <b>✖ Quit battle</b> at the bottom of the page.</li></ul></div><div class="btnrow" style="grid-template-columns:1fr 1fr"><button class="btn coral" id="eBegin" style="font-size:19px">✏️ Begin exam</button><button class="btn plain" id="eBack">◀ Back</button></div>`;
  $('eBegin').onclick=()=>{ex.begun=true;LS.set(EK(),ex);bossRun(ex)};$('eBack').onclick=()=>{LS.del(EK());document.body.classList.remove('examday');bossSetup(null)}}
 function bossRun(ex){boss.ex=ex;boss.confirm=0;clearInterval(boss.tick);if(ex.strict&&!ex.begun)return examDirections(ex);document.body.classList.toggle('examday',!!ex.strict);let lastT=Date.now();
  boss.tick=setInterval(()=>{const now=Date.now(),dt=(now-lastT)/1000;lastT=now;if(document.visibilityState!=='visible'||dt>5)return;if(ex.learn&&ex.chk&&ex.chk[ex.qids[ex.i]]){const t=$('timer');if(t&&!t.classList.contains('paused')){t.classList.add('paused');t.textContent='⏸ '+fmt(ex.dur-ex.used)}return} /* Practice style: the clock stops while the student reads a checked answer's explanation */ex.used+=dt;{const cq=ex.qids[ex.i];ex.tq=ex.tq||{};ex.tq[cq]=(ex.tq[cq]||0)+dt}if(Math.round(ex.used)%5===0)LS.set(EK(),ex);
@@ -1874,26 +1883,28 @@ function bossResult(ex){clearInterval(boss.tick);document.body.classList.remove(
 
 /* ---------- blitz ---------- */
 const blitz={tick:null,sec:LS.get('-bsec',90),g:null};
+const bms=g=>Math.round(blitz.sec*1000*(g&&g.x||1)); /* this run's ms per question (♿ DSPS scales it) */
 const hearts=n=>'❤️'.repeat(n)+'🤍'.repeat(3-n);
 const mult=st=>Math.min(3,1+Math.floor(st/3)*0.5);
-const bkey=t=>state.course+(C().exams?':'+curExam():'')+':'+t;
+const bkey=t=>state.course+(C().exams?':'+curExam():'')+':'+t+(dsX()>1?'x'+dsX():''); /* ♿ extended-time bests are kept apart */
 function blitzSetup(){clearInterval(blitz.tick);blitz.g=null;const c=state.course,best=J.blitz||{};video();
  $('qArea').innerHTML=`<p class="prompt" style="margin-bottom:4px">💥 Blitz: beat the clock!</p>
  <ul class="rules"><li>Answer before the timer runs out. <b>Tap a choice to lock it in</b>: no Check button.</li><li>You have <b>3 lives</b> ❤️❤️❤️. A wrong answer or a timeout costs one.</li><li>Fast answers score bonus points. Every 3 in a row raises your <b>multiplier</b> (up to ×3).</li><li>After each answer the clock stops: read <b>why it's right or wrong</b>, then tap <b>Next</b>.</li></ul>
  ${examPick('bex')}<p class="tip" style="font-weight:900;margin:12px 0 0">Seconds per question?</p>
- <div class="setup" style="grid-template-columns:repeat(3,1fr);margin-top:6px">${[[90,'Exam pace','🙂'],[60,'Fast','😤'],[30,'Insane','🤯']].map(([t,l,ic])=>`<button class="lenbtn bsec ${blitz.sec===t?'on':''}" data-t="${t}"><b>${ic} ${t} s</b><span>${l}${best[bkey(t)]?` • best ${best[bkey(t)].toLocaleString()}`:''}</span></button>`).join('')}</div>
+ <div class="setup" style="grid-template-columns:repeat(3,1fr);margin-top:6px">${[[90,'Exam pace','🙂'],[60,'Fast','😤'],[30,'Insane','🤯']].map(([t,l,ic])=>`<button class="lenbtn bsec ${blitz.sec===t?'on':''}" data-t="${t}"><b>${ic} ${Math.round(t*dsX())} s</b><span>${l}${best[bkey(t)]?` • best ${best[bkey(t)].toLocaleString()}`:''}</span></button>`).join('')}</div>
+ ${dsRow()}
  <div class="btnrow" style="grid-template-columns:1fr"><button class="btn coral" id="blitzGo" style="font-size:19px">💥 Start Blitz</button></div>`;
  $('qArea').querySelectorAll('.bsec').forEach(b=>b.onclick=()=>{blitz.sec=+b.dataset.t;LS.set('-bsec',blitz.sec);blitzSetup()});
- $('qArea').querySelectorAll('.bex').forEach(b=>b.onclick=()=>{setExam(b.dataset.e);blitzSetup()});
- $('blitzGo').onclick=()=>{blitz.g={lives:3,score:0,streak:0,bestStreak:0,n:0,right:0,res:[],deck:newFirst(examPool(state.course)).map(q=>q.id).reverse()};J.modes.blitz=1;saveJ();blitzNext()}}
+ $('qArea').querySelectorAll('.bex').forEach(b=>b.onclick=()=>{setExam(b.dataset.e);blitzSetup()});dsWire(blitzSetup);
+ $('blitzGo').onclick=()=>{blitz.g={x:dsX(),lives:3,score:0,streak:0,bestStreak:0,n:0,right:0,res:[],deck:newFirst(examPool(state.course)).map(q=>q.id).reverse()};J.modes.blitz=1;saveJ();blitzNext()}}
 function blitzNext(){const g=blitz.g;if(!g.deck.length)g.deck=newFirst(examPool(state.course)).map(q=>q.id).reverse();
- g.q=BYID[g.deck.pop()];state.t0=Date.now();g.order=shuf([0,1,2,3]);g.left=blitz.sec*1000;g.locked=false;blitzRender();
+ g.q=BYID[g.deck.pop()];state.t0=Date.now();g.order=shuf([0,1,2,3]);g.left=bms(g);g.locked=false;blitzRender();
  clearInterval(blitz.tick);let last=Date.now();
  blitz.tick=setInterval(()=>{const now=Date.now(),dt=now-last;last=now;if(document.visibilityState!=='visible'||dt>3000||g.locked)return;g.left-=dt;
-  const f=$('bfill'),t=$('btime');if(f){f.style.width=Math.max(0,g.left/(blitz.sec*1000)*100)+'%';f.style.background=g.left<10000?'#e0675a':g.left<blitz.sec*400?'#f2c35b':'#5fae78'}if(t)t.textContent=Math.max(0,Math.ceil(g.left/1000))+'s';
+  const f=$('bfill'),t=$('btime');if(f){f.style.width=Math.max(0,g.left/bms(g)*100)+'%';f.style.background=g.left<10000?'#e0675a':g.left<bms(g)*.4?'#f2c35b':'#5fae78'}if(t)t.textContent=Math.max(0,Math.ceil(g.left/1000))+'s';
   if(g.left<=0)blitzAnswer(null)},100)}
 function blitzRender(){const g=blitz.g,q=g.q;
- $('qArea').innerHTML=`<div class="ebar"><span class="qcount" style="font-size:20px" id="bH">${hearts(g.lives)}</span><span class="qcount" id="bS">⭐ ${g.score.toLocaleString()}</span><span class="qcount" id="bK">🔥 ${g.streak} <small style="color:#c0645a">×${mult(g.streak)}</small></span><span class="timer" id="btime">${blitz.sec}s</span></div>
+ $('qArea').innerHTML=`<div class="ebar"><span class="qcount" style="font-size:20px" id="bH">${hearts(g.lives)}</span><span class="qcount" id="bS">⭐ ${g.score.toLocaleString()}</span><span class="qcount" id="bK">🔥 ${g.streak} <small style="color:#c0645a">×${mult(g.streak)}</small></span><span class="timer" id="btime">${Math.round(bms(g)/1000)}s</span></div>
   <div class="hpbar" style="margin-top:8px;height:12px"><div class="hpfill" id="bfill" style="width:100%;background:#5fae78;transition:none"></div></div>
   <div class="meta"><span class="chip">${topicIcon(q.course,q.t)} ${esc(topicName(q.course,q.t))}</span>${q.k?'<button type="button" class="chip calc">🧮 Calculator</button>':''}<span class="chip">#${g.n+1}</span></div>
   <p class="prompt">${qHTML(q)}</p><div class="options">${g.order.map((k,i)=>`<button class="opt" data-k="${k}"${optAria(q,k,'ABCD'[i])}><span class="L">${'ABCD'[i]}</span><span>${optHTML(q,k)}</span></button>`).join('')}</div><div id="bfb" role="status" aria-live="polite"></div>
@@ -1903,7 +1914,7 @@ function blitzRender(){const g=blitz.g,q=g.q;
 function blitzAnswer(k){const g=blitz.g;if(g.locked)return;g.locked=true;clearInterval(blitz.tick);const q=g.q,ok=k===0;g.n++;record(q,ok,k);
  $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===0)b.classList.add('right');if(k!=null&&+b.dataset.k===k&&!ok)b.classList.add('wrong')});
  let msg;
- if(ok){g.streak++;g.right++;g.bestStreak=Math.max(g.bestStreak,g.streak);const bonus=Math.round(100*Math.max(0,g.left)/(blitz.sec*1000)),pts=Math.round((100+bonus)*mult(g.streak));g.score+=pts;
+ if(ok){g.streak++;g.right++;g.bestStreak=Math.max(g.bestStreak,g.streak);const bonus=Math.round(100*Math.max(0,g.left)/bms(g)),pts=Math.round((100+bonus)*mult(g.streak));g.score+=pts;
   msg=`<div class="fb good">✅ +${pts} (speed bonus ${bonus}, ×${mult(g.streak)})@@NEXT@@<div style="margin-top:6px">${q.w}</div>${whyHTML(q)}`;if(g.streak%5===0){toast(`🔥 ${g.streak} in a row!`);confetti(40)}}
  else{g.lives--;g.streak=0;g.res.push(q.id);msg=`<div class="fb bad">${k==null?'⏰ Time!':'❌ Not quite.'}${k!=null&&q.x&&q.x[k]?` <b>Your pick:</b> ${q.x[k]}`:''}@@NEXT@@<div style="margin-top:6px"><b>Answer:</b> ${optHTML(q,0)}</div><div style="margin-top:6px">${q.w}</div>${whyHTML(q)}`}
  /* the top bar shows the new score, streak and lives right away (it used to wait for Next) */
@@ -2303,7 +2314,7 @@ ${s.how==='solo'||cgSelfOn(s)?'':`<p class="tl">Teams</p><div class="row">${[2,3
   <label><input type="checkbox" id="cgWager" ${s.wager?'checked':''}><span>💰 <b>Final Wager</b><small>Teams bet points on the last question.</small></span></label>
   ${(s.how||'boards')!=='boards'&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgPU" ${s.pu!==false?'checked':''}><span>⚡ <b>Power-ups</b><small>Each ${s.how==='team'?'team':'student'} gets one ✂️ 50/50 (two wrong answers vanish)${s.how==='mix'?'':' and one 🎲 Double Down (right = 2× points, wrong = lose the points)'} per game.</small></span></label>`:''}
   ${(s.how||'boards')!=='boards'&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgConf" ${s.conf!==false?'checked':''}><span>😎 <b>Sure or guessing?</b><small>Phones lock in with "I'm sure" or "I'm guessing". The reveal shows who was sure but wrong.</small></span></label>`:''}
-  ${(s.how||'boards')!=='boards'&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgSpd" ${s.spd!==false?'checked':''}><span>⏱️ <b>Speed bonus</b><small>A right answer earns up to +50 more the faster it comes in (+100 on Double questions). Mock presets leave it off so nobody rushes.</small></span></label>`:''}
+  ${(s.how||'boards')!=='boards'&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgSpd" ${s.spd!==false?'checked':''}><span>⏱️ <b>Speed bonus</b><small>A right answer earns up to +50 more the faster it comes in (+100 on Double questions). Mock presets leave it off so nobody rushes. Phones marked ♿ DSPS always get the full bonus for a right answer.</small></span></label>`:''}
   ${c==='3A'&&(s.how==='solo'||s.how==='mix')&&window.CGNET&&CGNET.ready?`<label><input type="checkbox" id="cgAtt" ${s.att?'checked':''}><span>📋 <b>Attendance check-in</b><small>Each phone asks for first and last name, student ID, lab section and a code on the projector that changes every minute, then sends the CHEM 3A Roll Call form (the same one the QR scan uses). Names go only to that form, never to the game.</small></span></label>`:''}
   <label><input type="checkbox" id="cgBoss" ${s.boss?'checked':''}><span>👾 <b>Class vs. Boss</b><small>Every right answer hits the Boss. Can the class knock it out?</small></span></label></div>
  <p class="tl">📅 Today's Daily 5</p><p class="tip" style="margin:2px 0 0">Five quick questions from five different topics, the same five all day on this computer. With 📋 Attendance check-in on, it's a daily attendance warm-up.</p><div class="row"><button class="chipb" id="cgDaily">📅 Start today's Daily 5</button></div>
@@ -2634,7 +2645,7 @@ function cgNetMark(){const g=cg.g,right=g.order.indexOf(0);g.stealMode=false;g.s
 function cgSpdRec(){const g=cg.g;if(!g.opts||!g.opts.spd||g.phase!=='q'||cgIsTb()||cgIsWager())return;g.spd=g.spd||{};const A=cgN.ans,full=(g.round===2?Math.max(30,Math.round(g.sec/2/10)*10):g.sec)*1000;
  Object.keys(A).forEach(u=>{const a=A[u];if(!a||a.a==null||typeof a.t!=='number')return;if(g.spd[u]&&g.spd[u][0]===a.t)return;g.spd[u]=[a.t,Math.round(Math.max(0,Math.min(1,g.left/full))*100)/100]})}
 /* bonus points for team (or player) i, given who answered right; 0 when the option is off */
-function cgSpdBonus(i){const g=cg.g;if(!g.opts||!g.opts.spd||!g.spd||cgIsTb()||cgIsWager())return 0;const top=cgIsDbl()?100:50,right=g.order.indexOf(0),A=cgN.ans,P=cgN.players,how=g.net&&g.net.how,f=u=>g.spd[u]?g.spd[u][1]:0;
+function cgSpdBonus(i){const g=cg.g;if(!g.opts||!g.opts.spd||!g.spd||cgIsTb()||cgIsWager())return 0;const top=cgIsDbl()?100:50,right=g.order.indexOf(0),A=cgN.ans,P=cgN.players,how=g.net&&g.net.how,f=u=>P[u]&&P[u].ds===true?1:g.spd[u]?g.spd[u][1]:0; /* ♿ DSPS phones: a right answer always earns the full speed bonus */
  let x=0;if(how==='solo'){const u=g.teams[i].pid,a=A[u];x=a&&a.a===right?f(u):0}
  else{const mine=Object.keys(A).filter(u=>A[u]&&A[u].a!=null&&P[u]&&P[u].team!=null&&+P[u].team===i);
   if(how==='team'){let best=null;mine.forEach(u=>{if(!best||(+A[u].t||0)>=(+A[best].t||0))best=u});x=best&&A[best].a===right?f(best):0}
@@ -2954,7 +2965,7 @@ if(window.ddTour&&!state.classOnly)ddTour.init({id:'finalexam',button:'#tourSlot
  ['#coursePick','Pick your class first. Every mode below uses that class’s questions.'],
  ['#modes','The modes. <b>⏱️ Boss Battle</b> is a timed practice final. <b>🎯 Topic Training</b> and <b>⚡ Quick 10</b> give hints. In CHEM 1A, Topic Training’s <b>🔢 New numbers</b> topic gives endless calculation practice.'],
  ['#daily','🗓️ <b>Daily 5</b>: five quick questions on what you missed or haven’t seen lately. A good warm-up.'],
- ['#practice','Your work area. For a Boss Battle, pick how long and which style, then <b>Start the Battle</b>.'],
+ ['#practice','Your work area. For a Boss Battle, pick how long and which style, then <b>Start the Battle</b>. ♿ Students with DSPS extended time pick <b>1.5×</b> or <b>2×</b> here (Boss Battle and Blitz).'],
  ['#refPanel','🧠 <b>Reference</b>: the periodic table, the exam data sheet and a calculator, just like on exam day.'],
  ['#journey','<b>Chemistry Journey</b>: your XP, level and badges. Saved on this device.']]});
 </script>

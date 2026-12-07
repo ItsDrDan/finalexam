@@ -291,6 +291,8 @@ Speed bonus, power-ups, the teacher report, the Google Sheet report, Play again 
 ### ⏱️ Speed bonus (phones)
 Turn on **⏱️ Speed bonus** in setup (it shows once you pick a phone mode; it is on by default). A right answer earns up to **+50** more the faster it comes in (**+100** on Double questions), counted from the classroom clock: answering with 90% of the time left earns +45, with half left +25. The scoreboard shows the speed part (⏱️ +45) and each phone shows it under its score. With one phone per team, the team's locked-in answer counts; with every phone in teams, the team gets the average of its members' bonuses. No bonus on the Final Wager or a tie-breaker, and the printed mock presets leave it off so nobody rushes.
 
+**♿ DSPS phones:** on the join screen a student can tick **♿ I have DSPS accommodations**. That phone's right answers always earn the full speed bonus, so it is never penalized for taking its time. The answer clock is the same for everyone, so the game keeps its pace. The tick is never shown on the projector, scoreboard or report. (It is ticked by default when the student turned on DSPS extended time in Final Boss on that device.)
+
 ### Sure or guessing? (confidence tap)
 
 With phones, **😎 Sure or guessing?** (on by default under Fun extras) changes the lock-in popup to two buttons: **😎 I'm sure** and **🤔 I'm guessing**. The reveal shows "😎 Sure: 12 (9 right) • 🤔 Guessing: 8 (3 right)" and flags it when several students were **sure but wrong**: a misconception worth a minute. A student who was sure but wrong sees "You were sure on this one" on their phone. The teacher report adds a **⚠️ Sure but wrong** section (likely misconceptions first), a sure/guessing column for each question, and a "Sure but wrong" count for each student. Uncheck it to go back to a single Lock in button.
@@ -331,6 +333,7 @@ On the setup screen, **How do students answer?** offers ✍️ Whiteboards (no p
 - Every Boss Battle has the same number of questions per topic (set by the weights above) **and the same mix of difficulty levels**, so two students' practice finals are equally hard. Near-identical questions (same molecule or figure, same idea) never appear together in one Boss Battle.
 - Each question was checked one by one in the November 2026 audit (answer key, every wrong choice, explanation, hint, figure, course fit); the item-level record is in `tools/audit-2026-11-18-acs/`. This is independent practice, not an ACS product: it is not affiliated with, endorsed by or psychometrically equated to any ACS exam.
 - Built-in periodic table, data sheet and a TI-36X Pro style practice calculator.
+- ♿ **DSPS extended time:** on the Boss Battle and Blitz start screens, students pick **Off, 1.5× or 2×**. It scales the Boss Battle clock (Practice and Exam Day; the directions show the longer time) and Blitz seconds per question, and stays on for that device. It's on the honor system, like the rest of the practice. Extended-time Blitz bests are kept apart from regular ones.
 
 ## Using it in Canvas
 
