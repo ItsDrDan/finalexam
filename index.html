@@ -197,11 +197,11 @@ details.refmore>summary{cursor:pointer;font-weight:800;min-height:36px;display:f
 .vidcard small{display:block;font-size:11.5px;font-weight:900;text-transform:uppercase;color:#c0645a}
 .vwrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50}.toast.on{opacity:1;transform:translate(-50%,0)}
-.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}.confetti.soft{opacity:.85}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}.confetti.soft{opacity:.85}
 /* In Canvas (embed.js): the frame grows to the whole game, so "fixed" and "vh" mean the whole page. Pop-ups are parked near the last tap instead. */
 html.dd-embedded body{min-height:0}
 html.dd-autosize .toast{position:absolute;bottom:auto}
-html.dd-autosize .confetti{position:absolute;animation-name:fallE}@keyframes fallE{to{transform:translateY(680px) rotate(720deg)}}
+html.dd-autosize .confetti{position:absolute;animation-name:fallE}@keyframes fallE{to{transform:translateY(calc(var(--ddVh,6.8px)*105)) rotate(720deg)}}
 /* ---------- practice calculator ---------- */
 .calc-dock{position:fixed;right:16px;bottom:16px;z-index:70;width:340px;max-height:calc(100vh - var(--topbar,72px) - 28px);overflow:auto;border-radius:24px;box-shadow:0 18px 50px #11152b55}
 .dock-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;background:#24282f;color:#e8ebf2;padding:8px 10px 0 16px;border-radius:24px 24px 0 0}
@@ -776,7 +776,7 @@ const EMB=()=>document.documentElement.classList.contains('dd-autosize');let tap
 addEventListener('pointerdown',e=>{tapY=e.pageY},true);addEventListener('focusin',e=>{const t=e.target;if(t&&t.getBoundingClientRect&&!(t.closest&&t.closest('.modal')))tapY=t.getBoundingClientRect().top+scrollY},true);
 function nearTap(box,off=0){const h=document.body.getBoundingClientRect().height;return Math.max(8,Math.min(tapY+off-box/2,h-box-8))}
 function toast(t){const e=$('toast');if(EMB())e.style.top=nearTap(60,-90)+'px';e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
-function confetti(n=50,soft=false){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<n;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';if(soft){p.classList.add('soft');p.style.left=(Math.random()<.5?Math.random()*12:88+Math.random()*12)+'vw'}if(EMB())p.style.top=Math.max(0,tapY-380)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
+function confetti(n=50,soft=false){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<n;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';if(soft){p.classList.add('soft');p.style.left=(Math.random()<.5?Math.random()*12:88+Math.random()*12)+'vw'}if(EMB())p.style.top=(window.ddView&&ddView.screen?ddView.screen().top-20:Math.max(0,tapY-380))+'px'/* on the student's screen in Canvas (embed.js) */;document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
 /* ---------- journey ---------- */
 /* ---------- Daily 5: five questions a day on what you missed or haven't seen lately, with a day streak ---------- */
 const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
