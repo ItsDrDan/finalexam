@@ -260,6 +260,7 @@ html.dd-autosize .calc-dock{position:absolute;bottom:auto}
 </style>
 <script src="https://itsdrdan.github.io/games/track.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
 </head><body>
 <div class="toast" id="toast" role="status"></div>
 <div class="app">
@@ -776,7 +777,7 @@ const EMB=()=>document.documentElement.classList.contains('dd-autosize');let tap
 addEventListener('pointerdown',e=>{tapY=e.pageY},true);addEventListener('focusin',e=>{const t=e.target;if(t&&t.getBoundingClientRect&&!(t.closest&&t.closest('.modal')))tapY=t.getBoundingClientRect().top+scrollY},true);
 function nearTap(box,off=0){const h=document.body.getBoundingClientRect().height;return Math.max(8,Math.min(tapY+off-box/2,h-box-8))}
 function toast(t){const e=$('toast');if(EMB())e.style.top=nearTap(60,-90)+'px';e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
-function confetti(n=50,soft=false){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<n;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';if(soft){p.classList.add('soft');p.style.left=(Math.random()<.5?Math.random()*12:88+Math.random()*12)+'vw'}if(EMB())p.style.top=(window.ddView&&ddView.screen?ddView.screen().top-20:Math.max(0,tapY-380))+'px'/* on the student's screen in Canvas (embed.js) */;document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
+function confetti(n=50,soft=false){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(!soft&&window.ddParty&&ddParty.celebrate(n>=80?{big:true}:{}))return;/* shared celebrations (party.v1.js); 80+ = a milestone: two at once */const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<n;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';if(soft){p.classList.add('soft');p.style.left=(Math.random()<.5?Math.random()*12:88+Math.random()*12)+'vw'}if(EMB())p.style.top=(window.ddView&&ddView.screen?ddView.screen().top-20:Math.max(0,tapY-380))+'px'/* on the student's screen in Canvas (embed.js) */;document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
 /* ---------- journey ---------- */
 /* ---------- Daily 5: five questions a day on what you missed or haven't seen lately, with a day streak ---------- */
 const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
