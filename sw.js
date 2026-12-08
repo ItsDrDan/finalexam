@@ -7,6 +7,9 @@
    - Pictures (assets/, logo): saved copy first, refreshed in the background so new art shows up on the next visit.
    - Each page is saved under its own address (finalexam/, play/, class/, remote/), so a Class Game page can never
      take the place of the Final Boss page (finalboss-1 could do that; finalboss-2 starts clean).
+   - Scripts for 🔢 New numbers (assets/gen.js?v=<n> and the shared games/brand/chemparse.v2.js): saved on first use, so
+     the new-numbers questions work offline too. gen.js carries a version, so it is saved-copy-first like a bank;
+     chemparse has none, so the saved copy is used and a fresh one is saved in the background.
    Answer stats, reports and fonts always go to the network. */
 const CACHE = "finalboss-2";
 const CORE = ["./", "index.html"];
@@ -66,12 +69,15 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin || !url.href.startsWith(self.registration.scope)) return;
+  if (url.origin !== location.origin) return;
+  if (url.pathname.endsWith("/games/brand/chemparse.v2.js")) { e.respondWith(picture(req)); return; }
+  if (!url.href.startsWith(self.registration.scope)) return;
+  if (url.pathname.endsWith("/assets/gen.js")) { e.respondWith(savedFirst(req)); return; }
   if (url.pathname.includes("/data/bank-")) { e.respondWith(savedFirst(req)); return; }
   if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html")) { e.respondWith(networkFirst(req)); return; }
   if (/\.(png|svg|webp|jpg|jpeg|gif|ico)$/i.test(url.pathname)) { e.respondWith(picture(req)); return; }
 });
-/* pictures: the saved copy right away, and a fresh copy saved for next time */
+/* pictures (and chemparse): the saved copy right away, and a fresh copy saved for next time */
 async function picture(req) {
   const cache = await caches.open(CACHE), hit = await cache.match(req, {ignoreSearch: true});
   const fresh = fetch(req).then(res => { if (okToKeep(res)) cache.put(req, res.clone()).catch(() => {}); return res; });
