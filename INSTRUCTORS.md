@@ -325,7 +325,7 @@ On the setup screen, **How do students answer?** offers ✍️ Whiteboards (no p
 
 ## What's in it
 
-- 5,556 original multiple-choice questions written in the style of standardized chemistry finals. Not affiliated with or endorsed by any exam publisher.
+- 5,572 original multiple-choice questions written in the style of standardized chemistry finals. Not affiliated with or endorsed by any exam publisher.
 - Works on phones over slow connections: only the selected course downloads, and courses a student has opened work offline afterward.
 - Every question has a hint and a step-by-step explanation, and every wrong answer explains why it's wrong.
 - Modes: Boss Battle (timed practice final, Practice or Exam Day style), Topic Training, Weak Spots, Quick 10, Blitz, a Daily 5, and the Class Game (teams on whiteboards, run from the projector).
