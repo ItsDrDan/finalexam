@@ -146,6 +146,12 @@ function screenCode(err){
 async function join(){
  $('app').innerHTML=`<h1>🎉 Class Game</h1><p class="sub">Connecting…</p>`;
  try{S.net=S.net||await CGNET.open()}catch(e){return screenCode('Could not connect. Check the Wi-Fi and try again.')}
+ /* The free Firebase plan takes 100 phones at once; the 101st is refused without an error and the page would sit on
+    "Connecting…". After 12 s with no connection, say so plainly. Firebase keeps retrying, so the phone gets in as soon as a
+    spot frees up, and the note goes away by itself. */
+ if(S.net.onConn&&!S.connHook){S.connHook=1;S.net.onConn(c=>{S.conn=c;if(c){const n=$('slowNote');if(n)n.remove()}})}
+ clearTimeout(S.slowT);S.slowT=setTimeout(()=>{if(S.conn||$('slowNote'))return;
+  $('app').insertAdjacentHTML('beforeend',`<div class="err" id="slowNote" role="status" style="margin-top:14px">📶 <b>Still connecting…</b> The class game may be full (it fits 100 phones at once) or the Wi-Fi is slow. Keep this page open: it keeps trying and joins as soon as a spot opens. Until then, team up with a classmate's phone or answer on your team's whiteboard.</div>`)},12000);
  S.unsub.forEach(u=>u());S.unsub=[];
  let first=true;
  S.unsub.push(S.net.on(`games/${S.code}/pub`,pub=>{
