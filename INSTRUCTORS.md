@@ -40,6 +40,7 @@ Start with your course link, then add any of these, each starting with `&`:
 |---|---|---|
 | `&mode=topic&topic=KEY` | Topic Training on one topic (keys below) | `?course=1A&mode=topic&topic=gases` |
 | `&topic=KEY1,KEY2` | Several topics mixed, for a chapter that spans two | `?course=3A&topic=measure,matter` |
+| `&topic=acs` | 🎯 ACS Traps: 45 questions aimed at the mistakes students made most on our ACS finals (CHEM 3A and 1A) | `?course=3A&mode=topic&topic=acs` |
 | `&topic=gen` | 🔢 New numbers every time: calculation questions whose numbers change each time (CHEM 1A only, for now) | `?course=1A&mode=topic&topic=gen` |
 | `&mode=boss` | Opens the Boss Battle (timed practice final) | `?course=1B&mode=boss` |
 | `&exam=mid` or `&exam=final` | CHEM 3B only: Organic Midterm or Biochem Final Boss Battle | `?course=3B&exam=final` |
@@ -325,7 +326,7 @@ On the setup screen, **How do students answer?** offers ✍️ Whiteboards (no p
 
 ## What's in it
 
-- 5,572 original multiple-choice questions written in the style of standardized chemistry finals. Not affiliated with or endorsed by any exam publisher.
+- 5,617 original multiple-choice questions written in the style of standardized chemistry finals. Not affiliated with or endorsed by any exam publisher.
 - Works on phones over slow connections: only the selected course downloads, and courses a student has opened work offline afterward.
 - Every question has a hint and a step-by-step explanation, and every wrong answer explains why it's wrong.
 - Modes: Boss Battle (timed practice final, Practice or Exam Day style), Topic Training, Weak Spots, Quick 10, Blitz, a Daily 5, and the Class Game (teams on whiteboards, run from the projector).

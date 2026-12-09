@@ -1,0 +1,485 @@
+[
+{
+"t": "bonding",
+"q": "In acetic acid, CH<sub>3</sub>COOH, what is the O–C–O bond angle around the carboxyl carbon (the C bonded to both O atoms)?",
+"c": [
+"About 120°",
+"About 109.5°",
+"180°",
+"90°"
+],
+"h": "Count the electron groups on that carbon. A double bond counts as ONE group.",
+"w": "The carboxyl carbon has 3 electron groups (C=O, C–O and C–C) and no lone pairs, so it is <b>trigonal planar, about 120°</b>. Don't read the angle off how the formula is written on paper.",
+"x": [
+"",
+"109.5° is for 4 electron groups, like the CH<sub>3</sub> carbon. The carboxyl carbon has 3.",
+"A straight line on paper is not a real 180° angle. 180° needs only 2 electron groups.",
+"90° is not a VSEPR angle for 3 electron groups."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "bonding",
+"q": "In the best Lewis structure of the nitrate ion, NO<sub>3</sub><sup>−</sup>, how many electrons are in bonds, and how many are in lone pairs?",
+"c": [
+"8 bonding electrons and 16 lone-pair electrons",
+"4 bonding electrons and 8 lone-pair electrons",
+"8 bonding electrons and 14 lone-pair electrons",
+"6 bonding electrons and 18 lone-pair electrons"
+],
+"h": "Total valence electrons: N (5) + 3 O (18) + 1 for the charge. Each bond holds 2 electrons.",
+"w": "Total = 5 + 18 + 1 = 24 electrons. One N=O and two N–O are 4 bonds = <b>8 bonding electrons</b>; the other 24 − 8 = <b>16</b> sit in lone pairs (8 lone pairs).",
+"x": [
+"",
+"This counts bonds (4) and lone PAIRS (8), not electrons. Each bond and each lone pair is 2 electrons.",
+"This forgets the extra electron from the 1− charge (22 instead of 24).",
+"N makes 4 bonds (one double, two single) = 8 electrons, not 6."
+],
+"k": 0,
+"d": 3,
+"src": "acs-traps"
+},
+{
+"t": "bonding",
+"q": "Which bond is the MOST polar? (Electronegativity: H 2.20, C 2.55, N 3.04, O 3.44)",
+"c": [
+"O–H",
+"N–H",
+"C–H",
+"C–O"
+],
+"h": "Polarity grows with the DIFFERENCE in electronegativity between the two atoms.",
+"w": "Differences: <b>O–H 1.24</b>, C–O 0.89, N–H 0.84, C–H 0.35. O–H has the biggest difference, so it is the most polar.",
+"x": [
+"",
+"N–H is polar (0.84) but less than O–H (1.24).",
+"C–H is almost nonpolar (0.35).",
+"C–O is 0.89, less than O–H at 1.24. Having O in the bond is not enough; compare the differences."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "bonding",
+"q": "Which ionic compound has the SMALLEST lattice energy?",
+"c": [
+"CsI",
+"LiF",
+"NaF",
+"NaCl"
+],
+"h": "Lattice energy is largest for SMALL ions with HIGH charges, packed close together.",
+"w": "All four are 1+/1−, so size decides. <b>CsI</b> has the biggest ions, so they sit farthest apart and attract most weakly: the smallest lattice energy.",
+"x": [
+"",
+"LiF has the smallest ions, so it has the LARGEST lattice energy of these. Bigger, heavier ions give a smaller lattice energy, not a larger one.",
+"Na<sup>+</sup> and F<sup>−</sup> are small, so NaF has a large lattice energy.",
+"Na<sup>+</sup> and Cl<sup>−</sup> are smaller than Cs<sup>+</sup> and I<sup>−</sup>, so NaCl's lattice energy is larger than CsI's."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "bonding",
+"q": "Which compound has the LARGEST lattice energy?",
+"c": [
+"MgO",
+"NaCl",
+"KBr",
+"CsI"
+],
+"h": "Charge matters even more than size. Compare the ion charges first.",
+"w": "<b>MgO</b> is made of Mg<sup>2+</sup> and O<sup>2−</sup>. The 2+/2− charges attract about four times as strongly as 1+/1−, and the ions are small too.",
+"x": [
+"",
+"NaCl is only 1+/1−. MgO's 2+/2− ions attract much more strongly.",
+"KBr has 1+/1− charges and larger ions, so its lattice energy is smaller.",
+"CsI has the largest 1+/1− ions here, so it has the smallest lattice energy."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "atoms",
+"q": "What is the name of Sn(SO<sub>4</sub>)<sub>2</sub>?",
+"c": [
+"Tin(IV) sulfate",
+"Tin(II) sulfate",
+"Tin(I) sulfate",
+"Tin disulfate"
+],
+"h": "The subscript 2 tells you how many sulfates, not tin's charge. Sulfate is SO<sub>4</sub><sup>2−</sup>.",
+"w": "Two sulfates = 2 × (2−) = 4−, so tin must be <b>4+</b>: <b>tin(IV) sulfate</b>.",
+"x": [
+"",
+"The 2 is the number of sulfate ions. Each sulfate is 2−, so tin balances 4−.",
+"Tin(I) would need half a sulfate. Work it out from sulfate's 2− charge.",
+"Ionic compounds with a metal of variable charge use a Roman numeral, not Greek prefixes."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "atoms",
+"q": "What is the name of HClO<sub>2</sub>(aq)?",
+"c": [
+"Chlorous acid",
+"Chloric acid",
+"Hydrochloric acid",
+"Hypochlorous acid"
+],
+"h": "HClO<sub>2</sub> comes from the chlorite ion, ClO<sub>2</sub><sup>−</sup>. An -ite ion becomes an -ous acid.",
+"w": "ClO<sub>2</sub><sup>−</sup> is chlorite, and -ite &rarr; -ous, so HClO<sub>2</sub> is <b>chlorous acid</b>. (Chlorate &rarr; chloric acid, HClO<sub>3</sub>.)",
+"x": [
+"",
+"Chloric acid is HClO<sub>3</sub>, from chlorate (-ate &rarr; -ic).",
+"Hydro-...-ic is for acids with no oxygen, like HCl.",
+"Hypochlorous acid is HClO, from hypochlorite, with one fewer O."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "atoms",
+"q": "What is the formula of sulfurous acid?",
+"c": [
+"H<sub>2</sub>SO<sub>3</sub>",
+"H<sub>2</sub>SO<sub>4</sub>",
+"H<sub>2</sub>S",
+"HSO<sub>3</sub>"
+],
+"h": "-ous acid &larr; -ite ion. Sulfite is SO<sub>3</sub><sup>2−</sup>.",
+"w": "Sulfurous acid comes from sulfite, SO<sub>3</sub><sup>2−</sup>; two H<sup>+</sup> balance the 2− charge: <b>H<sub>2</sub>SO<sub>3</sub></b>.",
+"x": [
+"",
+"H<sub>2</sub>SO<sub>4</sub> is sulfuric acid, from sulfate (-ate &rarr; -ic).",
+"H<sub>2</sub>S (aq) is hydrosulfuric acid, with no oxygen.",
+"Sulfite is 2−, so it needs two H<sup>+</sup>, not one."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "gases",
+"q": "The pressure on a gas is increased 4 times while its kelvin temperature is doubled. What happens to its volume?",
+"c": [
+"It becomes 1/2 as large",
+"It becomes 2 times as large",
+"It becomes 8 times as large",
+"It becomes 1/4 as large"
+],
+"h": "V is proportional to T and inversely proportional to P: V<sub>2</sub> = V<sub>1</sub> × (T<sub>2</sub>/T<sub>1</sub>) × (P<sub>1</sub>/P<sub>2</sub>).",
+"w": "V<sub>2</sub> = V<sub>1</sub> × 2 × (1/4) = <b>1/2 V<sub>1</sub></b>. Doubling T doubles V, but 4× pressure cuts V to one-fourth.",
+"x": [
+"",
+"This treats volume as going UP with pressure. More pressure squeezes the gas smaller.",
+"This multiplies both changes (4 × 2). Pressure goes in the denominator.",
+"This ignores the temperature doubling."
+],
+"k": 1,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "gases",
+"q": "A rigid container holds N<sub>2</sub> and O<sub>2</sub>. Argon gas is added at constant volume and temperature. What happens?",
+"c": [
+"The partial pressures of N<sub>2</sub> and O<sub>2</sub> stay the same, and the total pressure increases",
+"The partial pressures of N<sub>2</sub> and O<sub>2</sub> both decrease",
+"One partial pressure increases and the other decreases",
+"Nothing changes, because argon does not react"
+],
+"h": "Each gas's partial pressure depends only on its own moles, the volume and the temperature.",
+"w": "N<sub>2</sub> and O<sub>2</sub> still have the same moles in the same volume at the same T, so <b>their partial pressures do not change</b>. The argon adds its own partial pressure, so the <b>total goes up</b>.",
+"x": [
+"",
+"Their partial pressures would drop only if the gases expanded into a larger volume. The volume is fixed here.",
+"Argon does not react, so nothing favors one gas over the other.",
+"Argon adds its own partial pressure, so the TOTAL pressure increases."
+],
+"k": 0,
+"d": 3,
+"src": "acs-traps"
+},
+{
+"t": "thermo",
+"q": "For which equation is ΔH° equal to the standard enthalpy of formation of liquid water?",
+"c": [
+"H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) &rarr; H<sub>2</sub>O(l)",
+"2 H<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2 H<sub>2</sub>O(l)",
+"H<sub>2</sub>O(l) &rarr; H<sub>2</sub>(g) + ½ O<sub>2</sub>(g)",
+"2 H(g) + O(g) &rarr; H<sub>2</sub>O(l)"
+],
+"h": "A formation reaction makes exactly ONE mole of the compound from its elements in their standard states.",
+"w": "<b>One mole</b> of H<sub>2</sub>O(l) made from H<sub>2</sub>(g) and O<sub>2</sub>(g), the elements in their standard states. A fraction (½ O<sub>2</sub>) is allowed.",
+"x": [
+"",
+"This makes 2 mol of water, so its ΔH is twice ΔH<sub>f</sub>.",
+"This is the reverse (decomposition). Its ΔH is −ΔH<sub>f</sub>.",
+"H and O atoms are not the standard states. Hydrogen and oxygen exist as H<sub>2</sub> and O<sub>2</sub>."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "thermo",
+"q": "Which equation represents the standard enthalpy of formation of NaCl(s)?",
+"c": [
+"Na(s) + ½ Cl<sub>2</sub>(g) &rarr; NaCl(s)",
+"2 Na(s) + Cl<sub>2</sub>(g) &rarr; 2 NaCl(s)",
+"Na<sup>+</sup>(g) + Cl<sup>−</sup>(g) &rarr; NaCl(s)",
+"Na(s) + Cl(g) &rarr; NaCl(s)"
+],
+"h": "Elements in their standard states, making exactly 1 mol of product.",
+"w": "Sodium is a solid metal and chlorine is Cl<sub>2</sub> gas at standard conditions, so <b>Na(s) + ½ Cl<sub>2</sub>(g) &rarr; NaCl(s)</b> makes 1 mol from the standard-state elements.",
+"x": [
+"",
+"This makes 2 mol of NaCl, so ΔH would be twice ΔH<sub>f</sub>.",
+"Gaseous ions are not standard-state elements. This is the lattice-energy step.",
+"Chlorine's standard state is Cl<sub>2</sub>(g), not Cl atoms."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "thermo",
+"q": "Use the two equations to find ΔH for C(s) + ½ O<sub>2</sub>(g) &rarr; CO(g). <span class=\"qeq\">C(s) + O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g) ΔH = −394 kJ</span><span class=\"qeq\">CO(g) + ½ O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g) ΔH = −283 kJ</span>",
+"c": [
+"−111 kJ",
+"+111 kJ",
+"−677 kJ",
+"+677 kJ"
+],
+"h": "Keep the C + O<sub>2</sub> equation as written. Reverse the CO equation (so CO becomes a product) and change its sign.",
+"w": "Reverse the CO equation: CO<sub>2</sub> &rarr; CO + ½ O<sub>2</sub>, ΔH = +283 kJ. Add it to the C + O<sub>2</sub> equation: −394 + 283 = <b>−111 kJ</b>.",
+"x": [
+"",
+"Right size, wrong sign. Reversing the CO equation makes it +283 kJ, and −394 + 283 is negative.",
+"This adds both equations as written. The CO equation must be reversed so CO ends up as a product.",
+"This flips the wrong signs. Only the reversed CO equation changes sign."
+],
+"k": 1,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "thermo",
+"q": "How much heat is released when 3.0 mol of ethane burns? <span class=\"qeq\">2 C<sub>2</sub>H<sub>6</sub>(g) + 7 O<sub>2</sub>(g) &rarr; 4 CO<sub>2</sub>(g) + 6 H<sub>2</sub>O(l) ΔH = −3120 kJ</span>",
+"c": [
+"4680 kJ",
+"9360 kJ",
+"3120 kJ",
+"1040 kJ"
+],
+"h": "The −3120 kJ is for 2 mol C<sub>2</sub>H<sub>6</sub>, the coefficient in the equation.",
+"w": "3.0 mol C<sub>2</sub>H<sub>6</sub> × (3120 kJ / 2 mol C<sub>2</sub>H<sub>6</sub>) = <b>4680 kJ</b> released.",
+"x": [
+"",
+"This multiplies 3.0 × 3120 and ignores the 2 mol coefficient.",
+"This is the heat for 2 mol, not 3.0 mol.",
+"This divides 3120 by 3 instead of using the 2-mol ratio."
+],
+"k": 1,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "thermo",
+"q": "Find ΔH<sub>f</sub>° of ethane, C<sub>2</sub>H<sub>6</sub>(g). <span class=\"qeq\">2 C<sub>2</sub>H<sub>6</sub>(g) + 7 O<sub>2</sub>(g) &rarr; 4 CO<sub>2</sub>(g) + 6 H<sub>2</sub>O(l) ΔH° = −3120 kJ</span><span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">ΔH<sub>f</sub>° CO<sub>2</sub>(g)</span> <span class=\"qv\">−393.5 kJ/mol</span></span><span class=\"qd\"><span class=\"qk\">ΔH<sub>f</sub>° H<sub>2</sub>O(l)</span> <span class=\"qv\">−285.8 kJ/mol</span></span></span>",
+"c": [
+"−84.4 kJ/mol",
+"−168.8 kJ/mol",
+"+84.4 kJ/mol",
+"+168.8 kJ/mol"
+],
+"h": "ΔH° = Σ ΔH<sub>f</sub>(products) − Σ ΔH<sub>f</sub>(reactants). O<sub>2</sub> is 0. Don't forget there are 2 mol of ethane.",
+"w": "−3120 = [4(−393.5) + 6(−285.8)] − 2ΔH<sub>f</sub>(C<sub>2</sub>H<sub>6</sub>) = −3288.8 − 2ΔH<sub>f</sub>. So 2ΔH<sub>f</sub> = −168.8 kJ, and ΔH<sub>f</sub> = <b>−84.4 kJ/mol</b>.",
+"x": [
+"",
+"This is for 2 mol of ethane. Divide by 2 to get kJ per mole.",
+"Right size, wrong sign. Check products minus reactants.",
+"This forgets to divide by 2 and has the wrong sign."
+],
+"k": 1,
+"d": 3,
+"src": "acs-traps"
+},
+{
+"t": "solutions",
+"q": "What is the concentration of Cl<sup>−</sup> ions in 0.25 M AlCl<sub>3</sub>?",
+"c": [
+"0.75 M",
+"0.25 M",
+"0.083 M",
+"1.0 M"
+],
+"h": "AlCl<sub>3</sub> &rarr; Al<sup>3+</sup> + 3 Cl<sup>−</sup>. How many Cl<sup>−</sup> per formula unit?",
+"w": "Each AlCl<sub>3</sub> releases 3 Cl<sup>−</sup>, so [Cl<sup>−</sup>] = 3 × 0.25 M = <b>0.75 M</b>.",
+"x": [
+"",
+"This is the AlCl<sub>3</sub> concentration. Each one gives three Cl<sup>−</sup> ions.",
+"This divides by 3 instead of multiplying.",
+"This counts all 4 ions (Al<sup>3+</sup> + 3 Cl<sup>−</sup>), not just Cl<sup>−</sup>."
+],
+"k": 1,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "composition",
+"q": "How many moles of K<sup>+</sup> ions are in 0.40 mol K<sub>2</sub>SO<sub>4</sub>?",
+"c": [
+"0.80 mol",
+"0.40 mol",
+"0.20 mol",
+"1.2 mol"
+],
+"h": "The subscript 2 on K means two K<sup>+</sup> per formula unit.",
+"w": "K<sub>2</sub>SO<sub>4</sub> &rarr; 2 K<sup>+</sup> + SO<sub>4</sub><sup>2−</sup>, so 0.40 × 2 = <b>0.80 mol K<sup>+</sup></b>.",
+"x": [
+"",
+"This forgets the ×2 for the two K<sup>+</sup> ions.",
+"This divides by 2 instead of multiplying.",
+"1.2 mol is ALL the ions (2 K<sup>+</sup> + 1 SO<sub>4</sub><sup>2−</sup> = 3 per unit), not just K<sup>+</sup>."
+],
+"k": 1,
+"d": 1,
+"src": "acs-traps"
+},
+{
+"t": "reactions",
+"q": "0.30 mol Al reacts with 0.20 mol Fe<sub>2</sub>O<sub>3</sub>. Which is the limiting reactant? <span class=\"qeq\">2 Al(s) + Fe<sub>2</sub>O<sub>3</sub>(s) &rarr; Al<sub>2</sub>O<sub>3</sub>(s) + 2 Fe(l)</span>",
+"c": [
+"Al",
+"Fe<sub>2</sub>O<sub>3</sub>",
+"Fe",
+"Neither; they react completely"
+],
+"h": "Don't just compare 0.30 and 0.20. Use the 2:1 mole ratio.",
+"w": "0.30 mol Al needs 0.30 ÷ 2 = 0.15 mol Fe<sub>2</sub>O<sub>3</sub>, and 0.20 mol is there. So Fe<sub>2</sub>O<sub>3</sub> is in excess and <b>Al is limiting</b>.",
+"x": [
+"",
+"Fe<sub>2</sub>O<sub>3</sub> has fewer moles, but each one needs 2 Al. Comparing moles without the ratio is the trap.",
+"Fe is a product, and a product cannot be limiting.",
+"0.30 mol Al would need only 0.15 mol Fe<sub>2</sub>O<sub>3</sub>, so 0.05 mol Fe<sub>2</sub>O<sub>3</sub> is left over."
+],
+"k": 1,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "reactions",
+"q": "A container holds 6 H<sub>2</sub> molecules and 4 O<sub>2</sub> molecules. They react: <span class=\"qeq\">2 H<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2 H<sub>2</sub>O(g)</span>Which reactant is limiting, and what is left over?",
+"c": [
+"H<sub>2</sub> is limiting; 1 O<sub>2</sub> molecule is left over",
+"O<sub>2</sub> is limiting; 2 H<sub>2</sub> molecules are left over",
+"O<sub>2</sub> is limiting; nothing is left over",
+"H<sub>2</sub> is limiting; 2 O<sub>2</sub> molecules are left over"
+],
+"h": "6 H<sub>2</sub> need how many O<sub>2</sub>? (The ratio is 2 H<sub>2</sub> : 1 O<sub>2</sub>.)",
+"w": "6 H<sub>2</sub> need 3 O<sub>2</sub>. There are 4, so <b>H<sub>2</sub> runs out first</b> and <b>1 O<sub>2</sub> is left over</b>. 6 H<sub>2</sub>O molecules form.",
+"x": [
+"",
+"O<sub>2</sub> has fewer molecules, but it only needs half as many as H<sub>2</sub>.",
+"4 O<sub>2</sub> could react with 8 H<sub>2</sub>, but there are only 6.",
+"6 H<sub>2</sub> use 3 of the 4 O<sub>2</sub>, so only 1 is left."
+],
+"k": 1,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "quantum",
+"q": "What is the maximum number of electrons that can occupy the n = 3 shell?",
+"c": [
+"18",
+"8",
+"9",
+"32"
+],
+"h": "The maximum is 2n<sup>2</sup>. Or count orbitals: 3s, 3p and 3d.",
+"w": "2n<sup>2</sup> = 2(3)<sup>2</sup> = <b>18</b>: 3s (2) + 3p (6) + 3d (10).",
+"x": [
+"",
+"8 is the octet, or the number of elements in the 3rd row. The n = 3 shell also has 3d orbitals.",
+"9 is the number of ORBITALS in n = 3. Each holds 2 electrons.",
+"32 is the maximum for n = 4."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "quantum",
+"q": "Electron transition A has a LARGER energy gap than transition B. Which statement is true?",
+"c": [
+"A emits light with a shorter wavelength than B",
+"A emits light with a longer wavelength than B",
+"A and B emit the same wavelength",
+"A emits light with a lower frequency than B"
+],
+"h": "E = hc/λ: energy and wavelength are inversely related.",
+"w": "A bigger energy gap means more energetic photons, and E = hc/λ, so <b>A has the shorter wavelength</b> (and higher frequency).",
+"x": [
+"",
+"Energy and wavelength go in opposite directions. Bigger gap, shorter wavelength.",
+"Different energy gaps always give different wavelengths.",
+"Higher energy means HIGHER frequency (E = hν)."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "periodic",
+"q": "K<sup>+</sup> and S<sup>2−</sup> both have 18 electrons. Why is K<sup>+</sup> smaller?",
+"c": [
+"K<sup>+</sup> has more protons pulling on the same number of electrons",
+"K<sup>+</sup> released energy when it formed",
+"K<sup>+</sup> has fewer electron shells than S<sup>2−</sup>",
+"K<sup>+</sup> has more electrons than S<sup>2−</sup>"
+],
+"h": "Same electrons, same shells. What is different about the nuclei?",
+"w": "Both have the argon arrangement. K has 19 protons and S has 16, so <b>K<sup>+</sup>'s nucleus pulls the same 18 electrons in tighter</b>.",
+"x": [
+"",
+"The energy change of forming an ion doesn't set its size. Nuclear charge does.",
+"They are isoelectronic, so they have the same number of shells.",
+"Both have exactly 18 electrons."
+],
+"k": 0,
+"d": 2,
+"src": "acs-traps"
+},
+{
+"t": "measure",
+"q": "The true mass of a sample is 5.00 g. A student weighs it three times: 4.61 g, 4.62 g and 4.60 g. How would you describe these results?",
+"c": [
+"Precise but not accurate",
+"Accurate but not precise",
+"Both accurate and precise",
+"Neither accurate nor precise"
+],
+"h": "Precise = close to EACH OTHER. Accurate = close to the TRUE value.",
+"w": "The three readings agree within 0.02 g (<b>precise</b>), but all are about 0.4 g below 5.00 g (<b>not accurate</b>).",
+"x": [
+"",
+"It is the other way around: they agree with each other but miss the true value.",
+"They are about 0.4 g too low, so they are not accurate.",
+"They are very close to each other, so they are precise."
+],
+"k": 0,
+"d": 1,
+"src": "acs-traps"
+}
+]
