@@ -10,6 +10,8 @@
    - Scripts for 🔢 New numbers (assets/gen.js?v=<n> and the shared games/brand/chemparse.v2.js): saved on first use, so
      the new-numbers questions work offline too. gen.js carries a version, so it is saved-copy-first like a bank;
      chemparse has none, so the saved copy is used and a fresh one is saved in the background.
+   - The shared stylesheet (games/brand/itsdrdan.css, the standard buttons): saved like chemparse, so offline the
+     buttons keep their look; a fresh copy is saved in the background.
    Answer stats, reports and fonts always go to the network. */
 const CACHE = "finalboss-2";
 const CORE = ["./", "index.html"];
@@ -70,14 +72,14 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.endsWith("/games/brand/chemparse.v2.js")) { e.respondWith(picture(req)); return; }
+  if (url.pathname.endsWith("/games/brand/chemparse.v2.js") || url.pathname.endsWith("/games/brand/itsdrdan.css")) { e.respondWith(picture(req)); return; }
   if (!url.href.startsWith(self.registration.scope)) return;
   if (url.pathname.endsWith("/assets/gen.js")) { e.respondWith(savedFirst(req)); return; }
   if (url.pathname.includes("/data/bank-")) { e.respondWith(savedFirst(req)); return; }
   if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html")) { e.respondWith(networkFirst(req)); return; }
   if (/\.(png|svg|webp|jpg|jpeg|gif|ico)$/i.test(url.pathname)) { e.respondWith(picture(req)); return; }
 });
-/* pictures (and chemparse): the saved copy right away, and a fresh copy saved for next time */
+/* pictures (and chemparse, itsdrdan.css): the saved copy right away, and a fresh copy saved for next time */
 async function picture(req) {
   const cache = await caches.open(CACHE), hit = await cache.match(req, {ignoreSearch: true});
   const fresh = fetch(req).then(res => { if (okToKeep(res)) cache.put(req, res.clone()).catch(() => {}); return res; });
