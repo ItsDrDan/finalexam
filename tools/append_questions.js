@@ -21,7 +21,7 @@ for (const c of ['3A', '3B', '1A', '1B', '28A', '28B']) {
   TOPICS[c] = m ? [...m[1].matchAll(/\['([a-z_]+)'/g)].map(x => x[1]) : null;
 }
 const bankRe = c => new RegExp(`(<script type="application/json" id="bank-${c}">)([\\s\\S]*?)(</script>)`);
-const ALLOWED = new Set(['t', 'q', 'c', 'h', 'w', 'x', 'k', 'd', 'f', 's', 'cs', 'src', 'lo']);
+const ALLOWED = new Set(['t', 'q', 'c', 'h', 'w', 'x', 'k', 'd', 'f', 's', 'cs', 'src', 'lo', 'sub', 'g']);
 
 function check(c, q, i) {
   const where = `${c} new #${i + 1}`;
