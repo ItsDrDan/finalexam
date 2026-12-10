@@ -1,0 +1,536 @@
+[
+ {
+  "t": "reactions",
+  "q": "Aluminum foil slowly forms a thin oxide coating in air. When this equation is balanced with the smallest whole-number coefficients, what is the coefficient of O<sub>2</sub>?",
+  "c": [
+   "3",
+   "2",
+   "4",
+   "6"
+  ],
+  "h": "Balance O first: O<sub>2</sub> has 2 O atoms and Al<sub>2</sub>O<sub>3</sub> has 3. Find the smallest number both divide into.",
+  "w": "6 O atoms is the smallest number both sides can share: 3 O<sub>2</sub> → 2 Al<sub>2</sub>O<sub>3</sub>. Then 2 Al<sub>2</sub>O<sub>3</sub> needs 4 Al. Balanced: 4 Al + 3 O<sub>2</sub> → 2 Al<sub>2</sub>O<sub>3</sub>, so the coefficient of O<sub>2</sub> is <b>3</b>.",
+  "x": [
+   "",
+   "2 is the coefficient of Al<sub>2</sub>O<sub>3</sub>, not O<sub>2</sub>.",
+   "4 is the coefficient of Al. The question asks for O<sub>2</sub>.",
+   "6 is the number of O atoms on each side, not the number of O<sub>2</sub> molecules. 6 O atoms = 3 O<sub>2</sub>."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "__ Al(s) + __ O<sub>2</sub>(g) → __ Al<sub>2</sub>O<sub>3</sub>(s)"
+   }
+  ]
+ },
+ {
+  "t": "reactions",
+  "q": "Iron rusts by the reaction shown. How many moles of Fe<sub>2</sub>O<sub>3</sub> form from 6.0 mol of Fe?",
+  "c": [
+   "3.0 mol",
+   "12 mol",
+   "6.0 mol",
+   "4.5 mol"
+  ],
+  "h": "Use the coefficients of Fe and Fe<sub>2</sub>O<sub>3</sub>. Put the substance you want on top of the ratio.",
+  "w": "4 mol Fe makes 2 mol Fe<sub>2</sub>O<sub>3</sub>. 6.0 mol Fe × (2 mol Fe<sub>2</sub>O<sub>3</sub> / 4 mol Fe) = <b>3.0 mol Fe<sub>2</sub>O<sub>3</sub></b>.",
+  "x": [
+   "",
+   "This flips the ratio (4/2 instead of 2/4). Fewer moles of Fe<sub>2</sub>O<sub>3</sub> form than moles of Fe used.",
+   "This assumes a 1:1 ratio. The coefficients are 4 for Fe and 2 for Fe<sub>2</sub>O<sub>3</sub>.",
+   "This uses the coefficient of O<sub>2</sub> (3) instead of Fe<sub>2</sub>O<sub>3</sub> (2)."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "4 Fe(s) + 3 O<sub>2</sub>(g) → 2 Fe<sub>2</sub>O<sub>3</sub>(s)"
+   }
+  ]
+ },
+ {
+  "t": "reactions",
+  "q": "Magnesium reacts with hydrochloric acid as shown. What mass of H<sub>2</sub> forms from 24.31 g of Mg with excess acid?",
+  "c": [
+   "2.016 g",
+   "1.008 g",
+   "4.032 g",
+   "49.01 g"
+  ],
+  "h": "Go grams of Mg → moles of Mg → moles of H<sub>2</sub> → grams of H<sub>2</sub>.",
+  "w": "24.31 g Mg ÷ 24.31 g/mol = 1.000 mol Mg. The ratio is 1 Mg : 1 H<sub>2</sub>, so 1.000 mol H<sub>2</sub> forms. 1.000 mol × 2.016 g/mol = <b>2.016 g H<sub>2</sub></b>.",
+  "x": [
+   "",
+   "This uses the molar mass of one H atom. Hydrogen gas is diatomic, H<sub>2</sub>.",
+   "This multiplies by the 2 in front of HCl. The ratio you need is Mg to H<sub>2</sub>, which is 1:1.",
+   "This treats 24.31 g of Mg as 24.31 mol. Divide by the molar mass of Mg first."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "Mg(s) + 2 HCl(aq) → MgCl<sub>2</sub>(aq) + H<sub>2</sub>(g)"
+   }
+  ]
+ },
+ {
+  "t": "reactions",
+  "q": "2.0 mol of N<sub>2</sub> and 3.0 mol of H<sub>2</sub> react as shown until one runs out. What is the maximum amount of NH<sub>3</sub> that can form?",
+  "c": [
+   "2.0 mol",
+   "4.0 mol",
+   "3.0 mol",
+   "6.0 mol"
+  ],
+  "h": "Find how much NH<sub>3</sub> each reactant could make. The smaller amount wins.",
+  "w": "From N<sub>2</sub>: 2.0 mol × (2/1) = 4.0 mol NH<sub>3</sub>. From H<sub>2</sub>: 3.0 mol × (2/3) = 2.0 mol NH<sub>3</sub>. H<sub>2</sub> is limiting, so at most <b>2.0 mol NH<sub>3</sub></b> forms.",
+  "x": [
+   "",
+   "This treats N<sub>2</sub> as limiting because it has fewer moles. Fewer moles does not mean limiting; H<sub>2</sub> runs out first because 3 are needed per N<sub>2</sub>.",
+   "This uses a 1:1 ratio from H<sub>2</sub>. Every 3 mol H<sub>2</sub> makes only 2 mol NH<sub>3</sub>.",
+   "This multiplies 3.0 mol H<sub>2</sub> by 2 but forgets to divide by 3."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g)"
+   }
+  ]
+ },
+ {
+  "t": "reactions",
+  "q": "A student makes aspirin in lab. What is her percent yield? <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">Theoretical yield</span> <span class=\"qv\">25.0 g</span></span> <span class=\"qd\"><span class=\"qk\">Actual yield</span> <span class=\"qv\">20.0 g</span></span></span>",
+  "c": [
+   "80.0%",
+   "125%",
+   "20.0%",
+   "0.800%"
+  ],
+  "h": "Percent yield compares what you got to what you could have gotten.",
+  "w": "Percent yield = (actual ÷ theoretical) × 100% = (20.0 g ÷ 25.0 g) × 100% = <b>80.0%</b>.",
+  "x": [
+   "",
+   "This divides theoretical by actual. Actual goes on top, so the answer cannot be over 100% here.",
+   "This is the percent LOST (5.0 g of 25.0 g), not the percent obtained.",
+   "This is the fraction 0.800 without multiplying by 100%."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "reactions",
+  "q": "Which of these salts dissolves readily in water?",
+  "c": [
+   "K<sub>3</sub>PO<sub>4</sub>",
+   "Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>",
+   "BaSO<sub>4</sub>",
+   "AgBr"
+  ],
+  "h": "Look for a cation that makes almost every salt soluble.",
+  "w": "Salts of Group 1 cations such as K<sup>+</sup> are soluble, so <b>K<sub>3</sub>PO<sub>4</sub></b> dissolves. Most phosphates are insoluble, but Group 1 phosphates are the exception.",
+  "x": [
+   "",
+   "Phosphates are insoluble except with Group 1 cations and NH<sub>4</sub><sup>+</sup>. Ca<sup>2+</sup> is not one of them.",
+   "Most sulfates dissolve, but Ba<sup>2+</sup> is an exception: BaSO<sub>4</sub> is insoluble.",
+   "Most bromides dissolve, but Ag<sup>+</sup> is an exception: AgBr is insoluble."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "reactions",
+  "q": "Water is tested for chloride by adding AgNO<sub>3</sub>(aq), and a white solid forms. For AgNO<sub>3</sub>(aq) + NaCl(aq), what is the net ionic equation?",
+  "c": [
+   "Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) → AgCl(s)",
+   "Na<sup>+</sup>(aq) + NO<sub>3</sub><sup>−</sup>(aq) → NaNO<sub>3</sub>(s)",
+   "AgNO<sub>3</sub>(aq) + NaCl(aq) → AgCl(s) + NaNO<sub>3</sub>(aq)",
+   "Ag<sup>+</sup> + NO<sub>3</sub><sup>−</sup> + Na<sup>+</sup> + Cl<sup>−</sup> → AgCl(s) + Na<sup>+</sup> + NO<sub>3</sub><sup>−</sup>"
+  ],
+  "h": "Split the soluble compounds into ions, then cross out any ion that is the same on both sides.",
+  "w": "AgCl is the insoluble product. Na<sup>+</sup> and NO<sub>3</sub><sup>−</sup> appear unchanged on both sides, so they are spectators. Net ionic: <b>Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) → AgCl(s)</b>.",
+  "x": [
+   "",
+   "NaNO<sub>3</sub> is soluble (all nitrates and Na<sup>+</sup> salts dissolve). Na<sup>+</sup> and NO<sub>3</sub><sup>−</sup> are the spectators.",
+   "This is the molecular equation. A net ionic equation shows only the ions that react.",
+   "This is the complete ionic equation. The spectator ions Na<sup>+</sup> and NO<sub>3</sub><sup>−</sup> still need to be crossed out."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "reactions",
+  "q": "Hydrobromic acid, HBr(aq), a strong acid, is neutralized by lithium hydroxide, LiOH(aq). What is the net ionic equation?",
+  "c": [
+   "H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)",
+   "HBr(aq) + OH<sup>−</sup>(aq) → Br<sup>−</sup>(aq) + H<sub>2</sub>O(l)",
+   "Li<sup>+</sup>(aq) + Br<sup>−</sup>(aq) → LiBr(s)",
+   "H<sup>+</sup> + Br<sup>−</sup> + Li<sup>+</sup> + OH<sup>−</sup> → Li<sup>+</sup> + Br<sup>−</sup> + H<sub>2</sub>O(l)"
+  ],
+  "h": "A strong acid and a strong base are both fully split into ions. Which ions actually change?",
+  "w": "HBr and LiOH are fully ionized, and LiBr stays dissolved. Li<sup>+</sup> and Br<sup>−</sup> are spectators, leaving <b>H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</b>.",
+  "x": [
+   "",
+   "This writes HBr as a molecule. HBr is a strong acid, so it is fully ionized into H<sup>+</sup> and Br<sup>−</sup>.",
+   "LiBr is soluble (Li<sup>+</sup> is a Group 1 ion), so no solid forms. Li<sup>+</sup> and Br<sup>−</sup> are spectators.",
+   "This is the complete ionic equation. Cross out Li<sup>+</sup> and Br<sup>−</sup>, which appear on both sides."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "reactions",
+  "q": "Potassium permanganate, KMnO<sub>4</sub>, is used in water treatment. What is the oxidation number of manganese?",
+  "c": [
+   "+7",
+   "+8",
+   "+3",
+   "−7"
+  ],
+  "h": "K is +1 and each O is −2. The total for a neutral compound is zero.",
+  "w": "(+1) + Mn + 4(−2) = 0, so Mn = 8 − 1 = <b>+7</b>.",
+  "x": [
+   "",
+   "This leaves out potassium. K contributes +1, so Mn needs only +7 to balance the −8 from oxygen.",
+   "This counts each O as −1. Oxygen is −2 here, so the four O atoms total −8.",
+   "The sign is reversed. Mn must be positive to balance the negative charge of the four O atoms."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "reactions",
+  "q": "The thermite reaction is used to weld railroad track. Which element is reduced?",
+  "c": [
+   "Fe, from +3 to 0",
+   "Al, from 0 to +3",
+   "O, from −2 to 0",
+   "Fe, from 0 to +3"
+  ],
+  "h": "Assign oxidation numbers on both sides. Reduction is a gain of electrons, so the number goes down.",
+  "w": "Fe is +3 in Fe<sub>2</sub>O<sub>3</sub> and 0 in Fe metal. A drop in oxidation number is reduction, so <b>Fe is reduced, from +3 to 0</b>.",
+  "x": [
+   "",
+   "Al goes from 0 to +3. That increase is oxidation, not reduction. Al is the reducing agent.",
+   "O is −2 in both Fe<sub>2</sub>O<sub>3</sub> and Al<sub>2</sub>O<sub>3</sub>. Its oxidation number does not change.",
+   "This reads the change backwards. Fe starts at +3 in Fe<sub>2</sub>O<sub>3</sub> and ends at 0 as the metal."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "2 Al(s) + Fe<sub>2</sub>O<sub>3</sub>(s) → Al<sub>2</sub>O<sub>3</sub>(s) + 2 Fe(l)"
+   }
+  ]
+ },
+ {
+  "t": "reactions",
+  "q": "Which reaction is a combustion reaction?",
+  "c": [
+   "CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O",
+   "HCl + NaOH → NaCl + H<sub>2</sub>O",
+   "AgNO<sub>3</sub> + KI → AgI + KNO<sub>3</sub>",
+   "CaCO<sub>3</sub> → CaO + CO<sub>2</sub>"
+  ],
+  "h": "Combustion needs O<sub>2</sub> as a reactant. For a fuel with C and H, look for CO<sub>2</sub> and H<sub>2</sub>O as products.",
+  "w": "Methane (natural gas) burns in O<sub>2</sub> to form CO<sub>2</sub> and H<sub>2</sub>O, the pattern of a combustion reaction: <b>CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O</b>.",
+  "x": [
+   "",
+   "This is an acid–base (neutralization) reaction: an acid and a base form a salt and water. No O<sub>2</sub> is used.",
+   "This is a precipitation reaction: two solutions swap partners and AgI forms as a solid.",
+   "This is a decomposition reaction: one compound breaks into two. Making CO<sub>2</sub> alone does not make it combustion."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "reactions",
+  "q": "A sample of hydrochloric acid is titrated with NaOH, which reacts 1:1 with HCl. What is the molarity of the HCl? <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">HCl sample</span> <span class=\"qv\">25.0 mL</span></span> <span class=\"qd\"><span class=\"qk\">NaOH used</span> <span class=\"qv\">20.0 mL of 0.100 M</span></span></span>",
+  "c": [
+   "0.0800 M",
+   "0.125 M",
+   "0.160 M",
+   "0.00200 M"
+  ],
+  "h": "Find moles of NaOH first. At the equivalence point, moles of HCl equal moles of NaOH.",
+  "w": "mol NaOH = 0.0200 L × 0.100 M = 0.00200 mol = mol HCl. Molarity of HCl = 0.00200 mol ÷ 0.0250 L = <b>0.0800 M</b>.",
+  "x": [
+   "",
+   "This swaps the two volumes. Multiply the NaOH molarity by the NaOH volume, then divide by the HCl volume.",
+   "This doubles the moles as if the acid were H<sub>2</sub>SO<sub>4</sub>. HCl and NaOH react 1:1.",
+   "This is the moles of HCl (0.00200 mol). Divide by the 0.0250 L sample to get molarity."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "HCl(aq) + NaOH(aq) → NaCl(aq) + H<sub>2</sub>O(l)"
+   }
+  ]
+ },
+ {
+  "t": "reactions",
+  "q": "An airbag inflates when sodium azide decomposes as shown. How many moles of NaN<sub>3</sub> are needed to make 1.50 mol of N<sub>2</sub>?",
+  "c": [
+   "1.00 mol",
+   "2.25 mol",
+   "1.50 mol",
+   "3.00 mol"
+  ],
+  "h": "Start with mol N<sub>2</sub> and use a ratio with mol N<sub>2</sub> on the bottom.",
+  "w": "2 mol NaN<sub>3</sub> makes 3 mol N<sub>2</sub>. 1.50 mol N<sub>2</sub> × (2 mol NaN<sub>3</sub> / 3 mol N<sub>2</sub>) = <b>1.00 mol NaN<sub>3</sub></b>.",
+  "x": [
+   "",
+   "This flips the ratio (3/2 instead of 2/3). Each NaN<sub>3</sub> gives more than one N<sub>2</sub>, so you need fewer moles of NaN<sub>3</sub>.",
+   "This assumes the moles stay the same. Use the coefficients: 2 NaN<sub>3</sub> for every 3 N<sub>2</sub>.",
+   "This multiplies by 2 but never divides by 3."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "2 NaN<sub>3</sub>(s) → 2 Na(s) + 3 N<sub>2</sub>(g)"
+   }
+  ]
+ },
+ {
+  "t": "reactions",
+  "q": "A fuel-cell bus combines hydrogen and oxygen as shown. What mass of O<sub>2</sub> reacts with 2.00 mol of H<sub>2</sub>?",
+  "c": [
+   "32.0 g",
+   "64.0 g",
+   "16.0 g",
+   "128 g"
+  ],
+  "h": "Moles of H<sub>2</sub> → moles of O<sub>2</sub> with the coefficients, then moles → grams.",
+  "w": "2.00 mol H<sub>2</sub> × (1 mol O<sub>2</sub> / 2 mol H<sub>2</sub>) = 1.00 mol O<sub>2</sub>. 1.00 mol × 32.00 g/mol = <b>32.0 g O<sub>2</sub></b>.",
+  "x": [
+   "",
+   "This skips the mole ratio and uses 2.00 mol O<sub>2</sub>. Only 1 O<sub>2</sub> reacts per 2 H<sub>2</sub>.",
+   "This uses the molar mass of one O atom. Oxygen gas is diatomic, O<sub>2</sub>.",
+   "This flips the ratio (2/1 instead of 1/2), giving 4.00 mol O<sub>2</sub>."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l)"
+   }
+  ]
+ },
+ {
+  "t": "gases",
+  "q": "A barometer reads 745 mmHg on a stormy day. What is the pressure in atmospheres?",
+  "c": [
+   "0.980 atm",
+   "1.02 atm",
+   "0.745 atm",
+   "7.35 atm"
+  ],
+  "h": "1 atm = 760 mmHg. Set up the factor so mmHg cancels.",
+  "w": "745 mmHg × (1 atm / 760 mmHg) = <b>0.980 atm</b>. Storm systems bring pressure below 1 atm.",
+  "x": [
+   "",
+   "This divides 760 by 745. Put mmHg on the bottom of the factor so it cancels: 745 ÷ 760.",
+   "This uses 1 atm = 1000 mmHg. The correct factor is 1 atm = 760 mmHg.",
+   "This divides by 101.325, which is the number of kilopascals in 1 atm, not mmHg."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "gases",
+  "q": "A scuba diver's 4.50 L air bag at the surface (1.00 atm) is taken down to where the pressure is 3.00 atm. The temperature stays the same. What is its new volume?",
+  "c": [
+   "1.50 L",
+   "13.5 L",
+   "2.25 L",
+   "0.667 L"
+  ],
+  "h": "Boyle's law: P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>. Higher pressure means smaller volume.",
+  "w": "V<sub>2</sub> = P<sub>1</sub>V<sub>1</sub> ÷ P<sub>2</sub> = (1.00 atm × 4.50 L) ÷ 3.00 atm = <b>1.50 L</b>.",
+  "x": [
+   "",
+   "This multiplies by P<sub>2</sub>/P<sub>1</sub>. Squeezing a gas makes it smaller, so the volume must go down.",
+   "This divides by the pressure change (2.00 atm). Boyle's law uses the final pressure, 3.00 atm.",
+   "This divides P<sub>2</sub> by V<sub>1</sub> (3.00 ÷ 4.50). Solve P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub> for V<sub>2</sub>: V<sub>2</sub> = P<sub>1</sub>V<sub>1</sub>/P<sub>2</sub>."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>"
+   }
+  ]
+ },
+ {
+  "t": "gases",
+  "q": "A balloon is left in a hot car at constant pressure. What is its new volume? <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">Starting volume</span> <span class=\"qv\">2.00 L</span></span> <span class=\"qd\"><span class=\"qk\">Starting temperature</span> <span class=\"qv\">20 °C</span></span> <span class=\"qd\"><span class=\"qk\">New temperature</span> <span class=\"qv\">80 °C</span></span></span>",
+  "c": [
+   "2.41 L",
+   "8.00 L",
+   "1.66 L",
+   "0.500 L"
+  ],
+  "h": "Charles's law works only with kelvin temperatures. Add 273.15 first.",
+  "w": "T<sub>1</sub> = 293.15 K and T<sub>2</sub> = 353.15 K. V<sub>2</sub> = 2.00 L × (353.15 K / 293.15 K) = <b>2.41 L</b>.",
+  "x": [
+   "",
+   "This uses °C. Going from 20 °C to 80 °C does not quadruple the kelvin temperature, so the volume does not quadruple.",
+   "This uses T<sub>1</sub>/T<sub>2</sub>. A warmer gas expands, so the volume must go up.",
+   "This uses °C and flips the ratio (20/80). Convert to kelvins and use T<sub>2</sub>/T<sub>1</sub>."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "V<sub>1</sub>/T<sub>1</sub> = V<sub>2</sub>/T<sub>2</sub>"
+   }
+  ]
+ },
+ {
+  "t": "gases",
+  "q": "An aerosol can holds gas at 1.50 atm and 27 °C. It is warmed to 87 °C. The volume can't change. What is the new pressure?",
+  "c": [
+   "1.80 atm",
+   "4.83 atm",
+   "1.25 atm",
+   "0.466 atm"
+  ],
+  "h": "Gay-Lussac's law: pressure is proportional to the kelvin temperature.",
+  "w": "T<sub>1</sub> = 300.15 K and T<sub>2</sub> = 360.15 K. P<sub>2</sub> = 1.50 atm × (360.15 K / 300.15 K) = <b>1.80 atm</b>.",
+  "x": [
+   "",
+   "This uses °C (87/27). Gas law temperatures must be in kelvins.",
+   "This uses T<sub>1</sub>/T<sub>2</sub>. Heating a sealed can raises the pressure.",
+   "This uses °C and flips the ratio (27/87). Convert to kelvins and use T<sub>2</sub>/T<sub>1</sub>."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "P<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>/T<sub>2</sub>"
+   }
+  ]
+ },
+ {
+  "t": "gases",
+  "q": "A party balloon holds helium. What is its volume? <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">Amount</span> <span class=\"qv\">0.500 mol</span></span> <span class=\"qd\"><span class=\"qk\">Pressure</span> <span class=\"qv\">1.00 atm</span></span> <span class=\"qd\"><span class=\"qk\">Temperature</span> <span class=\"qv\">27 °C</span></span></span>",
+  "c": [
+   "12.3 L",
+   "1.11 L",
+   "11.2 L",
+   "1.25×10<sup>3</sup> L"
+  ],
+  "h": "Use PV = nRT with R = 0.08206 L·atm/(mol·K) and T in kelvins.",
+  "w": "T = 27 + 273.15 = 300.15 K. V = nRT/P = (0.500 mol)(0.08206 L·atm/(mol·K))(300.15 K) ÷ 1.00 atm = <b>12.3 L</b>.",
+  "x": [
+   "",
+   "This uses 27 °C instead of 300.15 K. PV = nRT needs kelvins.",
+   "This uses 22.4 L/mol, which is only true at STP (0 °C and 1 atm). This gas is at 27 °C.",
+   "This uses R = 8.314 J/(mol·K). With pressure in atm and volume in L, use R = 0.08206 L·atm/(mol·K)."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "PV = nRT"
+   }
+  ]
+ },
+ {
+  "t": "gases",
+  "q": "A weather station collects 5.60 L of N<sub>2</sub> at STP. How many moles is this?",
+  "c": [
+   "0.250 mol",
+   "125 mol",
+   "0.200 mol",
+   "4.00 mol"
+  ],
+  "h": "At STP, 1 mol of any ideal gas takes up 22.4 L.",
+  "w": "5.60 L × (1 mol / 22.4 L) = <b>0.250 mol N<sub>2</sub></b>.",
+  "x": [
+   "",
+   "This multiplies by 22.4 L/mol. Liters must be on the bottom of the factor to cancel: divide by 22.4.",
+   "This divides by the molar mass of N<sub>2</sub> (28.02 g/mol), treating liters as grams. For a gas volume at STP, use 22.4 L/mol.",
+   "This divides 22.4 by 5.60. Set up 5.60 L ÷ 22.4 L/mol so liters cancel."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "gases",
+  "q": "A deep-sea diver breathes a helium–oxygen mix. What is the partial pressure of O<sub>2</sub>? <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">Helium</span> <span class=\"qv\">4.00 mol</span></span> <span class=\"qd\"><span class=\"qk\">Oxygen</span> <span class=\"qv\">1.00 mol</span></span> <span class=\"qd\"><span class=\"qk\">Total pressure</span> <span class=\"qv\">10.0 atm</span></span></span>",
+  "c": [
+   "2.00 atm",
+   "2.50 atm",
+   "8.00 atm",
+   "5.00 atm"
+  ],
+  "h": "Find the mole fraction of O<sub>2</sub> first: moles of O<sub>2</sub> over the total moles.",
+  "w": "X<sub>O<sub>2</sub></sub> = 1.00 ÷ (4.00 + 1.00) = 0.200. P<sub>O<sub>2</sub></sub> = 0.200 × 10.0 atm = <b>2.00 atm</b>.",
+  "x": [
+   "",
+   "This divides moles of O<sub>2</sub> by moles of He (1/4). The mole fraction uses the TOTAL moles, 5.00.",
+   "This is the partial pressure of helium (0.800 × 10.0 atm), not oxygen.",
+   "This splits the pressure evenly between two gases. Partial pressure depends on the number of moles of each gas."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "gases",
+  "q": "A helium balloon and an air-filled balloon (mostly N<sub>2</sub>) are at the same temperature. The helium balloon goes flat sooner. Why?",
+  "c": [
+   "Lighter He atoms move faster on average, so they leak out sooner.",
+   "He atoms have a greater average kinetic energy than N<sub>2</sub> molecules.",
+   "He atoms are larger, so they push harder on the balloon wall.",
+   "He atoms attract the balloon material more strongly than N<sub>2</sub> does."
+  ],
+  "h": "At the same temperature, all gases have the same average kinetic energy. What else differs between He and N<sub>2</sub>?",
+  "w": "At the same temperature the average kinetic energy is the same, so the lighter particle must move faster (KE = ½mv<sup>2</sup>). <b>Lighter He atoms move faster and effuse through the pores sooner</b> (Graham's law).",
+  "x": [
+   "",
+   "Average kinetic energy depends only on temperature. At the same temperature, He and N<sub>2</sub> have the same average kinetic energy.",
+   "He atoms are smaller than N<sub>2</sub> molecules, and particle size does not set the pressure. Their speed is what matters.",
+   "In the ideal-gas picture the particles have no attractions, and He in fact has very weak attractions. Leaking depends on speed."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ }
+]

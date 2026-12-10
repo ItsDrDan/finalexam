@@ -17,7 +17,7 @@ Practice for standardized multiple-choice chemistry finals in **CHEM 3A, 3B, 1A,
 
 **Instructors:** ready-to-paste links for every course, topic keys, Boss Battle link options and Canvas steps are in [INSTRUCTORS.md](INSTRUCTORS.md).
 
-**Courses:** 3A = intro chem · 3B = organic midterm + biochem final · 1A = gen chem I · 1B = gen chem II · 28A = organic chemistry I (majors) · 28B = organic chemistry II (majors). 5,705 questions in all, including ACS-style I/II/III statement items in every course.
+**Courses:** 3A = intro chem · 3B = organic midterm + biochem final · 1A = gen chem I · 1B = gen chem II · 28A = organic chemistry I (majors) · 28B = organic chemistry II (majors). 5,775 questions in all, including ACS-style I/II/III statement items in every course.
 
 - 🧪 **Organic (28A/28B):** skeletal structures with wedges and dashes, curved-arrow mechanisms with lone pairs, Newman projections, chair conformations, energy diagrams, and ¹H/¹³C NMR, IR and mass spectra drawn in the game, using real measured peaks (NIST WebBook IR and MS, literature NMR shifts; sources in tools/organic/SPECTRA_SOURCES_28A.md and _28B.md). Combined-spectra unknowns.
 
@@ -26,12 +26,13 @@ Practice for standardized multiple-choice chemistry finals in **CHEM 3A, 3B, 1A,
 
 - 🩹 **Weak Spots** brings back your misses in a new random order every time (v105).
 - 🟢 **CHEM 3A Boss Battle mix (v105):** 40% easy, 45% medium, 15% hard (other courses follow their bank's mix). 70 easier 3A questions (3A-861 to 3A-930) fill out Stoichiometry, Moles, Acids & Bases, Equilibrium, Gases and Heat. Set per course in `DMIX` in index.html.
+- 🟢 **CHEM 1A Boss Battle mix (v106):** the same 40/45/15 mix. 70 easier 1A questions (1A-888 to 1A-957) fill out Thermochemistry, Moles & Composition, Reactions & Stoichiometry, Atoms/Ions/Naming, Gases and Measurement.
 
 - 📶 **Fast and offline:** each course's questions are their own file (`data/bank-<course>.json`), so a phone downloads only the course it opens. After one visit, a course works offline.
 
 All questions are original. Not affiliated with or endorsed by any exam publisher.
 
-Current version: v105
+Current version: v106
 
 For editors: the question banks live in `data/`. The tools in `tools/` (append_questions.js, apply_fixes.js, validate_bank.js, organic/install_banks.js) read and write them through `tools/bankio.js`, which also refreshes the version stamps in index.html so browsers and the offline cache fetch updated files.
 

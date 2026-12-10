@@ -1,0 +1,510 @@
+[
+ {
+  "t": "thermo",
+  "q": "A mug of water is warmed in a microwave. How much heat does the water absorb? <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">mass</span> <span class=\"qv\">75.0 g</span></span> <span class=\"qd\"><span class=\"qk\">temperature</span> <span class=\"qv\">25.0 °C to 45.0 °C</span></span> <span class=\"qd\"><span class=\"qk\">c (water)</span> <span class=\"qv\">4.184 J g⁻¹ °C⁻¹</span></span></span>",
+  "c": [
+   "6.28 kJ",
+   "14.1 kJ",
+   "1.50 kJ",
+   "0.359 kJ"
+  ],
+  "h": "Use q = mcΔT. ΔT is the change in temperature, final minus initial.",
+  "w": "ΔT = 45.0 °C − 25.0 °C = 20.0 °C. q = (75.0 g)(4.184 J g⁻¹ °C⁻¹)(20.0 °C) = 6276 J = <b>6.28 kJ</b>.",
+  "x": [
+   "",
+   "This uses the final temperature (45.0 °C) as ΔT. Use the change, 20.0 °C.",
+   "This leaves out the specific heat. q = mcΔT needs all three factors.",
+   "This divides by the specific heat instead of multiplying: q = m × c × ΔT."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "thermo",
+  "q": "A copper spoon sits in hot soup and absorbs heat. What is its final temperature? <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">mass</span> <span class=\"qv\">100.0 g</span></span> <span class=\"qd\"><span class=\"qk\">c (copper)</span> <span class=\"qv\">0.385 J g⁻¹ °C⁻¹</span></span> <span class=\"qd\"><span class=\"qk\">starting temperature</span> <span class=\"qv\">25.0 °C</span></span> <span class=\"qd\"><span class=\"qk\">heat absorbed</span> <span class=\"qv\">770. J</span></span></span>",
+  "c": [
+   "45.0 °C",
+   "20.0 °C",
+   "5.0 °C",
+   "26.8 °C"
+  ],
+  "h": "Solve q = mcΔT for ΔT first. Then decide: does the spoon get warmer or cooler?",
+  "w": "ΔT = q ÷ (mc) = 770. J ÷ (100.0 g × 0.385 J g⁻¹ °C⁻¹) = 20.0 °C. The spoon absorbs heat, so it warms: 25.0 °C + 20.0 °C = <b>45.0 °C</b>.",
+  "x": [
+   "",
+   "20.0 °C is ΔT, the change. Add it to the starting temperature to get the final temperature.",
+   "This subtracts ΔT. The spoon absorbs heat, so its temperature goes up.",
+   "This uses the specific heat of water (4.184) instead of copper (0.385)."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "thermo",
+  "q": "An air-activated hand warmer gets hot as the iron inside reacts with oxygen. Taking the iron and oxygen as the system, which is correct?",
+  "c": [
+   "q &lt; 0; the process is exothermic.",
+   "q &gt; 0; the process is exothermic.",
+   "q &gt; 0; the process is endothermic.",
+   "q &lt; 0; the process is endothermic."
+  ],
+  "h": "Your hands are the surroundings. Which way does heat flow: into the reaction or out of it?",
+  "w": "Heat flows out of the reacting chemicals into your hands, so the system loses heat: <b>q &lt; 0, exothermic</b>.",
+  "x": [
+   "",
+   "Exothermic is right, but q &gt; 0 means the system gains heat. Here the system gives heat away, so q is negative.",
+   "The hand warmer gets hot, so heat leaves the system. That is exothermic with q &lt; 0.",
+   "q &lt; 0 is right, but losing heat to the surroundings is exothermic, not endothermic."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "thermo",
+  "q": "In a hot oven, baking soda breaks down and makes a cake rise (equation shown). Which statement is correct?",
+  "c": [
+   "Endothermic; the reaction absorbs heat from the oven.",
+   "Exothermic; the reaction releases heat into the oven.",
+   "Endothermic; the products have lower enthalpy than the reactants.",
+   "Exothermic; a positive ΔH means heat is given off."
+  ],
+  "h": "Look at the sign of ΔH. Positive means the system gains heat.",
+  "w": "ΔH is positive (+136 kJ), so the system takes in heat from its surroundings, here the hot oven. The reaction is <b>endothermic; it absorbs heat from the oven</b>.",
+  "x": [
+   "",
+   "A positive ΔH means heat flows in, not out. An exothermic reaction has a negative ΔH.",
+   "Endothermic is right, but a positive ΔH means the products have HIGHER enthalpy than the reactants.",
+   "This reverses the sign rule. Positive ΔH means heat is absorbed (endothermic)."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "2 NaHCO<sub>3</sub>(s) → Na<sub>2</sub>CO<sub>3</sub>(s) + H<sub>2</sub>O(g) + CO<sub>2</sub>(g)<br><span class=\"nw\">ΔH = +136 kJ</span>"
+   }
+  ]
+ },
+ {
+  "t": "thermo",
+  "q": "Two hikers start at the same trailhead and reach the same summit by different trails. Which quantity is the same for both, like a state function?",
+  "c": [
+   "The change in elevation",
+   "The distance walked",
+   "The time the hike takes",
+   "The energy each hiker burns"
+  ],
+  "h": "A state function depends only on where you start and where you end, not on the path.",
+  "w": "Elevation change depends only on the start and end points, so it is the same for both hikers. That is how a state function such as ΔH or ΔE works: <b>the change in elevation</b>.",
+  "x": [
+   "",
+   "Distance depends on which trail you take. Path-dependent quantities, like q and w, are not state functions.",
+   "Time depends on the trail and the pace. It is path-dependent.",
+   "Energy burned depends on the route, like heat and work do. It is not a state function."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "thermo",
+  "q": "Limestone breaks down in a kiln (equation shown). What is ΔH for 2 CaO(s) + 2 CO<sub>2</sub>(g) → 2 CaCO<sub>3</sub>(s)?",
+  "c": [
+   "−356.6 kJ",
+   "+356.6 kJ",
+   "−178.3 kJ",
+   "+178.3 kJ"
+  ],
+  "h": "The new equation is turned around AND doubled. Each change does something to ΔH.",
+  "w": "Reversing flips the sign: −178.3 kJ. Doubling the coefficients doubles ΔH: 2 × (−178.3 kJ) = <b>−356.6 kJ</b>.",
+  "x": [
+   "",
+   "This doubles ΔH but keeps the + sign. The equation is reversed, so the sign must flip.",
+   "This flips the sign but does not double. Every coefficient is ×2, so ΔH is ×2 too.",
+   "This is ΔH for the original equation. The new one is reversed and doubled."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g)<br><span class=\"nw\">ΔH = +178.3 kJ</span>"
+   }
+  ]
+ },
+ {
+  "t": "thermo",
+  "q": "Magnesium burns with a bright white flame (equation shown). What is ΔH for Mg(s) + ½ O<sub>2</sub>(g) → MgO(s)?",
+  "c": [
+   "−601.8 kJ",
+   "−1203.6 kJ",
+   "−2407.2 kJ",
+   "+601.8 kJ"
+  ],
+  "h": "Compare the coefficients. What number was the whole equation multiplied by?",
+  "w": "The new equation is the old one × ½, so ΔH is × ½: ½ × (−1203.6 kJ) = <b>−601.8 kJ</b>.",
+  "x": [
+   "",
+   "This keeps ΔH for 2 mol Mg. The new equation burns only 1 mol, so halve ΔH.",
+   "This doubles ΔH. The coefficients went down by half, so ΔH goes down by half.",
+   "This flips the sign. The equation was not reversed, so ΔH stays negative."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "2 Mg(s) + O<sub>2</sub>(g) → 2 MgO(s)<br><span class=\"nw\">ΔH = −1203.6 kJ</span>"
+   }
+  ]
+ },
+ {
+  "t": "thermo",
+  "q": "Use the two equations to find ΔH for C(s, graphite) → C(s, diamond).",
+  "c": [
+   "+1.9 kJ",
+   "−1.9 kJ",
+   "−788.9 kJ",
+   "0 kJ"
+  ],
+  "h": "Diamond must end up on the product side. Which equation has to be reversed?",
+  "w": "Keep the graphite equation (−393.5 kJ). Reverse the diamond equation: CO<sub>2</sub> → C(diamond) + O<sub>2</sub>, ΔH = +395.4 kJ. Add them; O<sub>2</sub> and CO<sub>2</sub> cancel: −393.5 + 395.4 = <b>+1.9 kJ</b>.",
+  "x": [
+   "",
+   "This reverses the graphite equation instead of the diamond one, which gives diamond → graphite.",
+   "This adds both equations without reversing either. CO<sub>2</sub> would not cancel.",
+   "Both are pure carbon, but they are different forms with different enthalpies. Only graphite has ΔH°<sub>f</sub> = 0."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "C(s, graphite) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)<br><span class=\"nw\">ΔH = −393.5 kJ</span>"
+   },
+   {
+    "type": "eq",
+    "text": "C(s, diamond) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)<br><span class=\"nw\">ΔH = −395.4 kJ</span>"
+   }
+  ]
+ },
+ {
+  "t": "thermo",
+  "q": "A gas stove burns 0.500 mol of methane (equation shown). How much heat is released?",
+  "c": [
+   "445 kJ",
+   "890.3 kJ",
+   "1781 kJ",
+   "223 kJ"
+  ],
+  "h": "ΔH is the heat for 1 mol of CH<sub>4</sub>, its coefficient. Scale it to the moles that burn.",
+  "w": "The equation releases 890.3 kJ per 1 mol CH<sub>4</sub>. 0.500 mol × 890.3 kJ/mol = 445.2 kJ ≈ <b>445 kJ</b>.",
+  "x": [
+   "",
+   "This is the heat for 1 mol of methane. Only 0.500 mol burns.",
+   "This divides by 0.500 instead of multiplying. Less fuel must give less heat.",
+   "This also divides by 2 (the O<sub>2</sub> coefficient). ΔH is already per 1 mol CH<sub>4</sub>."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l)<br><span class=\"nw\">ΔH = −890.3 kJ</span>"
+   }
+  ]
+ },
+ {
+  "t": "thermo",
+  "q": "Octane, the main part of gasoline, burns in a car engine (equation shown). How much heat is released per mole of octane?",
+  "c": [
+   "5471 kJ",
+   "10,942 kJ",
+   "21,884 kJ",
+   "437.7 kJ"
+  ],
+  "h": "How many moles of octane does the equation burn to give off 10,942 kJ?",
+  "w": "The equation burns 2 mol octane. 10,942 kJ ÷ 2 mol = <b>5471 kJ</b> per mole.",
+  "x": [
+   "",
+   "This is the heat for 2 mol of octane, the coefficient in the equation. Divide by 2.",
+   "This multiplies by 2 instead of dividing. One mole gives less heat than two.",
+   "This divides by 25, the O<sub>2</sub> coefficient. Use the coefficient of octane."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "2 C<sub>8</sub>H<sub>18</sub>(l) + 25 O<sub>2</sub>(g) → 16 CO<sub>2</sub>(g) + 18 H<sub>2</sub>O(l)<br><span class=\"nw\">ΔH = −10,942 kJ</span>"
+   }
+  ]
+ },
+ {
+  "t": "thermo",
+  "q": "An acid and a base react in a coffee-cup calorimeter, and the solution warms. What is q for the reaction? <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">mass of solution</span> <span class=\"qv\">100.0 g</span></span> <span class=\"qd\"><span class=\"qk\">c (solution)</span> <span class=\"qv\">4.18 J g⁻¹ °C⁻¹</span></span> <span class=\"qd\"><span class=\"qk\">temperature rise</span> <span class=\"qv\">5.00 °C</span></span></span>",
+  "c": [
+   "−2.09 kJ",
+   "+2.09 kJ",
+   "−0.500 kJ",
+   "−0.120 kJ"
+  ],
+  "h": "Find the heat the solution gains with q = mcΔT. The reaction loses that same amount.",
+  "w": "q<sub>solution</sub> = (100.0 g)(4.18 J g⁻¹ °C⁻¹)(5.00 °C) = 2090 J. The reaction gave that heat away: q<sub>rxn</sub> = −q<sub>solution</sub> = <b>−2.09 kJ</b>.",
+  "x": [
+   "",
+   "+2.09 kJ is the heat the solution gains. The reaction lost it, so q<sub>rxn</sub> is negative.",
+   "This leaves out the specific heat. q = mcΔT needs c = 4.18.",
+   "This divides by the specific heat instead of multiplying."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "thermo",
+  "q": "A cup of hot cocoa gives off 25.0 kJ of heat as it cools. How many kilocalories is this? (1 cal = 4.184 J)",
+  "c": [
+   "5.98 kcal",
+   "105 kcal",
+   "5.98×10<sup>3</sup> kcal",
+   "25.0 kcal"
+  ],
+  "h": "A calorie is bigger than a joule, so the number of kcal should be smaller than the number of kJ.",
+  "w": "1 kcal = 4.184 kJ. 25.0 kJ × (1 kcal / 4.184 kJ) = <b>5.98 kcal</b>.",
+  "x": [
+   "",
+   "This multiplies by 4.184 instead of dividing. A kcal is bigger than a kJ, so there are fewer of them.",
+   "This converts kJ to J but then stops at calories, not kilocalories. Divide by 1000 once more.",
+   "This skips the conversion. kJ and kcal are different units; 1 kcal = 4.184 kJ."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "thermo",
+  "q": "Which substance has a standard enthalpy of formation, ΔH°<sub>f</sub>, of zero at 25 °C?",
+  "c": [
+   "Fe(s)",
+   "Fe(l)",
+   "Fe<sub>2</sub>O<sub>3</sub>(s)",
+   "FeO(s)"
+  ],
+  "h": "ΔH°<sub>f</sub> is zero only for an element in its most stable form at 25 °C and 1 bar.",
+  "w": "Iron is a solid at 25 °C, so its standard state is <b>Fe(s)</b>, and ΔH°<sub>f</sub> = 0.",
+  "x": [
+   "",
+   "Iron is an element, but it is not a liquid at 25 °C. Melting iron takes energy, so ΔH°<sub>f</sub> of Fe(l) is not zero.",
+   "Fe<sub>2</sub>O<sub>3</sub> is a compound made from iron and oxygen. Compounds have nonzero ΔH°<sub>f</sub>.",
+   "FeO is a compound, not an element. Its ΔH°<sub>f</sub> is not zero."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "thermo",
+  "q": "Ethylene adds hydrogen to make ethane (equation shown). Using the ΔH°<sub>f</sub> values, what is ΔH° for the reaction? <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">ΔH°<sub>f</sub> C<sub>2</sub>H<sub>4</sub>(g)</span> <span class=\"qv\">+52.3 kJ mol⁻¹</span></span> <span class=\"qd\"><span class=\"qk\">ΔH°<sub>f</sub> C<sub>2</sub>H<sub>6</sub>(g)</span> <span class=\"qv\">−84.7 kJ mol⁻¹</span></span></span>",
+  "c": [
+   "−137.0 kJ",
+   "+137.0 kJ",
+   "−32.4 kJ",
+   "−84.7 kJ"
+  ],
+  "h": "ΔH° = Σ ΔH°<sub>f</sub>(products) − Σ ΔH°<sub>f</sub>(reactants). What is ΔH°<sub>f</sub> of H<sub>2</sub>(g)?",
+  "w": "H<sub>2</sub>(g) is an element in its standard state, so its ΔH°<sub>f</sub> = 0. ΔH° = (−84.7) − (52.3 + 0) = <b>−137.0 kJ</b>.",
+  "x": [
+   "",
+   "This subtracts products from reactants. It is products minus reactants.",
+   "This adds the two values instead of subtracting the reactant: −84.7 + 52.3.",
+   "This treats ethylene as if its ΔH°<sub>f</sub> were zero. Only elements like H<sub>2</sub>(g) are zero."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "C<sub>2</sub>H<sub>4</sub>(g) + H<sub>2</sub>(g) → C<sub>2</sub>H<sub>6</sub>(g)"
+   }
+  ]
+ },
+ {
+  "t": "thermo",
+  "q": "On an enthalpy diagram for a burning fuel, the products sit 80 kJ below the reactants. Which description is correct?",
+  "c": [
+   "ΔH = −80 kJ; exothermic",
+   "ΔH = +80 kJ; exothermic",
+   "ΔH = +80 kJ; endothermic",
+   "ΔH = −80 kJ; endothermic"
+  ],
+  "h": "ΔH = H(products) − H(reactants). Are the products higher or lower?",
+  "w": "The products are lower, so ΔH = H<sub>products</sub> − H<sub>reactants</sub> = −80 kJ. The energy that is lost goes out as heat: <b>ΔH = −80 kJ; exothermic</b>.",
+  "x": [
+   "",
+   "Exothermic is right, but the products are lower than the reactants, so ΔH is negative.",
+   "This reads the diagram upside down. Products below the reactants means ΔH &lt; 0.",
+   "The sign is right, but a negative ΔH means heat is released. That is exothermic."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "thermo",
+  "q": "A pot holding 500. g of water cools from 90.0 °C to 40.0 °C. What is q for the water? (c = 4.184 J g⁻¹ °C⁻¹)",
+  "c": [
+   "−105 kJ",
+   "+105 kJ",
+   "−188 kJ",
+   "−83.7 kJ"
+  ],
+  "h": "ΔT = final − initial. For water that cools, ΔT is negative.",
+  "w": "ΔT = 40.0 °C − 90.0 °C = −50.0 °C. q = (500. g)(4.184 J g⁻¹ °C⁻¹)(−50.0 °C) = −104,600 J = <b>−105 kJ</b>. The water loses heat, so q is negative.",
+  "x": [
+   "",
+   "The size is right, but the water loses heat as it cools, so q is negative.",
+   "This uses the starting temperature (90.0 °C) as ΔT. Use the change, −50.0 °C.",
+   "This uses the final temperature (40.0 °C) as ΔT. Use the change, −50.0 °C."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "measure",
+  "q": "A pharmacist weighs out 0.00720 kg of a powder. How many significant figures are in this measurement?",
+  "c": [
+   "3",
+   "6",
+   "2",
+   "5"
+  ],
+  "h": "Leading zeros only hold the decimal place. A trailing zero after a decimal point counts.",
+  "w": "The leading zeros (0.00) do not count. The 7, the 2 and the trailing zero after the decimal point do: <b>3</b> significant figures.",
+  "x": [
+   "",
+   "This counts every digit, including the leading zeros. Leading zeros never count.",
+   "This drops the last zero. A trailing zero to the right of a decimal point is significant.",
+   "This counts every digit after the decimal point. The two leading zeros there are only placeholders."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "measure",
+  "q": "A rectangular label measures 2.50 cm by 1.2 cm. What is its area, with the correct number of significant figures?",
+  "c": [
+   "3.0 cm<sup>2</sup>",
+   "3 cm<sup>2</sup>",
+   "3.00 cm<sup>2</sup>",
+   "3.000 cm<sup>2</sup>"
+  ],
+  "h": "When you multiply, the answer keeps as many sig figs as the measurement with the fewest.",
+  "w": "2.50 cm × 1.2 cm = 3.000 cm<sup>2</sup> on a calculator. 1.2 has only 2 sig figs, so the answer gets 2: <b>3.0 cm<sup>2</sup></b>.",
+  "x": [
+   "",
+   "This has only 1 sig fig. The answer should have 2, like 1.2 cm.",
+   "This has 3 sig figs, like 2.50. The factor with the fewest (1.2, two) sets the answer.",
+   "This is the raw calculator answer. Round to 2 sig figs, set by 1.2 cm."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "measure",
+  "q": "Hand sanitizer is mostly ethanol, which has a density of 0.789 g mL⁻¹. What is the mass of 50.0 mL of ethanol?",
+  "c": [
+   "39.5 g",
+   "63.4 g",
+   "0.0158 g",
+   "50.0 g"
+  ],
+  "h": "Rearrange d = m/V to solve for mass.",
+  "w": "m = d × V = (0.789 g mL⁻¹)(50.0 mL) = 39.45 g ≈ <b>39.5 g</b>.",
+  "x": [
+   "",
+   "This divides volume by density. To get mass, multiply density by volume.",
+   "This divides density by volume. Multiply them so mL cancels.",
+   "This assumes a density of 1.00 g mL⁻¹, like water. Ethanol is less dense than water."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "measure",
+  "q": "A recipe says to bake bread at 425 °F. What is this temperature in °C?",
+  "c": [
+   "218 °C",
+   "236 °C",
+   "707 °C",
+   "204 °C"
+  ],
+  "h": "°C = (°F − 32) ÷ 1.8. Do the subtraction first.",
+  "w": "°C = (425 − 32) ÷ 1.8 = 393 ÷ 1.8 = 218.3 ≈ <b>218 °C</b>.",
+  "x": [
+   "",
+   "This divides by 1.8 but never subtracts 32.",
+   "This multiplies by 1.8 instead of dividing. Celsius degrees are bigger, so the °C number is smaller.",
+   "This divides by 1.8 first and then subtracts 32. Subtract 32 first."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "measure",
+  "q": "A pipet should deliver exactly 10.00 mL. Four students each test one pipet three times. Whose results are both accurate and precise?",
+  "c": [
+   "10.01 mL, 9.99 mL, 10.00 mL",
+   "9.52 mL, 9.51 mL, 9.53 mL",
+   "9.60 mL, 10.42 mL, 10.08 mL",
+   "9.2 mL, 10.7 mL, 9.6 mL"
+  ],
+  "h": "Precise means the results agree with each other. Accurate means they are close to the true value.",
+  "w": "The values 10.01, 9.99 and 10.00 mL agree closely with each other (precise) and are all near 10.00 mL (accurate): <b>10.01 mL, 9.99 mL, 10.00 mL</b>.",
+  "x": [
+   "",
+   "These agree closely (precise), but all are about 0.5 mL too low, so they are not accurate.",
+   "The average (10.03 mL) is close to 10.00, but the values are spread out, so they are not precise.",
+   "These are spread out and their average (9.83 mL) is off. They are neither accurate nor precise."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "measure",
+  "q": "A red blood cell is about 7.5 μm across. What is this length in meters?",
+  "c": [
+   "7.5×10<sup>−6</sup> m",
+   "7.5×10<sup>−3</sup> m",
+   "7.5×10<sup>−9</sup> m",
+   "7.5×10<sup>6</sup> m"
+  ],
+  "h": "The prefix micro (μ) means 10<sup>−6</sup>.",
+  "w": "The prefix μ (micro) means 10<sup>−6</sup>, so 1 μm = 10<sup>−6</sup> m. Replace μ with × 10<sup>−6</sup>: 7.5 μm = <b>7.5×10<sup>−6</sup> m</b>.",
+  "x": [
+   "",
+   "10<sup>−3</sup> is milli (mm). Micro is 10<sup>−6</sup>.",
+   "10<sup>−9</sup> is nano (nm). Micro is 10<sup>−6</sup>.",
+   "This drops the minus sign. A cell is tiny, so the power of ten must be negative."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ }
+]

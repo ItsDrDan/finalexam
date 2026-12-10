@@ -1,0 +1,548 @@
+[
+ {
+  "t": "composition",
+  "q": "Calcium chloride, CaCl<sub>2</sub>, is spread on icy roads. What is its molar mass?",
+  "c": [
+   "110.98 g mol⁻¹",
+   "75.53 g mol⁻¹",
+   "115.61 g mol⁻¹",
+   "70.90 g mol⁻¹"
+  ],
+  "h": "Add one Ca and as many Cl as the subscript tells you.",
+  "w": "Ca + 2 Cl = 40.08 + 2(35.45) = <b>110.98 g mol⁻¹</b>.",
+  "x": [
+   "",
+   "This counts only one Cl. The subscript 2 means two chlorine atoms: 40.08 + 2(35.45).",
+   "This puts the 2 on calcium. The subscript belongs to Cl, so it is 40.08 + 2(35.45).",
+   "This adds the two chlorines but leaves out calcium. Every atom in the formula counts."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "A glass holds 90.0 g of water, H<sub>2</sub>O. How many moles of water is that?",
+  "c": [
+   "5.00 mol",
+   "1.62 × 10<sup>3</sup> mol",
+   "0.200 mol",
+   "9.00 mol"
+  ],
+  "h": "Find the molar mass of H<sub>2</sub>O first. Then decide: multiply or divide by it?",
+  "w": "Molar mass of H<sub>2</sub>O = 2(1.008) + 16.00 = 18.02 g mol⁻¹. 90.0 g × (1 mol / 18.02 g) = <b>5.00 mol</b>.",
+  "x": [
+   "",
+   "This multiplies grams by the molar mass. To get moles, divide: 90.0 g ÷ 18.02 g mol⁻¹.",
+   "This divides the molar mass by the mass (18.02 ÷ 90.0). Flip it: grams ÷ molar mass.",
+   "This uses atomic numbers (H = 1, O = 8) as masses, so 10 g mol⁻¹. Use the masses from the periodic table: 18.02 g mol⁻¹."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "A baking recipe calls for 0.250 mol of baking soda, NaHCO<sub>3</sub>. What mass is that?",
+  "c": [
+   "21.0 g",
+   "336 g",
+   "0.00298 g",
+   "13.0 g"
+  ],
+  "h": "Moles to grams: use the molar mass with grams on top.",
+  "w": "Molar mass of NaHCO<sub>3</sub> = 22.99 + 1.008 + 12.01 + 3(16.00) = 84.01 g mol⁻¹. 0.250 mol × 84.01 g/mol = <b>21.0 g</b>.",
+  "x": [
+   "",
+   "This divides the molar mass by the moles (84.01 ÷ 0.250). Moles × molar mass gives grams.",
+   "This divides the moles by the molar mass. To go from moles to grams, multiply.",
+   "This counts only one oxygen (molar mass 52.01 g mol⁻¹). NaHCO<sub>3</sub> has three O atoms."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "A block of dry ice contains 2.50 mol of CO<sub>2</sub>. How many CO<sub>2</sub> molecules is that?",
+  "c": [
+   "1.51 × 10<sup>24</sup> molecules",
+   "2.41 × 10<sup>23</sup> molecules",
+   "4.15 × 10<sup>−24</sup> molecules",
+   "4.52 × 10<sup>24</sup> molecules"
+  ],
+  "h": "One mole of anything is 6.022 × 10<sup>23</sup> of those particles.",
+  "w": "2.50 mol × 6.022 × 10<sup>23</sup> molecules/mol = <b>1.51 × 10<sup>24</sup> molecules</b>.",
+  "x": [
+   "",
+   "This divides Avogadro's number by 2.50. More moles means more molecules, so multiply.",
+   "This divides 2.50 by Avogadro's number. A count of molecules cannot be smaller than 1; multiply instead.",
+   "This multiplies by 3 atoms per molecule, which counts atoms. The question asks for molecules."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "A copper wire contains 9.033 × 10<sup>22</sup> Cu atoms. How many moles of copper is that?",
+  "c": [
+   "0.1500 mol",
+   "6.667 mol",
+   "5.440 × 10<sup>46</sup> mol",
+   "1.500 mol"
+  ],
+  "h": "Divide the number of atoms by the number in one mole.",
+  "w": "9.033 × 10<sup>22</sup> atoms ÷ 6.022 × 10<sup>23</sup> atoms/mol = <b>0.1500 mol</b>.",
+  "x": [
+   "",
+   "This divides Avogadro's number by the atom count (upside down). Fewer atoms than in one mole means less than 1 mol.",
+   "This multiplies by Avogadro's number. Atoms ÷ (atoms per mole) gives moles.",
+   "This drops a power of ten: 10<sup>22</sup> ÷ 10<sup>23</sup> is 10<sup>−1</sup>, not 10<sup>0</sup>. Redo the powers of ten."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "How many moles of hydrogen ATOMS are in 3.00 mol of ammonia, NH<sub>3</sub>?",
+  "c": [
+   "9.00 mol",
+   "1.00 mol",
+   "3.00 mol",
+   "12.0 mol"
+  ],
+  "h": "Each NH<sub>3</sub> molecule holds how many H atoms?",
+  "w": "Each NH<sub>3</sub> has 3 H atoms. 3.00 mol NH<sub>3</sub> × 3 mol H / 1 mol NH<sub>3</sub> = <b>9.00 mol H</b>.",
+  "x": [
+   "",
+   "This divides by 3. Each molecule has three H atoms, so there are more H atoms than molecules.",
+   "This ignores the subscript 3. Each NH<sub>3</sub> molecule carries three hydrogen atoms.",
+   "This counts all 4 atoms in NH<sub>3</sub>, including nitrogen. Count only the hydrogens."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "Car exhaust contains carbon dioxide, CO<sub>2</sub>. What is the mass percent of carbon in CO<sub>2</sub>?",
+  "c": [
+   "27.29%",
+   "72.71%",
+   "33.33%",
+   "42.88%"
+  ],
+  "h": "Mass of carbon in one mole ÷ molar mass of CO<sub>2</sub>, × 100.",
+  "w": "Molar mass of CO<sub>2</sub> = 12.01 + 2(16.00) = 44.01 g mol⁻¹. 12.01 ÷ 44.01 × 100 = <b>27.29%</b>.",
+  "x": [
+   "",
+   "This is the mass percent of oxygen (32.00 ÷ 44.01). The question asks about carbon.",
+   "This counts atoms (1 of 3) instead of mass. Oxygen atoms are heavier, so carbon is less than a third of the mass.",
+   "This uses only one O in the molar mass (28.01). CO<sub>2</sub> has two oxygen atoms."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "A 5.00 g sample of iron ore contains 1.75 g of iron. What is the mass percent of iron in the ore?",
+  "c": [
+   "35.0%",
+   "286%",
+   "65.0%",
+   "0.350%"
+  ],
+  "h": "Part ÷ whole × 100.",
+  "w": "Mass percent = (mass of the part ÷ mass of the whole) × 100 = 1.75 g ÷ 5.00 g × 100 = <b>35.0%</b> iron.",
+  "x": [
+   "",
+   "This divides the whole by the part. A part can never be more than 100% of the sample.",
+   "This is the percent of the ore that is NOT iron. Put the mass of iron on top.",
+   "This stops at the fraction 0.350 and does not multiply by 100 to get a percent."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "A sample of a nitrogen oxide contains 2.80 g of N and 6.40 g of O. What is its empirical formula?",
+  "c": [
+   "NO<sub>2</sub>",
+   "N<sub>2</sub>O",
+   "NO",
+   "N<sub>2</sub>O<sub>4</sub>"
+  ],
+  "h": "Change each mass to moles of atoms, then find the smallest whole-number ratio.",
+  "w": "N: 2.80 g ÷ 14.01 g/mol = 0.200 mol. O: 6.40 g ÷ 16.00 g/mol = 0.400 mol. The ratio is 1 : 2, so the formula is <b>NO<sub>2</sub></b>.",
+  "x": [
+   "",
+   "This flips the ratio. There are twice as many moles of O as of N, so O gets the 2.",
+   "This divides the oxygen mass by 32.00 (the mass of O<sub>2</sub>). For atoms in a formula, use 16.00 g/mol for O.",
+   "This ratio (2 : 4) is not reduced. An empirical formula uses the smallest whole numbers, 1 : 2."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "A gas is 75.0% carbon and 25.0% hydrogen by mass. What is its empirical formula?",
+  "c": [
+   "CH<sub>4</sub>",
+   "C<sub>3</sub>H",
+   "CH<sub>2</sub>",
+   "CH<sub>3</sub>"
+  ],
+  "h": "Assume 100 g, so the percents become grams. Then change grams to moles.",
+  "w": "In 100 g: C = 75.0 g ÷ 12.01 = 6.24 mol; H = 25.0 g ÷ 1.008 = 24.8 mol. Divide by 6.24: C 1, H 3.97 ≈ 4, so <b>CH<sub>4</sub></b>.",
+  "x": [
+   "",
+   "This uses the mass ratio 75 : 25 = 3 : 1 as an atom ratio. Change grams to moles first.",
+   "This divides by 2.016 (the mass of H<sub>2</sub>). Use 1.008 g/mol for each H atom in a formula.",
+   "This cuts 3.97 down to 3. A value that close to 4 rounds to 4."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "A hydrocarbon has the empirical formula CH<sub>2</sub> and a molar mass of 84.16 g mol⁻¹. What is its molecular formula?",
+  "c": [
+   "C<sub>6</sub>H<sub>12</sub>",
+   "CH<sub>2</sub>",
+   "C<sub>6</sub>H<sub>2</sub>",
+   "C<sub>7</sub>H<sub>14</sub>"
+  ],
+  "h": "How many CH<sub>2</sub> units fit into the molar mass?",
+  "w": "CH<sub>2</sub> = 12.01 + 2(1.008) = 14.03 g mol⁻¹. 84.16 ÷ 14.03 = 6, so multiply every subscript by 6: <b>C<sub>6</sub>H<sub>12</sub></b>.",
+  "x": [
+   "",
+   "This is the empirical formula itself. Its mass (14.03) is much smaller than 84.16, so it must be multiplied.",
+   "This multiplies only the carbon by 6. Every subscript gets multiplied, so H<sub>2</sub> becomes H<sub>12</sub>.",
+   "This divides 84.16 by 12.01 (carbon only). Divide by the mass of the whole CH<sub>2</sub> unit, 14.03."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "A pharmacist dissolves 0.150 mol of KCl in enough water to make 250.0 mL of solution. What is the molarity?",
+  "c": [
+   "0.600 M",
+   "6.00 × 10<sup>−4</sup> M",
+   "1.67 M",
+   "37.5 M"
+  ],
+  "h": "Molarity is moles of solute per LITER of solution.",
+  "w": "250.0 mL = 0.2500 L. M = 0.150 mol ÷ 0.2500 L = <b>0.600 M</b>.",
+  "x": [
+   "",
+   "This divides by 250.0 mL without changing it to liters. Molarity needs liters.",
+   "This divides liters by moles (0.2500 ÷ 0.150). Molarity is moles ÷ liters.",
+   "This multiplies moles by volume. Molarity is moles divided by liters."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "How many moles of HCl are in 40.0 mL of 0.500 M HCl?",
+  "c": [
+   "0.0200 mol",
+   "20.0 mol",
+   "0.0800 mol",
+   "0.0125 mol"
+  ],
+  "h": "Moles = molarity × volume in liters.",
+  "w": "40.0 mL = 0.0400 L. 0.500 mol/L × 0.0400 L = <b>0.0200 mol</b>.",
+  "x": [
+   "",
+   "This uses 40.0 mL as if it were liters. Change to 0.0400 L first.",
+   "This divides the volume by the molarity (0.0400 ÷ 0.500). Multiply them instead.",
+   "This divides the molarity by the volume in mL (0.500 ÷ 40.0). Moles = M × L."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "A lab tech dilutes 25.0 mL of 2.00 M NaOH with water to a total volume of 100.0 mL. What is the new concentration?",
+  "c": [
+   "0.500 M",
+   "8.00 M",
+   "0.667 M",
+   "50.0 M"
+  ],
+  "h": "Use M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>. Adding water can only lower the concentration.",
+  "w": "M<sub>2</sub> = M<sub>1</sub>V<sub>1</sub> ÷ V<sub>2</sub> = (2.00 M)(25.0 mL) ÷ 100.0 mL = <b>0.500 M</b>.",
+  "x": [
+   "",
+   "This swaps the volumes (2.00 × 100.0 ÷ 25.0). Diluting must make the solution weaker, not stronger.",
+   "This uses 75.0 mL (the water added) as V<sub>2</sub>. V<sub>2</sub> is the total final volume, 100.0 mL.",
+   "This stops at M<sub>1</sub>V<sub>1</sub> = 50.0 and never divides by V<sub>2</sub>."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "A student wants to dilute 10.0 mL of 3.00 M sugar solution to 0.600 M. What should the final total volume be?",
+  "c": [
+   "50.0 mL",
+   "2.00 mL",
+   "18.0 mL",
+   "40.0 mL"
+  ],
+  "h": "Use M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub> and solve for V<sub>2</sub>.",
+  "w": "V<sub>2</sub> = M<sub>1</sub>V<sub>1</sub> ÷ M<sub>2</sub> = (3.00 M)(10.0 mL) ÷ 0.600 M = <b>50.0 mL</b>.",
+  "x": [
+   "",
+   "This puts the concentrations upside down (10.0 × 0.600 ÷ 3.00). A dilution must end with MORE volume than 10.0 mL.",
+   "This multiplies all three numbers. Divide M<sub>1</sub>V<sub>1</sub> by M<sub>2</sub>.",
+   "This is the volume of water to ADD, not the final total volume. Solve M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub> for V<sub>2</sub>."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "composition",
+  "q": "Milk of magnesia contains magnesium hydroxide, Mg(OH)<sub>2</sub>. What is its molar mass?",
+  "c": [
+   "58.33 g mol⁻¹",
+   "42.33 g mol⁻¹",
+   "41.32 g mol⁻¹",
+   "82.64 g mol⁻¹"
+  ],
+  "h": "The 2 outside the parentheses multiplies everything inside: both O and H.",
+  "w": "Mg(OH)<sub>2</sub> has 1 Mg, 2 O and 2 H: 24.31 + 2(16.00) + 2(1.008) = <b>58.33 g mol⁻¹</b>.",
+  "x": [
+   "",
+   "This reads the formula as MgOH<sub>2</sub>, doubling only the H. The 2 multiplies the whole OH group, so there are 2 O atoms.",
+   "This counts only one OH group. The subscript 2 means two OH groups.",
+   "This doubles the Mg too. The subscript 2 after the parentheses applies only to OH; there is one Mg."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "atoms",
+  "q": "How many protons, neutrons and electrons are in one <span class=\"nw\"><span class=\"ss pre\"><sup>37</sup><sub>17</sub></span>Cl</span><sup>−</sup> ion?",
+  "c": [
+   "17 p, 20 n, 18 e<sup>−</sup>",
+   "17 p, 20 n, 16 e<sup>−</sup>",
+   "17 p, 37 n, 18 e<sup>−</sup>",
+   "18 p, 19 n, 18 e<sup>−</sup>"
+  ],
+  "h": "The bottom number gives protons. Top − bottom gives neutrons. A 1− charge means one extra electron.",
+  "w": "Protons = 17. Neutrons = 37 − 17 = 20. A 1− ion has gained one electron: 17 + 1 = <b>18 e<sup>−</sup></b>. So <b>17 p, 20 n, 18 e<sup>−</sup></b>.",
+  "x": [
+   "",
+   "This removes an electron. A negative ion has GAINED an electron, so it has 18.",
+   "This uses the mass number 37 as the neutron count. Neutrons = 37 − 17 = 20.",
+   "This changes the number of protons. Gaining an electron never changes the protons; chlorine always has 17."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "atoms",
+  "q": "Cobalt-60, <span class=\"nw\"><span class=\"ss pre\"><sup>60</sup><sub>27</sub></span>Co</span>, is used in radiation therapy. How many neutrons are in one atom of it?",
+  "c": [
+   "33",
+   "27",
+   "60",
+   "87"
+  ],
+  "h": "The mass number counts protons plus neutrons.",
+  "w": "Neutrons = mass number − atomic number = 60 − 27 = <b>33</b>.",
+  "x": [
+   "",
+   "27 is the atomic number, which is the number of protons.",
+   "60 is the mass number: protons and neutrons together.",
+   "This adds the two numbers. Subtract the protons from the mass number instead."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "atoms",
+  "q": "Antimony has the two natural isotopes listed. What is its average atomic mass? <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\"><span class=\"nw\"><span class=\"ss pre\"><sup>121</sup><sub>51</sub></span>Sb</span></span> <span class=\"qv\">120.90 u, 57.2%</span></span> <span class=\"qd\"><span class=\"qk\"><span class=\"nw\"><span class=\"ss pre\"><sup>123</sup><sub>51</sub></span>Sb</span></span> <span class=\"qv\">122.90 u, 42.8%</span></span></span>",
+  "c": [
+   "121.8 u",
+   "120.9 u",
+   "122.0 u",
+   "1.218 × 10<sup>4</sup> u"
+  ],
+  "h": "Weight each mass by its abundance as a decimal, then add.",
+  "w": "(120.90 u)(0.572) + (122.90 u)(0.428) = 69.15 + 52.60 = <b>121.8 u</b>. It sits closer to 121 because Sb-121 is more common.",
+  "x": [
+   "",
+   "This uses only the mass of the more common isotope, Sb-121. The average must also count the 42.8% that is Sb-123, so it lies between 120.90 u and 122.90 u.",
+   "This pairs each mass with the other isotope's percent. 57.2% goes with Sb-121.",
+   "This uses the percents as whole numbers (57.2 instead of 0.572). Change each percent to a decimal first."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "atoms",
+  "q": "Which ion does aluminum form in its compounds?",
+  "c": [
+   "Al<sup>3+</sup>",
+   "Al<sup>3−</sup>",
+   "Al<sup>5−</sup>",
+   "Al<sup>2+</sup>"
+  ],
+  "h": "Aluminum is a metal in group 13. How many valence electrons does it have, and do metals gain or lose them?",
+  "w": "Aluminum has 3 valence electrons. As a metal it loses all three: <b>Al<sup>3+</sup></b>.",
+  "x": [
+   "",
+   "Losing electrons makes a POSITIVE ion. Metals like Al lose electrons.",
+   "This gains 5 electrons to fill the octet. Metals lose their few valence electrons instead.",
+   "This takes the charge from the 2 in Al<sub>2</sub>O<sub>3</sub>. That subscript balances charges; Al is 3+."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "atoms",
+  "q": "Calcium nitrate is used in fertilizer. What is its formula?",
+  "c": [
+   "Ca(NO<sub>3</sub>)<sub>2</sub>",
+   "CaNO<sub>3</sub>",
+   "Ca(NO<sub>2</sub>)<sub>2</sub>",
+   "Ca<sub>2</sub>NO<sub>3</sub>"
+  ],
+  "h": "Ca forms Ca<sup>2+</sup>. Nitrate is NO<sub>3</sub><sup>−</sup>. Balance the charges.",
+  "w": "Ca<sup>2+</sup> needs two NO<sub>3</sub><sup>−</sup> ions to balance its charge: <b>Ca(NO<sub>3</sub>)<sub>2</sub></b>.",
+  "x": [
+   "",
+   "This uses one nitrate. Ca<sup>2+</sup> needs two 1− ions to make zero charge.",
+   "NO<sub>2</sub><sup>−</sup> is nitrite. Nitrate is NO<sub>3</sub><sup>−</sup>.",
+   "This uses two calcium ions for one nitrate, giving a 3+ charge. It is one Ca<sup>2+</sup> for two NO<sub>3</sub><sup>−</sup>."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "atoms",
+  "q": "What is the name of Fe(NO<sub>3</sub>)<sub>2</sub>?",
+  "c": [
+   "iron(II) nitrate",
+   "iron(II) nitrite",
+   "iron dinitrate",
+   "iron(III) nitrate"
+  ],
+  "h": "Find the charge on iron from the two 1− nitrate ions. Iron can have more than one charge, so the name shows it.",
+  "w": "Two NO<sub>3</sub><sup>−</sup> ions give 2−, so iron is 2+. NO<sub>3</sub><sup>−</sup> is nitrate: <b>iron(II) nitrate</b>.",
+  "x": [
+   "",
+   "Nitrite is NO<sub>2</sub><sup>−</sup>. NO<sub>3</sub><sup>−</sup> is nitrate.",
+   "Prefixes like di- name molecular compounds of two nonmetals. For an ionic compound of a metal with more than one charge, give the charge in Roman numerals.",
+   "This takes the 3 in NO<sub>3</sub> as iron's charge. Two nitrate ions (1− each) make iron 2+."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "atoms",
+  "q": "What is the name of SO<sub>3</sub>, a gas that forms acid rain?",
+  "c": [
+   "sulfur trioxide",
+   "sulfite",
+   "monosulfur trioxide",
+   "trisulfur oxide"
+  ],
+  "h": "Two nonmetals: use Greek prefixes for the number of each atom.",
+  "w": "One S and three O, both nonmetals: <b>sulfur trioxide</b>. The prefix mono- is not used on the first element.",
+  "x": [
+   "",
+   "Sulfite is the ion SO<sub>3</sub><sup>2−</sup>. Neutral SO<sub>3</sub> is a molecule named with prefixes.",
+   "The first element never gets the prefix mono-.",
+   "This puts the 3 on sulfur. The formula has one S and three O."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "atoms",
+  "q": "Cola drinks contain H<sub>3</sub>PO<sub>4</sub>. What is the name of this acid?",
+  "c": [
+   "phosphoric acid",
+   "phosphorous acid",
+   "hydrophosphoric acid",
+   "phosphate acid"
+  ],
+  "h": "H<sub>3</sub>PO<sub>4</sub> contains the phosphate ion. An -ate ion becomes an -ic acid.",
+  "w": "PO<sub>4</sub><sup>3−</sup> is phosphate, and -ate changes to -ic: <b>phosphoric acid</b>.",
+  "x": [
+   "",
+   "Phosphorous acid is H<sub>3</sub>PO<sub>3</sub>, from phosphite (-ite → -ous). PO<sub>4</sub> is phosphate.",
+   "The prefix hydro- is only for acids with no oxygen, like HCl. This acid contains oxygen.",
+   "Acid names change the ending: -ate becomes -ic. The ion name itself is not kept."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "atoms",
+  "q": "Which element is an alkali metal?",
+  "c": [
+   "K",
+   "H",
+   "Ca",
+   "Mn"
+  ],
+  "h": "Alkali metals are in group 1, but not every group 1 element is a metal.",
+  "w": "Potassium is in group 1 and is a metal: <b>K</b> is an alkali metal.",
+  "x": [
+   "",
+   "H sits at the top of group 1, but it is a nonmetal, so it is not an alkali metal.",
+   "Ca is in group 2, an alkaline earth metal.",
+   "Mn is a transition metal (group 7), not in group 1."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "atoms",
+  "q": "What is the formula of the phosphate ion?",
+  "c": [
+   "PO<sub>4</sub><sup>3−</sup>",
+   "PO<sub>3</sub><sup>3−</sup>",
+   "P<sup>3−</sup>",
+   "PO<sub>4</sub><sup>2−</sup>"
+  ],
+  "h": "Phosphate is an -ate ion with four oxygens.",
+  "w": "Phosphate has one P, four O and a 3− charge: <b>PO<sub>4</sub><sup>3−</sup></b>. (PO<sub>3</sub><sup>3−</sup> is phosphite.)",
+  "x": [
+   "",
+   "PO<sub>3</sub><sup>3−</sup> is phosphite. The -ate ion has one more oxygen.",
+   "P<sup>3−</sup> is phosphide, a single atom with no oxygen.",
+   "This has the wrong charge. Phosphate is 3−, like the 3 H in H<sub>3</sub>PO<sub>4</sub>."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ }
+]
