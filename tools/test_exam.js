@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), assert = require('assert');
 const ROOT = path.join(__dirname, '..'), html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const grab = re => { const m = html.match(re); if (!m) throw new Error('not found ' + re); return m[0]; };
 const N = +(process.argv[2] || 400);
-const src = [grab(/const COURSES=\{[\s\S]*?\nconst MODES=/).replace(/\nconst MODES=$/, ''), grab(/const TOPIC_W=\{[\s\S]*?\};\n/),
+const src = [grab(/const COURSES=\{[\s\S]*?\nconst MODES=/).replace(/\nconst MODES=$/, ''), grab(/const DMIX=[^\n]*\n/), grab(/const TOPIC_W=\{[\s\S]*?\};\n/),
   grab(/function buildExam\(len\)\{[\s\S]*?\nfunction bossStart/).replace(/\nfunction bossStart$/, ''),
   grab(/const stillWeak=[^\n]*/), grab(/const mixTopics=[\s\S]*?return out\};/)].join('\n');
 const BANK = {}, BYID = {};
@@ -17,7 +17,7 @@ const state = { course: '' }; let cur = null; const R = {};
 const G = new Function('BANK', 'state', 'shuf', 'R', 'curIn', src + `
  const C=()=>COURSES[state.course];
  const examDef=(c,e)=>{const cfg=COURSES[c];if(!cfg.exams)return {id:'final',topics:cfg.topics.map(t=>t[0]).filter(t=>!(cfg.noExam||[]).includes(t))};return cfg.exams.find(x=>x.id===e)||cfg.exams[0]};
- const curExam=()=>curIn();return {COURSES,TOPIC_W,buildExam,stillWeak};`)(BANK, state, shuf, R, () => cur);
+ const curExam=()=>curIn();return {COURSES,TOPIC_W,DMIX,buildExam,stillWeak};`)(BANK, state, shuf, R, () => cur);
 let checks = 0; const ok = (c, m) => { assert(c, m); checks++; };
 
 /* 1. bank shape: 4 distinct choices, key in c[0], feedback slots line up */
@@ -60,6 +60,8 @@ for (const c of Object.keys(G.COURSES)) {
     ok(adjBad === 0, `${c}/${e}/${len}: ${adjBad} same-topic neighbors that could have been avoided`);
     ok(firstQ.size >= Math.min(5, JSON.parse(first).length), `${c}/${e}/${len}: question 1 is always from the same few topics (${[...firstQ]})`);
     for (let L = 0; L < 3; L++) { const v = dmix.map(x => x[L]); ok(Math.max(...v) - Math.min(...v) <= 2, `${c}/${e}/${len}: difficulty-${L + 1} count ranges ${Math.min(...v)}-${Math.max(...v)} (should be balanced)`); }
+    /* DMIX courses (3A, 2026-12-09): the average easy/medium/hard share is within 1.5 questions of the target */
+    const dm = G.DMIX[c]; if (dm) { const n = dmix[0].reduce((a, b) => a + b, 0); for (let L = 0; L < 3; L++) { const avg = dmix.reduce((a, x) => a + x[L], 0) / dmix.length; ok(Math.abs(avg - n * dm[L + 1]) <= 1.5, `${c}/${e}/${len}: difficulty-${L + 1} averages ${avg.toFixed(1)}, target ${(n * dm[L + 1]).toFixed(1)}`); } }
   }
 }
 /* 3. Weak Spots: one right answer after a miss is not enough */

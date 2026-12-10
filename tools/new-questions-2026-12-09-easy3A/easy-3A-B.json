@@ -1,0 +1,554 @@
+[
+ {
+  "t": "equilibrium",
+  "q": "What is the equilibrium constant expression for this reaction?",
+  "c": [
+   "K = <span class=\"frac\"><span class=\"nu\">[HI]<sup>2</sup></span><span class=\"fs\">/</span><span class=\"de\">[H<sub>2</sub>][I<sub>2</sub>]</span></span>",
+   "K = <span class=\"frac\"><span class=\"nu\">[H<sub>2</sub>][I<sub>2</sub>]</span><span class=\"fs\">/</span><span class=\"de\">[HI]<sup>2</sup></span></span>",
+   "K = <span class=\"frac\"><span class=\"nu\">2[HI]</span><span class=\"fs\">/</span><span class=\"de\">[H<sub>2</sub>][I<sub>2</sub>]</span></span>",
+   "K = <span class=\"frac\"><span class=\"nu\">[HI]<sup>2</sup></span><span class=\"fs\">/</span><span class=\"de\">[H<sub>2</sub>] + [I<sub>2</sub>]</span></span>"
+  ],
+  "h": "Products on top, reactants on the bottom. What happens to a coefficient?",
+  "w": "Products over reactants, with each coefficient as a power: <b>K = <span class=\"frac\"><span class=\"nu\">[HI]<sup>2</sup></span><span class=\"fs\">/</span><span class=\"de\">[H<sub>2</sub>][I<sub>2</sub>]</span></span></b>.",
+  "x": [
+   "",
+   "This is upside down. Products go on top, reactants on the bottom.",
+   "The coefficient 2 becomes an exponent (squared), not a number in front.",
+   "Reactant concentrations are multiplied, not added."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g)"
+   }
+  ]
+ },
+ {
+  "t": "equilibrium",
+  "q": "What is the equilibrium constant expression for this reaction?",
+  "c": [
+   "K = [NH<sub>3</sub>][HCl]",
+   "K = <span class=\"frac\"><span class=\"nu\">[NH<sub>3</sub>][HCl]</span><span class=\"fs\">/</span><span class=\"de\">[NH<sub>4</sub>Cl]</span></span>",
+   "K = <span class=\"frac\"><span class=\"nu\">[NH<sub>4</sub>Cl]</span><span class=\"fs\">/</span><span class=\"de\">[NH<sub>3</sub>][HCl]</span></span>",
+   "K = [NH<sub>3</sub>] + [HCl]"
+  ],
+  "h": "Look at the states. Which substances are left out of K?",
+  "w": "NH<sub>4</sub>Cl is a pure solid, so it is left out of K. Only the two gases appear: <b>K = [NH<sub>3</sub>][HCl]</b>.",
+  "x": [
+   "",
+   "NH<sub>4</sub>Cl is a solid. Pure solids (and pure liquids) are left out of K.",
+   "This is upside down, and the solid NH<sub>4</sub>Cl should not appear at all.",
+   "Product concentrations are multiplied, not added."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "NH<sub>4</sub>Cl(s) ⇌ NH<sub>3</sub>(g) + HCl(g)"
+   }
+  ]
+ },
+ {
+  "t": "equilibrium",
+  "q": "A reaction has K = 5 × 10<sup>9</sup>. Which statement describes the equilibrium mixture?",
+  "c": [
+   "It contains mostly products.",
+   "It contains mostly reactants.",
+   "It contains about equal amounts of reactants and products.",
+   "It reaches equilibrium very quickly."
+  ],
+  "h": "K is products over reactants. What does a huge K say about the top of the fraction?",
+  "w": "K = products over reactants. A very large K means the top is much bigger than the bottom, so the mixture is <b>mostly products</b>.",
+  "x": [
+   "",
+   "That is a small K (much less than 1). This K is huge.",
+   "About equal amounts goes with K near 1, not 5 billion.",
+   "K tells how far a reaction goes, not how fast. Speed depends on activation energy."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "equilibrium",
+  "q": "More N<sub>2</sub> is added to this mixture at equilibrium. Which way does the equilibrium shift?",
+  "c": [
+   "To the right, toward NO",
+   "To the left, toward N<sub>2</sub> and O<sub>2</sub>",
+   "No shift, because K stays the same",
+   "To the right, and K gets larger"
+  ],
+  "h": "Le Chatelier: the system works to use up what you added.",
+  "w": "Adding a reactant makes the system use some of it up, so it <b>shifts right, toward the product NO</b>. K itself does not change.",
+  "x": [
+   "",
+   "Shifting left would make even more N<sub>2</sub>. The system shifts away from what was added.",
+   "K stays the same, but the mixture is no longer at equilibrium. It shifts until it is again.",
+   "The shift is to the right, but K does not change. Only a temperature change changes K."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "N<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 NO(g)"
+   }
+  ]
+ },
+ {
+  "t": "equilibrium",
+  "q": "Some I<sub>2</sub> is removed from this mixture at equilibrium. Which way does the equilibrium shift?",
+  "c": [
+   "To the left, to make more I<sub>2</sub>",
+   "To the right, to make more HI",
+   "No shift, because only the amount of HI matters",
+   "To the right, to use up the rest of the I<sub>2</sub>"
+  ],
+  "h": "The system works to replace what was taken away.",
+  "w": "Removing a reactant makes the system replace it, so it <b>shifts left, toward H<sub>2</sub> and I<sub>2</sub></b>.",
+  "x": [
+   "",
+   "Shifting right would use up even more I<sub>2</sub>. The system replaces what was removed.",
+   "I<sub>2</sub> is in the K expression, so changing its amount does shift the equilibrium.",
+   "This is backwards. The system makes back the I<sub>2</sub> that was removed; it does not use up more."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g)"
+   }
+  ]
+ },
+ {
+  "t": "equilibrium",
+  "q": "This reaction absorbs heat. The mixture at equilibrium is heated. Which way does it shift?",
+  "c": [
+   "To the right, toward CO and H<sub>2</sub>O",
+   "To the left, toward CO<sub>2</sub> and H<sub>2</sub>",
+   "No shift; heating only speeds up both reactions",
+   "No shift, because heat is not a chemical"
+  ],
+  "h": "Treat heat like a reactant here. What happens when you add a reactant?",
+  "w": "Heat is written on the reactant side. Adding heat is like adding a reactant, so the system uses it up and <b>shifts right, toward products</b>.",
+  "x": [
+   "",
+   "Left would be the shift for cooling, or for heating an exothermic reaction. Here heat is a reactant.",
+   "Heating speeds both reactions, but it also shifts the equilibrium (and changes K). Only a catalyst gives no shift.",
+   "Heat counts in Le Chatelier's principle: treat it like a reactant or product."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "heat + CO<sub>2</sub>(g) + H<sub>2</sub>(g) ⇌ CO(g) + H<sub>2</sub>O(g)"
+   }
+  ]
+ },
+ {
+  "t": "equilibrium",
+  "q": "Which change shifts this equilibrium to the left?",
+  "c": [
+   "Adding more NH<sub>3</sub>",
+   "Adding more N<sub>2</sub>",
+   "Removing NH<sub>3</sub> as it forms",
+   "Adding a catalyst"
+  ],
+  "h": "Shifting left makes more reactants. What would the system need to use up?",
+  "w": "Adding the product NH<sub>3</sub> makes the system use some of it up, so it <b>shifts left, toward N<sub>2</sub> and H<sub>2</sub></b>.",
+  "x": [
+   "",
+   "Adding a reactant shifts the equilibrium right, toward NH<sub>3</sub>.",
+   "Removing a product shifts the equilibrium right, to make more NH<sub>3</sub>.",
+   "A catalyst speeds both reactions equally. It does not shift the equilibrium."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g)"
+   }
+  ]
+ },
+ {
+  "t": "equilibrium",
+  "q": "What is the activation energy of a reaction?",
+  "c": [
+   "The minimum energy a collision needs to form products",
+   "The energy released or absorbed by the reaction (ΔH)",
+   "The total energy stored in the products",
+   "The energy needed to keep the reaction at equilibrium"
+  ],
+  "h": "Think of the hill on an energy diagram. What must the reactants get over?",
+  "w": "Activation energy is the energy hill: <b>the minimum energy colliding particles need</b> to react. Collisions with less energy bounce off.",
+  "x": [
+   "",
+   "ΔH is the difference between reactants and products, not the height of the hill.",
+   "The energy of the products is the end of the diagram, not the hill.",
+   "Equilibrium is not kept up by added energy; it is a balance of two rates."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "equilibrium",
+  "q": "On a reaction's energy diagram, the products are lower in energy than the reactants. What does this tell you?",
+  "c": [
+   "The reaction is exothermic; it releases heat.",
+   "The reaction is endothermic; it absorbs heat.",
+   "The reaction must be fast, because it goes downhill.",
+   "The reaction has no activation energy."
+  ],
+  "h": "Where does the energy go if the products end up lower than the reactants?",
+  "w": "Products lower than reactants means energy was given off, so the reaction is <b>exothermic</b> (ΔH is negative).",
+  "x": [
+   "",
+   "Endothermic reactions end higher: the products are above the reactants.",
+   "Speed depends on the height of the hill (activation energy), not on whether the products are lower.",
+   "There is still a hill to climb first. Going downhill overall does not remove the activation energy."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "equilibrium",
+  "q": "Zinc reacts with hydrochloric acid. Which change does NOT make this reaction faster?",
+  "c": [
+   "Cooling the acid in an ice bath",
+   "Using a more concentrated acid",
+   "Grinding the zinc into a powder",
+   "Warming the acid"
+  ],
+  "h": "Three of these make more (or harder) collisions. Which one makes particles slower?",
+  "w": "<b>Cooling</b> slows the particles, so there are fewer collisions and fewer with enough energy. It makes the reaction <b>slower</b>, not faster.",
+  "x": [
+   "",
+   "More concentrated acid means more acid particles per mL, so more collisions. It speeds the reaction up.",
+   "Powder has more surface area where acid can hit the zinc. It speeds the reaction up.",
+   "Warming gives particles more energy, so more collisions get over the activation energy. It speeds the reaction up."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "equilibrium",
+  "q": "Le Chatelier's principle says that when a system at equilibrium is disturbed, it will",
+  "c": [
+   "shift in the direction that partly undoes the change",
+   "shift in the direction that makes the change bigger",
+   "stop reacting until the change is removed",
+   "always shift toward the products"
+  ],
+  "h": "The system \"pushes back\" against what you did.",
+  "w": "A disturbed equilibrium <b>shifts to partly undo the change</b>: add something and it uses some up; remove something and it makes some back.",
+  "x": [
+   "",
+   "This is backwards. The system works against the change, not with it.",
+   "Equilibrium is dynamic. Both reactions keep running; the system shifts to a new equilibrium.",
+   "The direction depends on the change. Adding a product, for example, shifts toward reactants."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "equilibrium",
+  "q": "In this lab equilibrium, FeSCN<sup>2+</sup> is deep red. More SCN<sup>−</sup> is added. What happens?",
+  "c": [
+   "It shifts right, and the red color deepens.",
+   "It shifts left, and the red color fades.",
+   "It shifts right, and the red color fades.",
+   "No shift, because ions do not affect equilibrium."
+  ],
+  "h": "SCN<sup>−</sup> is a reactant. Which way does adding a reactant push the system, and what forms?",
+  "w": "Adding a reactant <b>shifts the equilibrium right</b>, making more red FeSCN<sup>2+</sup>, so the color <b>deepens</b>.",
+  "x": [
+   "",
+   "Shifting left is for adding a product or removing a reactant. SCN<sup>−</sup> is a reactant.",
+   "Shifting right makes more of the red product, so the color gets darker, not lighter.",
+   "Aqueous ions appear in K. Changing their amount does shift the equilibrium."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "Fe<sup>3+</sup>(aq) + SCN<sup>−</sup>(aq) ⇌ FeSCN<sup>2+</sup>(aq)"
+   }
+  ]
+ },
+ {
+  "t": "acids",
+  "q": "According to the Brønsted–Lowry definition, an acid is a",
+  "c": [
+   "proton (H<sup>+</sup>) donor",
+   "proton (H<sup>+</sup>) acceptor",
+   "substance that makes OH<sup>−</sup> in water",
+   "substance that tastes sour"
+  ],
+  "h": "Brønsted–Lowry is all about who gives and who takes an H<sup>+</sup>.",
+  "w": "A Brønsted–Lowry acid <b>donates a proton (H<sup>+</sup>)</b>; a base accepts it.",
+  "x": [
+   "",
+   "A proton acceptor is a Brønsted–Lowry base.",
+   "Making OH<sup>−</sup> in water is the Arrhenius definition of a base.",
+   "A sour taste is an old property of acids, not the Brønsted–Lowry definition (and never taste lab chemicals)."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "acids",
+  "q": "Which substance is an Arrhenius base?",
+  "c": [
+   "KOH",
+   "NH<sub>3</sub>",
+   "CH<sub>3</sub>OH (methanol)",
+   "HCl"
+  ],
+  "h": "An Arrhenius base must release hydroxide ions (OH<sup>−</sup>) when it dissolves.",
+  "w": "<b>KOH</b> breaks apart in water into K<sup>+</sup> and OH<sup>−</sup>, so it is an Arrhenius base.",
+  "x": [
+   "",
+   "NH<sub>3</sub> is a Brønsted–Lowry base (it accepts H<sup>+</sup>), but it has no OH<sup>−</sup> to release, so it is not an Arrhenius base.",
+   "Methanol's OH is bonded to carbon in a molecule. It does not release OH<sup>−</sup> ions, so it is not a base.",
+   "HCl releases H<sup>+</sup> in water. It is an Arrhenius acid, not a base."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "acids",
+  "q": "What is the conjugate base of water, H<sub>2</sub>O?",
+  "c": [
+   "OH<sup>−</sup>",
+   "H<sub>3</sub>O<sup>+</sup>",
+   "O<sup>2−</sup>",
+   "H<sup>+</sup>"
+  ],
+  "h": "A conjugate base is what is left after the acid gives away ONE H<sup>+</sup>.",
+  "w": "Take one H<sup>+</sup> off H<sub>2</sub>O and you get <b>OH<sup>−</sup></b>.",
+  "x": [
+   "",
+   "H<sub>3</sub>O<sup>+</sup> is water plus an H<sup>+</sup>: that is the conjugate acid of water.",
+   "O<sup>2−</sup> would need TWO H<sup>+</sup> removed. A conjugate pair differs by just one.",
+   "H<sup>+</sup> is the proton that leaves, not the base that is left behind."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "acids",
+  "q": "Which is a conjugate acid–base pair in this reaction?",
+  "c": [
+   "NH<sub>4</sub><sup>+</sup> and NH<sub>3</sub>",
+   "NH<sub>3</sub> and H<sub>2</sub>O",
+   "NH<sub>4</sub><sup>+</sup> and OH<sup>−</sup>",
+   "H<sub>2</sub>O and NH<sub>4</sub><sup>+</sup>"
+  ],
+  "h": "A conjugate pair is the same species with and without one H<sup>+</sup>: one on each side of the arrow.",
+  "w": "NH<sub>3</sub> gains an H<sup>+</sup> to become NH<sub>4</sub><sup>+</sup>, so <b>NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub></b> is a conjugate pair (the other pair is H<sub>2</sub>O / OH<sup>−</sup>).",
+  "x": [
+   "",
+   "These are both reactants (the base and the acid). A conjugate pair has one member on each side.",
+   "These are both products. They do not differ by just one H<sup>+</sup>.",
+   "H<sub>2</sub>O and NH<sub>4</sub><sup>+</sup> differ by more than one H<sup>+</sup>. Water's partner is OH<sup>−</sup>."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12",
+  "f": [
+   {
+    "type": "eq",
+    "text": "NH<sub>3</sub>(aq) + H<sub>2</sub>O(l) ⇌ NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq)"
+   }
+  ]
+ },
+ {
+  "t": "acids",
+  "q": "Which is a strong base?",
+  "c": [
+   "Ba(OH)<sub>2</sub>",
+   "NH<sub>3</sub>",
+   "C<sub>2</sub>H<sub>5</sub>OH (ethanol)",
+   "HNO<sub>3</sub>"
+  ],
+  "h": "Check the strong bases on the green sheet: group 1 hydroxides plus Ca, Sr and Ba hydroxides.",
+  "w": "<b>Ba(OH)<sub>2</sub></b> is on the green sheet list of strong bases; it breaks apart completely into Ba<sup>2+</sup> and OH<sup>−</sup>.",
+  "x": [
+   "",
+   "NH<sub>3</sub> is a weak base. Only a small fraction of it reacts with water to make OH<sup>−</sup>.",
+   "Ethanol is an alcohol. Its OH is bonded to carbon and does not release OH<sup>−</sup>, so it is not a base.",
+   "HNO<sub>3</sub> is strong, but it is a strong acid, not a base."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "acids",
+  "q": "HCl is a strong acid. What does that mean?",
+  "c": [
+   "In water, it ionizes completely into H<sub>3</sub>O<sup>+</sup> and Cl<sup>−</sup>.",
+   "In water, most of it stays as HCl molecules.",
+   "Its solutions are always very concentrated.",
+   "It is a strong base when it is dissolved in water."
+  ],
+  "h": "\"Strong\" is about how much of the acid breaks into ions.",
+  "w": "A strong acid <b>ionizes 100%</b> in water: essentially every HCl becomes H<sub>3</sub>O<sup>+</sup> and Cl<sup>−</sup>.",
+  "x": [
+   "",
+   "Staying mostly as molecules describes a weak acid, like acetic acid.",
+   "Strong (how much ionizes) is not the same as concentrated (how much is dissolved). A dilute HCl solution is still a strong acid.",
+   "HCl donates H<sup>+</sup>; it is an acid in water, not a base."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "acids",
+  "q": "A drain cleaner has a pH of 12. How is it classified?",
+  "c": [
+   "Strongly basic",
+   "Strongly acidic",
+   "Weakly acidic",
+   "Neutral"
+  ],
+  "h": "On the pH scale, 7 is neutral. Which side is above 7?",
+  "w": "pH above 7 is basic, and 12 is far above 7, so the drain cleaner is <b>strongly basic</b>.",
+  "x": [
+   "",
+   "A bigger pH number means LESS acidic. Strong acids have low pH values, like 1 or 2.",
+   "Acids have pH below 7. A pH of 12 is on the basic side.",
+   "Neutral is pH 7. A pH of 12 is far from neutral."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "acids",
+  "q": "A solution has [H<sub>3</sub>O<sup>+</sup>] = 1 × 10<sup>−9</sup> M. What is its pH, and is it acidic or basic?",
+  "c": [
+   "pH 9, basic",
+   "pH 9, acidic",
+   "pH 5, basic",
+   "pH −9, acidic"
+  ],
+  "h": "pH = −log[H<sub>3</sub>O<sup>+</sup>]. For an exact power of 10, the pH is the exponent with its sign flipped.",
+  "w": "pH = −log(1 × 10<sup>−9</sup>) = <b>9</b>. A pH above 7 is <b>basic</b>.",
+  "x": [
+   "",
+   "The pH 9 is right, but a pH above 7 is basic, not acidic.",
+   "5 is 14 − 9. That would be the pH if 1 × 10<sup>−9</sup> M were [OH<sup>−</sup>], not [H<sub>3</sub>O<sup>+</sup>].",
+   "The minus sign in pH = −log cancels the negative exponent, so pH is +9, not −9."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "acids",
+  "q": "At 25 °C, a solution has [H<sub>3</sub>O<sup>+</sup>] = 1 × 10<sup>−4</sup> M. What is [OH<sup>−</sup>]?",
+  "c": [
+   "1 × 10<sup>−10</sup> M",
+   "1 × 10<sup>−4</sup> M",
+   "1 × 10<sup>−18</sup> M",
+   "1 × 10<sup>10</sup> M"
+  ],
+  "h": "Use K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 1.0 × 10<sup>−14</sup>.",
+  "w": "[OH<sup>−</sup>] = (1.0 × 10<sup>−14</sup>) ÷ (1 × 10<sup>−4</sup>) = <b>1 × 10<sup>−10</sup> M</b>.",
+  "x": [
+   "",
+   "Equal [H<sub>3</sub>O<sup>+</sup>] and [OH<sup>−</sup>] only happens in neutral water (1 × 10<sup>−7</sup> M each).",
+   "This multiplies 10<sup>−14</sup> by 10<sup>−4</sup>. Divide instead: subtract the exponents.",
+   "The sign of the exponent was dropped. A concentration this huge is impossible; it must be 10<sup>−10</sup>."
+  ],
+  "k": 1,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "acids",
+  "q": "Hydrochloric acid is neutralized by potassium hydroxide. What are the products?",
+  "c": [
+   "KCl(aq) and H<sub>2</sub>O(l)",
+   "KCl(aq) and H<sub>2</sub>(g)",
+   "KH(aq) and HClO(aq)",
+   "H<sub>2</sub>O(l) only"
+  ],
+  "h": "Acid + base → a salt + water.",
+  "w": "The H<sup>+</sup> from HCl and the OH<sup>−</sup> from KOH make water, and the K<sup>+</sup> and Cl<sup>−</sup> form the salt: <b>KCl + H<sub>2</sub>O</b>.",
+  "x": [
+   "",
+   "H<sub>2</sub> gas forms when an acid reacts with a metal, not with a hydroxide base.",
+   "The ions were swapped wrongly. K<sup>+</sup> pairs with Cl<sup>−</sup>, and H<sup>+</sup> pairs with OH<sup>−</sup>.",
+   "Water forms, but the salt KCl also forms. Its ions stay in the solution."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "acids",
+  "q": "Which pair acts as the main buffer in human blood?",
+  "c": [
+   "H<sub>2</sub>CO<sub>3</sub> and HCO<sub>3</sub><sup>−</sup>",
+   "HCl and NaCl",
+   "NaOH and H<sub>2</sub>O",
+   "O<sub>2</sub> and CO<sub>2</sub>"
+  ],
+  "h": "A buffer is a weak acid together with its conjugate base.",
+  "w": "Blood is buffered by carbonic acid (a weak acid) and bicarbonate (its conjugate base): <b>H<sub>2</sub>CO<sub>3</sub> / HCO<sub>3</sub><sup>−</sup></b>.",
+  "x": [
+   "",
+   "HCl is a strong acid. A strong acid and its salt cannot buffer, because Cl<sup>−</sup> does not take back H<sup>+</sup>.",
+   "NaOH is a strong base and water is not its conjugate acid, so they do not form a buffer.",
+   "Blood carries O<sub>2</sub> and CO<sub>2</sub>, but these two gases are not a conjugate acid–base pair."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ },
+ {
+  "t": "acids",
+  "q": "Normal blood pH is about 7.4. How is blood described?",
+  "c": [
+   "Slightly basic",
+   "Slightly acidic",
+   "Exactly neutral",
+   "Strongly basic"
+  ],
+  "h": "Compare 7.4 to 7, and notice how far it is from 7.",
+  "w": "7.4 is a little above 7, so blood is <b>slightly basic</b>.",
+  "x": [
+   "",
+   "Acidic means pH below 7. Blood at 7.4 is above 7.",
+   "Neutral is exactly 7.0. Blood at 7.4 is a little above that.",
+   "Strongly basic would be far above 7, like 12 or 13. 7.4 is just above 7."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "easy-2026-12"
+ }
+]
