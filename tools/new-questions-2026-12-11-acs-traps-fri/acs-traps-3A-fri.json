@@ -1,0 +1,300 @@
+[
+ {
+  "t": "atoms",
+  "q": "Which two ions have the same total number of electrons?",
+  "c": [
+   "Na<sup>+</sup> and O<sup>2−</sup>",
+   "Na<sup>+</sup> and K<sup>+</sup>",
+   "O<sup>2−</sup> and S<sup>2−</sup>",
+   "K<sup>+</sup> and F<sup>−</sup>"
+  ],
+  "h": "Do not compare the charges. Start from each atomic number, then take away electrons for a + charge or add them for a − charge.",
+  "w": "Na<sup>+</sup>: 11 − 1 = 10 electrons. O<sup>2−</sup>: 8 + 2 = 10 electrons. <b>Na<sup>+</sup> and O<sup>2−</sup></b> both have 10, the same as neon.",
+  "x": [
+   "",
+   "Same charge does not mean same number of electrons. Na⁺ has 10 and K⁺ has 18.",
+   "Same charge does not mean same number of electrons. O²⁻ has 10 and S²⁻ has 18.",
+   "Both match a noble gas, but not the same one. K⁺ has 18 (like argon) and F⁻ has 10 (like neon)."
+  ],
+  "k": 0,
+  "d": 2,
+  "src": "acs-traps",
+  "g": "same-electrons"
+ },
+ {
+  "t": "atoms",
+  "q": "Which ion has the same number of electrons as Al<sup>3+</sup>?",
+  "c": [
+   "N<sup>3−</sup>",
+   "Fe<sup>3+</sup>",
+   "P<sup>3−</sup>",
+   "Ca<sup>2+</sup>"
+  ],
+  "h": "Al has atomic number 13. How many electrons are left after it loses 3? Then count the electrons in each choice.",
+  "w": "Al<sup>3+</sup>: 13 − 3 = 10 electrons. <b>N<sup>3−</sup></b>: 7 + 3 = 10 electrons. A positive ion and a negative ion can have the same number of electrons.",
+  "x": [
+   "",
+   "Same 3+ charge, but Fe³⁺ has 26 − 3 = 23 electrons. The charge only tells you how many were lost.",
+   "P³⁻ has 15 + 3 = 18 electrons, like argon. Al³⁺ has 10, like neon.",
+   "Ca²⁺ has 20 − 2 = 18 electrons, like argon. Al³⁺ has 10, like neon."
+  ],
+  "k": 0,
+  "d": 2,
+  "src": "acs-traps",
+  "g": "same-electrons"
+ },
+ {
+  "t": "acids",
+  "q": "A window cleaner has [OH<sup>−</sup>] = 4.0 × 10<sup>−5</sup> M at 25 °C. What is its pH?",
+  "c": [
+   "9.60",
+   "4.40",
+   "8.60",
+   "9.40"
+  ],
+  "h": "You are given OH<sup>−</sup>, so −log gives you pOH first. There is one more step to get pH.",
+  "w": "pOH = −log(4.0 × 10<sup>−5</sup>) = 4.40. Then pH = 14.00 − 4.40 = <b>9.60</b>. Quick check: a cleaner with extra OH<sup>−</sup> should be basic, so the pH must be above 7.",
+  "x": [
+   "",
+   "4.40 is the pOH. You are one step short: pH = 14.00 − pOH.",
+   "This uses pOH = 5.40. The 4.0 in front makes the pOH less than 5, not more than 5.",
+   "This uses pOH = 4.60. The log of 4.0 is 0.60, so subtract 0.60 from 5 to get pOH."
+  ],
+  "k": 1,
+  "d": 2,
+  "src": "acs-traps",
+  "g": "ph-from-oh"
+ },
+ {
+  "t": "acids",
+  "q": "A urine sample has [OH<sup>−</sup>] = 2.5 × 10<sup>−8</sup> M at 25 °C. Which choice gives its pH and describes it correctly?",
+  "c": [
+   "pH 6.40, acidic",
+   "pH 7.60, basic",
+   "pH 6.40, basic",
+   "pH 7.60, acidic"
+  ],
+  "h": "−log[OH<sup>−</sup>] gives pOH, not pH. Find the pH before you decide if it is acidic or basic.",
+  "w": "pOH = −log(2.5 × 10<sup>−8</sup>) = 7.60. Then pH = 14.00 − 7.60 = <b>6.40</b>. The pH is below 7, so the sample is <b>acidic</b>.",
+  "x": [
+   "",
+   "7.60 is the pOH. Stopping there makes an acidic sample look basic.",
+   "Compare this pH to 7. Which side of 7 is basic?",
+   "7.60 is the pOH, and a pH of 7.60 would be basic, not acidic."
+  ],
+  "k": 1,
+  "d": 2,
+  "src": "acs-traps",
+  "g": "ph-from-oh"
+ },
+ {
+  "t": "equilibrium",
+  "q": "This reaction has K = 8.5 × 10<sup>4</sup>. <span class=\"qeq\">A(aq) ⇌ B(aq)</span>How do the amounts of A and B compare at equilibrium?",
+  "c": [
+   "There is much more B than A",
+   "There are equal amounts, because it is at equilibrium",
+   "There is much more A than B",
+   "There is only B, with no A left"
+  ],
+  "h": "At equilibrium the <i>rates</i> are equal. The amounts depend on K, and K = [B] / [A].",
+  "w": "K = <span class=\"frac\"><span class=\"nu\">[B]</span><span class=\"fs\">/</span><span class=\"de\">[A]</span></span> = 85,000, so [B] is 85,000 times as big as [A]: <b>much more B than A</b>. Large K means mostly products.",
+  "x": [
+   "",
+   "At equilibrium the forward and reverse RATES are equal. For this reaction, the amounts are equal only when K = 1.",
+   "That would be a very small K (much less than 1). Is this K large or small?",
+   "Equilibrium always has some of everything. There is very little A left, but it is not zero."
+  ],
+  "k": 0,
+  "d": 2,
+  "src": "acs-traps"
+ },
+ {
+  "t": "stoich",
+  "q": "5.00 mol N<sub>2</sub> reacts with excess H<sub>2</sub>, and 7.00 mol NH<sub>3</sub> is collected. <span class=\"qeq\">N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) &rarr; 2 NH<sub>3</sub>(g)</span>What is the percent yield?",
+  "c": [
+   "70.0%",
+   "140.%",
+   "71.4%",
+   "35.0%"
+  ],
+  "h": "Find the theoretical yield first. How many moles of NH<sub>3</sub> could 5.00 mol N<sub>2</sub> make?",
+  "w": "Theoretical yield: 5.00 mol N<sub>2</sub> × (2 mol NH<sub>3</sub> / 1 mol N<sub>2</sub>) = 10.0 mol NH<sub>3</sub>. Percent yield = <span class=\"frac\"><span class=\"nu\">7.00 mol</span><span class=\"fs\">/</span><span class=\"de\">10.0 mol</span></span> × 100 = <b>70.0%</b>.",
+  "x": [
+   "",
+   "This compares NH₃ to N₂ and skips the 2:1 mole ratio. A percent yield over 100% is your warning sign to go back and check.",
+   "This is 5.00 ÷ 7.00, which is flipped and skips the mole ratio. Use actual NH₃ ÷ theoretical NH₃.",
+   "This uses 20.0 mol as the theoretical yield, so the 2:1 mole ratio was used twice. Use it once."
+  ],
+  "k": 1,
+  "d": 2,
+  "src": "acs-traps"
+ },
+ {
+  "t": "nuclear",
+  "q": "A dental assistant takes X-rays of patients all day. Which choice protects the assistant the best from the X-rays?",
+  "c": [
+   "Standing behind a lead-lined wall",
+   "Wearing nitrile gloves and a lab coat",
+   "Wearing a mask and a plastic face shield",
+   "Opening a window for better airflow"
+  ],
+  "h": "X-rays go right through skin, cloth and plastic. What kind of material can stop them?",
+  "w": "X-rays are high-energy and pass through light materials. A thick, dense material such as <b>lead</b> absorbs them, and standing farther away helps too.",
+  "x": [
+   "",
+   "Gloves and a lab coat protect you from chemicals and germs. X-rays pass right through them.",
+   "A mask and face shield stop droplets and splashes. X-rays pass right through thin plastic.",
+   "Airflow helps with fumes. X-rays are energy, not a gas, so fresh air does nothing to them."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "acs-traps"
+ },
+ {
+  "t": "energy",
+  "q": "Which statement describes this reaction? <span class=\"qeq\">2 HgO(s) + energy &rarr; 2 Hg(l) + O<sub>2</sub>(g)</span>",
+  "c": [
+   "Endothermic, because energy is absorbed",
+   "Exothermic, because energy is released",
+   "Exothermic, because energy is written in the equation",
+   "Endothermic, because the products have less energy than the reactants"
+  ],
+  "h": "Which side of the arrow is the energy on? Is it going in or coming out?",
+  "w": "Energy is on the reactant side, so it goes in. The reaction absorbs energy, which makes it <b>endothermic</b> (ΔH is positive).",
+  "x": [
+   "",
+   "If energy were released, it would be written on the product side, after the arrow.",
+   "Both types can have energy written in the equation. What matters is which side of the arrow it is on.",
+   "Check the reason. If a reaction takes energy in, do the products end up with more energy or less?"
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "acs-traps"
+ },
+ {
+  "t": "naming",
+  "q": "What is the formula of the compound that forms when magnesium and sulfur combine?",
+  "c": [
+   "MgS",
+   "MgS<sub>2</sub>",
+   "Mg<sub>2</sub>S",
+   "Mg<sub>2</sub>S<sub>2</sub>"
+  ],
+  "h": "Find the charge of each ion from its group. What is the smallest number of each ion that makes the charges add up to zero?",
+  "w": "Mg (group 2) forms Mg<sup>2+</sup> and S (group 16) forms S<sup>2−</sup>. One of each gives (2+) + (2−) = 0, so the formula is <b>MgS</b>.",
+  "x": [
+   "",
+   "Two S²⁻ ions would give 4−, but one Mg²⁺ is only 2+. The charges do not cancel.",
+   "Two Mg²⁺ ions would give 4+, but one S²⁻ is only 2−. The charges do not cancel.",
+   "The charges cancel, but ionic formulas use the lowest whole-number ratio. Can 2:2 be reduced?"
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "acs-traps"
+ },
+ {
+  "t": "gases",
+  "q": "A 5.00 L tank of helium has a pressure of 2.40 atm at 27.0 °C. How many moles of helium are in the tank?",
+  "c": [
+   "0.487 mol",
+   "2.05 mol",
+   "5.42 mol",
+   "0.00481 mol"
+  ],
+  "h": "Start with PV = nRT and divide both sides by RT to get n alone. Use R = 0.08206 L atm mol⁻¹ K⁻¹ and T in kelvins.",
+  "w": "T = 27.0 + 273.15 = 300.15 K. n = <span class=\"frac\"><span class=\"nu\">PV</span><span class=\"fs\">/</span><span class=\"de\">RT</span></span> = (2.40 atm)(5.00 L) / (0.08206 × 300.15 K) = <b>0.487 mol</b>.",
+  "x": [
+   "",
+   "This is RT ÷ PV, which is upside down. To get n alone, divide PV by RT.",
+   "This uses 27.0 °C. Gas laws need kelvins: 27.0 + 273.15 = 300.15 K.",
+   "This uses R = 8.314. With atm and L, use R = 0.08206."
+  ],
+  "k": 1,
+  "d": 2,
+  "src": "acs-traps"
+ },
+ {
+  "t": "solutions",
+  "q": "A student needs to make 250. mL of 0.500 M NaCl from a 5.00 M stock solution. The student calculates that 2,500 mL of stock is needed. What went wrong?",
+  "c": [
+   "The ratio is flipped. Only 25.0 mL of stock is needed.",
+   "Nothing. A stronger stock needs a larger volume.",
+   "The student stopped too early. 125 mL of stock is needed.",
+   "The student forgot to subtract. 2,250 mL of stock is needed."
+  ],
+  "h": "Can you pour 2,500 mL of stock into a 250. mL solution? The stock is 10 times stronger than what you need.",
+  "w": "V<sub>1</sub> = <span class=\"frac\"><span class=\"nu\">M<sub>2</sub>V<sub>2</sub></span><span class=\"fs\">/</span><span class=\"de\">M<sub>1</sub></span></span> = (0.500 M)(250. mL) / (5.00 M) = <b>25.0 mL</b>. When you dilute, the stock volume is always smaller than the final volume, because you add water to it.",
+  "x": [
+   "",
+   "It is the other way around. The stronger the stock, the LESS of it you need.",
+   "125 is only M₂V₂ = 0.500 × 250. You still need to divide by the stock concentration, 5.00 M.",
+   "Subtracting tells you how much water to add, and only after you have the right stock volume. The stock can never be more than the final 250. mL."
+  ],
+  "k": 1,
+  "d": 2,
+  "src": "acs-traps"
+ },
+ {
+  "t": "stoich",
+  "q": "How many grams of NaCl form when 7.09 g of Cl<sub>2</sub> reacts completely with sodium? (Cl<sub>2</sub> = 70.90 g/mol, NaCl = 58.44 g/mol) <span class=\"qeq\">2 Na(s) + Cl<sub>2</sub>(g) &rarr; 2 NaCl(s)</span>",
+  "c": [
+   "11.7 g",
+   "5.84 g",
+   "2.92 g",
+   "14.2 g"
+  ],
+  "h": "Grams to moles, mole ratio, moles to grams. What are the coefficients of Cl<sub>2</sub> and NaCl?",
+  "w": "7.09 g Cl<sub>2</sub> × (1 mol / 70.90 g) = 0.100 mol Cl<sub>2</sub>. Then × (2 mol NaCl / 1 mol Cl<sub>2</sub>) = 0.200 mol NaCl. Then × 58.44 g/mol = <b>11.7 g</b> NaCl.",
+  "x": [
+   "",
+   "This skips the mole ratio. Each mole of Cl₂ makes 2 moles of NaCl.",
+   "This flips the mole ratio (1/2 in place of 2/1). There should be more moles of NaCl than Cl₂.",
+   "This doubles the grams of Cl₂. The coefficients compare moles, not grams."
+  ],
+  "k": 1,
+  "d": 2,
+  "src": "acs-traps"
+ },
+ {
+  "t": "equilibrium",
+  "q": "An antacid tablet fizzes when it reacts in water. Which setup makes it react the fastest?",
+  "c": [
+   "A crushed tablet in warm water",
+   "A whole tablet in warm water",
+   "A crushed tablet in cold water",
+   "A whole tablet in cold water, in a room with higher air pressure"
+  ],
+  "h": "Faster reactions need more collisions with enough energy. Which two changes help with that here?",
+  "w": "Warm water makes particles move faster and collide with more energy, and crushing gives more surface area for collisions. <b>Crushed and warm</b> has both.",
+  "x": [
+   "",
+   "Warm water helps, but a whole tablet has less surface area than a crushed one.",
+   "Crushing helps, but cold particles move slower and collide with less energy.",
+   "Pressure speeds up reactions when the REACTANTS are gases. Here they are a solid and a liquid."
+  ],
+  "k": 0,
+  "d": 2,
+  "src": "acs-traps"
+ },
+ {
+  "t": "acids",
+  "q": "What is the conjugate base in this reaction? <span class=\"qeq\">HCOOH + NH<sub>3</sub> ⇌ HCOO<sup>−</sup> + NH<sub>4</sub><sup>+</sup></span>",
+  "c": [
+   "HCOO<sup>−</sup>",
+   "HCOOH",
+   "NH<sub>3</sub>",
+   "NH<sub>4</sub><sup>+</sup>"
+  ],
+  "h": "Find the acid first (it gives away H<sup>+</sup>). The conjugate base is what is left of it on the other side of the arrow.",
+  "w": "HCOOH gives an H<sup>+</sup> to NH<sub>3</sub>, so HCOOH is the acid. What is left, <b>HCOO<sup>−</sup></b>, is its conjugate base.",
+  "x": [
+   "",
+   "HCOOH is the acid. Its conjugate base is what it becomes after it loses H⁺.",
+   "NH₃ is the base that accepts the H⁺. The conjugate base is what is left of the ACID.",
+   "NH₄⁺ is the conjugate ACID. It formed when NH₃ gained an H⁺."
+  ],
+  "k": 0,
+  "d": 1,
+  "src": "acs-traps"
+ }
+]

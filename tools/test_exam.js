@@ -60,9 +60,26 @@ for (const c of Object.keys(G.COURSES)) {
     ok(adjBad === 0, `${c}/${e}/${len}: ${adjBad} same-topic neighbors that could have been avoided`);
     ok(firstQ.size >= Math.min(5, JSON.parse(first).length), `${c}/${e}/${len}: question 1 is always from the same few topics (${[...firstQ]})`);
     for (let L = 0; L < 3; L++) { const v = dmix.map(x => x[L]); ok(Math.max(...v) - Math.min(...v) <= 2, `${c}/${e}/${len}: difficulty-${L + 1} count ranges ${Math.min(...v)}-${Math.max(...v)} (should be balanced)`); }
-    /* DMIX courses (3A, 2026-12-09): the average easy/medium/hard share is within 1.5 questions of the target */
+    /* DMIX courses (3A and 1A, 2026-12-09): the average easy/medium/hard share is within 1.5 questions of the target */
     const dm = G.DMIX[c]; if (dm) { const n = dmix[0].reduce((a, b) => a + b, 0); for (let L = 0; L < 3; L++) { const avg = dmix.reduce((a, x) => a + x[L], 0) / dmix.length; ok(Math.abs(avg - n * dm[L + 1]) <= 1.5, `${c}/${e}/${len}: difficulty-${L + 1} averages ${avg.toFixed(1)}, target ${(n * dm[L + 1]).toFixed(1)}`); } }
   }
+}
+/* 3b. Weak Spots deck (draw with mix, 2026-12-09): random order, no repeat within a cycle, ids that leave and come back are asked */
+{
+  const dsrc = grab(/function newFirst\(L\)[^\n]*\n/) + grab(/function draw\(pool,key,mix\)[\s\S]*?return BYID\[id\]\}/);
+  const mk = () => { const st = { deck: {}, lastId: null }, B = {}; const rnd = n => Math.floor(Math.random() * n);
+    const f = new Function('state', 'R', 'BYID', 'rnd', 'shuf', dsrc + '\nreturn draw;')(st, {}, B, rnd, shuf); return { st, B, draw: f }; };
+  const orders = new Set();
+  for (let run = 0; run < 300; run++) {
+    const { st, B, draw } = mk(); const pool = []; for (let i = 0; i < 10; i++) { const q = { id: 'q' + i }; B[q.id] = q; pool.push(q); }
+    const seen = []; let cur = pool.slice();
+    for (let i = 0; i < 10; i++) { const q = draw(cur, 'k', 1); seen.push(q.id); st.lastId = q.id;
+      if (i === 1) { const gone = new Set(cur.filter(x => !seen.includes(x.id)).slice(0, 3).map(x => x.id)); cur = cur.filter(x => !gone.has(x.id)); cur._gone = gone; }
+      if (i === 3) cur = pool.slice(); /* the 3 dropped ids come back */ }
+    ok(new Set(seen).size === 10, 'weak deck: repeat inside a cycle or a returning id was skipped: ' + seen.join(' '));
+    orders.add(seen.join(' '));
+  }
+  ok(orders.size > 250, 'weak deck order is not random enough (' + orders.size + ' distinct of 300)');
 }
 /* 3. Weak Spots: one right answer after a miss is not enough */
 ok(G.stillWeak({ last: 0, r: 0, w: 1, fx: 0 }), 'missed is weak');
