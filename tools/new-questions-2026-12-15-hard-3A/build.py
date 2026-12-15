@@ -1,0 +1,103 @@
+"""12 original hard (difficulty 3) CHEM 3A questions: 6 unit conversions / density (measure) and 6 atoms, isotopes and ions (atoms).
+Written 2026-12-15 because the question bank had no "final exam level" items for those two exam sections.
+Drafts were shown to Dr. Dan (Mole-ky Way/HARD-QUESTIONS-DRAFT-2026-12-15.md). Three drafts were reworked so they do not repeat
+questions already in the bank: boron -> rubidium, magnesium -> silicon, gold foil -> chlorine isotope reasoning.
+Writes hard-3A.json next to this file; c[0] is always the key. k = calculator needed (1) or not (0)."""
+import json, os
+
+def q(t, s, c, h, w, x, k):
+    return dict(t=t, q=s, c=c, h=h, w=w, x=[''] + x, k=k, d=3)
+def F(a, b): return '<span class="frac"><span class="nu">' + a + '</span><span class="fs">/</span><span class="de">' + b + '</span></span>'
+def S(a, el, ch=''): return '<sup>' + str(a) + '</sup>' + el + ('<sup>' + ch + '</sup>' if ch else '')
+X = ' × '
+
+L = [
+# ---- measurement: conversions and density ----
+q('measure', 'A drug is ordered at 0.0250 g per kg of body mass. The patient weighs 154 lb, and the pharmacy stocks the drug as 125 mg per 5.00 mL. What volume should be given? (1 kg = 2.205 lb)',
+  ['69.8 mL', '14.0 mL', '0.0698 mL', '340. mL'],
+  'Chain the steps: lb → kg → g of drug → mg of drug → mL. Write the units on every factor so you can see them cancel.',
+  '154 lb' + X + F('1 kg', '2.205 lb') + ' = 69.84 kg. 69.84 kg' + X + F('0.0250 g', '1 kg') + ' = 1.746 g = 1746 mg. 1746 mg' + X + F('5.00 mL', '125 mg') + ' = <b>69.8 mL</b>.',
+  ['This treats the stock as 125 mg in 1 mL. The label says 125 mg in every 5.00 mL.',
+   'The dose came out in grams, but the stock is labeled in milligrams. One unit change is missing.',
+   'This multiplies by 2.205 to change lb to kg. A kilogram is bigger than a pound, so the number of kg must be smaller.'], 1),
+q('measure', 'A small gold bar measures 2.50 cm × 1.20 in × 10.0 mm. The density of gold is 19.3 g/cm<sup>3</sup>. What is the mass of the bar? (1 in = 2.54 cm)',
+  ['147 g', '57.9 g', '1470 g', '0.395 g'],
+  'All three sides must be in cm before you multiply them. Then use mass = density × volume.',
+  '1.20 in = 3.048 cm and 10.0 mm = 1.00 cm. Volume = 2.50 cm × 3.048 cm × 1.00 cm = 7.62 cm<sup>3</sup>. Mass = 7.62 cm<sup>3</sup>' + X + F('19.3 g', '1 cm<sup>3</sup>') + ' = <b>147 g</b>.',
+  ['This uses 1.20 as if it were already in cm. That side is in inches.',
+   'This uses 10.0 as if it were in cm. That side is in millimeters.',
+   'This divides the volume by the density. Check the units: cm³ ÷ (g/cm³) does not give grams.'], 1),
+q('measure', 'One liter of paint covers 8.5 m<sup>2</sup>. How many liters are needed to cover a wall with an area of 2.40 × 10<sup>5</sup> cm<sup>2</sup>?',
+  ['2.8 L', '280 L', '2.0 × 10<sup>2</sup> L', '0.35 L'],
+  'The area unit is squared, so the cm-to-m factor has to be used twice (or squared).',
+  '2.40 × 10<sup>5</sup> cm<sup>2</sup>' + X + F('1 m', '100 cm') + X + F('1 m', '100 cm') + ' = 24.0 m<sup>2</sup>. 24.0 m<sup>2</sup>' + X + F('1 L', '8.5 m<sup>2</sup>') + ' = <b>2.8 L</b>.',
+  ['This divides by 100 only once. For cm² to m², the factor is used twice.',
+   'This multiplies the area by 8.5. Check the units: m² × m²/L does not give liters.',
+   'This is 8.5 ÷ 24.0, which is upside down. Liters must end up on top.'], 1),
+q('measure', 'A car travels at 65 mi/h. What is its speed in m/s? (1 mi = 1.609 km)',
+  ['29 m/s', '1.0 × 10<sup>5</sup> m/s', '1.7 × 10<sup>3</sup> m/s', '1.5 × 10<sup>2</sup> m/s'],
+  'Two units change: miles to meters on top, and hours to seconds on the bottom.',
+  F('65 mi', '1 h') + X + F('1609 m', '1 mi') + X + F('1 h', '3600 s') + ' = <b>29 m/s</b>.',
+  ['The miles were changed to meters, but the hours were never changed to seconds.',
+   'The time was changed only from hours to minutes. There is one more step to reach seconds.',
+   'Both factors are upside down here. Check that mi and h cancel.'], 1),
+q('measure', 'A metal sample has a mass of 0.0452 kg. It raises the water level in a graduated cylinder from 20.5 mL to 26.3 mL. What is the density of the metal, with the correct number of significant figures?',
+  ['7.8 g/cm<sup>3</sup>', '7.79 g/cm<sup>3</sup>', '1.7 g/cm<sup>3</sup>', '0.0078 g/cm<sup>3</sup>'],
+  'The volume of the metal is the change in the water level. Do that subtraction first and look at how many significant figures it has.',
+  'Mass = 45.2 g. Volume = 26.3 mL − 20.5 mL = 5.8 mL (two significant figures). Density = ' + F('45.2 g', '5.8 mL') + ' = <b>7.8 g/cm<sup>3</sup></b>.',
+  ['The math is right, but the subtraction leaves only two significant figures in the volume.',
+   'This divides by the final water level. The metal takes up only the change in level.',
+   'The mass was left in kilograms. The answer is asked for in g/cm³.'], 1),
+q('measure', 'A red blood cell is 7.5 µm across. How many red blood cells would fit side by side across 1.00 cm?',
+  ['1.3 × 10<sup>3</sup>', '1.3 × 10<sup>5</sup>', '13', '7.5 × 10<sup>−4</sup>'],
+  'Put both lengths in the same unit first. 1 µm = 10<sup>−6</sup> m and 1 cm = 10<sup>−2</sup> m.',
+  '1.00 cm = 1.00 × 10<sup>4</sup> µm. ' + F('1.00 × 10<sup>4</sup> µm', '7.5 µm') + ' = <b>1.3 × 10<sup>3</sup></b> cells.',
+  ['This uses 10⁶ µm, which is the number of micrometers in a meter, not in a centimeter.',
+   'This uses 100 µm in 1 cm. The step from centi (10⁻²) to micro (10⁻⁶) is bigger than that.',
+   'This is the width of one cell in cm. The question asks for a count of cells.'], 1),
+# ---- atoms, isotopes and ions ----
+q('atoms', 'Rubidium has two natural isotopes, with masses 84.912 amu and 86.909 amu. Its average atomic mass is 85.468 amu. What percent of rubidium atoms are the <b>lighter</b> isotope?',
+  ['72.2%', '27.8%', '50.0%', '97.7%'],
+  'Let x be the fraction that is the lighter isotope. Then the heavier one is 1 − x, and the weighted average must equal 85.468.',
+  '84.912x + 86.909(1 − x) = 85.468, so 1.997x = 1.441 and x = 0.722. <b>72.2%</b> is the lighter isotope. Check: the average is closer to 84.912, so the lighter isotope must be the more common one.',
+  ['This is the percent of the heavier isotope. Which mass is the average closer to?',
+   'Equal amounts would give an average halfway between the two masses, 85.91 amu.',
+   'This is one mass divided by the other. Abundance comes from the weighted average.'], 1),
+q('atoms', 'An ion has 18 electrons, 20 neutrons and a 2− charge. Which symbol is correct?',
+  [S(36, 'S', '2−'), S(40, 'Ca', '2+'), S(38, 'Ar'), S(34, 'S', '2−')],
+  'A 2− charge means two more electrons than protons. Find the protons first, then the mass number.',
+  '2− charge: protons = 18 − 2 = 16, which is sulfur. Mass number = 16 + 20 = 36. The ion is <b>' + S(36, 'S', '2−') + '</b>.',
+  ['This ion does have 18 electrons and 20 neutrons, but look at the sign of its charge.',
+   'This sets the number of protons equal to the number of electrons. That is true only for a neutral atom.',
+   'The mass number counts protons and neutrons. Electrons are not part of it.'], 0),
+q('atoms', 'Which atom has the same number of neutrons as ' + S(39, 'K') + '? (Atomic numbers: Ar 18, K 19, Ca 20)',
+  [S(40, 'Ca'), S(40, 'Ar'), S(41, 'K'), S(39, 'Ca')],
+  'Neutrons = mass number − atomic number. Find that for potassium-39, then for each choice.',
+  S(39, 'K') + ': 39 − 19 = 20 neutrons. <b>' + S(40, 'Ca') + '</b>: 40 − 20 = 20 neutrons.',
+  ['40 − 18 = 22 neutrons.',
+   'Same element, so the same number of protons. The neutrons are 41 − 19 = 22.',
+   'Same mass number is not the same number of neutrons. 39 − 20 = 19.'], 0),
+q('atoms', 'Chlorine has two natural isotopes, ' + S(35, 'Cl') + ' and ' + S(37, 'Cl') + '. Its average atomic mass is 35.45 amu. Which statement is correct?',
+  ['About three of every four chlorine atoms are ' + S(35, 'Cl') + '.', 'Most chlorine atoms have a mass of 35.45 amu.', 'The two isotopes are about equally common.', 'About three of every four chlorine atoms are ' + S(37, 'Cl') + '.'],
+  'The average sits closer to the mass of the more common isotope. How far is 35.45 from 35, compared with the whole gap from 35 to 37?',
+  '35.45 is about one quarter of the way from 35 to 37. So about one quarter of the atoms are ' + S(37, 'Cl') + ' and <b>about three quarters are ' + S(35, 'Cl') + '</b>.',
+  ['No single atom has the average mass. Each atom is one isotope or the other.',
+   'Equal amounts would give an average halfway between, about 36 amu.',
+   'That would pull the average up to about 36.5 amu.'], 0),
+q('atoms', 'Silicon has three natural isotopes: 27.977 amu (92.23%), 28.976 amu (4.68%) and 29.974 amu (3.09%). What is the average atomic mass of silicon?',
+  ['28.09 amu', '28.98 amu', '27.98 amu', '29.97 amu'],
+  'Change each percent to a decimal, multiply it by that isotope’s mass, and add the three results.',
+  '(27.977)(0.9223) + (28.976)(0.0468) + (29.974)(0.0309) = 25.803 + 1.356 + 0.926 = <b>28.09 amu</b>.',
+  ['This is the plain average of the three masses. It ignores how common each isotope is.',
+   'This is only the most common isotope. The other two pull the average up a little.',
+   'This is only the heaviest isotope, which is the least common one.'], 1),
+q('atoms', 'An atom has a mass number of 79 and 45 neutrons. Its common ion has 36 electrons. What is the ion? (Atomic numbers: Se 34, Br 35, Kr 36)',
+  [S(79, 'Se', '2−'), S(79, 'Se', '2+'), S(79, 'Br', '−'), S(79, 'Kr')],
+  'Protons = mass number − neutrons. That tells you the element. Then compare electrons with protons to get the charge.',
+  'Protons = 79 − 45 = 34, which is selenium. 36 electrons is two more than 34 protons, so the charge is 2−: <b>' + S(79, 'Se', '2−') + '</b>.',
+  ['Right element. With more electrons than protons, is the charge positive or negative?',
+   'This ion has 36 electrons, but bromine has 35 protons. That would leave 44 neutrons, not 45.',
+   'This reads the 36 electrons as 36 protons. Find the protons from the mass number and the neutrons.'], 0),
+]
+json.dump(L, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hard-3A.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+print(len(L), 'questions')
