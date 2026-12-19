@@ -41,6 +41,13 @@ h1{font-size:24px;margin:6px 0 2px;text-align:center;color:#fff}
 .conn.on{display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<style id="dd-safe-area">/* iPhone notch and home bar (viewport-fit=cover) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.conn{bottom:calc(10px + env(safe-area-inset-bottom))}
+/* phone turned sideways (short screen): the question box keeps a usable height */
+@media (orientation:landscape) and (max-height:500px){main{padding-top:max(8px,env(safe-area-inset-top))}.q{max-height:none}}
+</style>
 </head>
 <body>
 <main id="app" aria-live="polite"><h1>🎮 Teacher remote</h1><p class="sub">Connecting…</p></main>
