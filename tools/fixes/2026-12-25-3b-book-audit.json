@@ -1,0 +1,2284 @@
+[
+ {
+  "id": "3B-3",
+  "field": "h",
+  "old": "Look for an electronegative atom (F, N, O) whose bond dipole is not canceled by symmetry.",
+  "new": "Look for an electronegative atom (such as O, N, F or Cl) whose bond dipole is not canceled by symmetry.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-33",
+  "field": "w",
+  "old": "Naphthalene (C<sub>10</sub>H<sub>8</sub>) is <b>two benzene rings sharing one side</b>. Larger fused-ring aromatics, such as benzo[a]pyrene in cigarette smoke, are carcinogens.",
+  "new": "Naphthalene (C<sub>10</sub>H<sub>8</sub>) is <b>two benzene rings sharing one side</b>. Many larger fused-ring aromatics, such as benzo[a]pyrene in cigarette smoke, are carcinogens.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-34",
+  "field": "w",
+  "old": "Benzene undergoes <b>substitution</b>: one H is replaced by Cl, giving <b>chlorobenzene + HCl</b>. Addition products such as dichlorocyclohexane would destroy the aromatic ring.",
+  "new": "Benzene undergoes <b>substitution</b>: one H is replaced by Cl, giving <b>chlorobenzene + HCl</b>. Adding Cl<sub>2</sub> across a ring double bond, the way an alkene reacts, would break up the aromatic ring.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-39",
+  "field": "x[3]",
+  "old": "A sulfide has S between two carbon groups, with no H on S. Here the S carries an H.",
+  "new": "A thioether has S between two carbon groups, with no H on S. Here the S carries an H.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-48",
+  "field": "q",
+  "old": "When two thiol (–SH) groups are oxidized, as happens when permanent-wave solution reshapes hair keratin, the product contains a(n)",
+  "new": "When two thiol (–SH) groups are oxidized, as happens in the last step of a hair permanent wave, the product contains a(n)",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-48",
+  "field": "w",
+  "old": "2 R–SH → R–S–S–R + 2 H: a <b>disulfide bond</b>. In hair, disulfide bonds between cysteine side chains are broken and re-formed in new positions.",
+  "new": "2 R–SH + [O] → R–S–S–R + H<sub>2</sub>O: a <b>disulfide bond</b>. In hair, disulfide bonds between cysteine side chains are broken and re-formed in new positions.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-66",
+  "field": "q",
+  "old": "D-Erythrose and D-threose are aldotetroses that differ only in the position of the –OH on carbon 2. These two compounds are",
+  "new": "D-Erythrose and D-threose are four-carbon sugars with the same bonding. They differ only in the 3-D arrangement at carbon 2, one of their two chiral carbons. These two compounds are",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-76",
+  "field": "q",
+  "old": "These compounds all have molar mass 74 g mol⁻¹. Which has the highest boiling point?",
+  "new": "These compounds all have molar mass 74 g/mol. Which has the highest boiling point?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-76",
+  "field": "h",
+  "old": "Count the hydrogen-bonding sites. Carboxylic acids can pair up through two hydrogen bonds.",
+  "new": "Which of these have an O–H? Then ask which one can make two hydrogen bonds with a partner molecule.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-77",
+  "field": "q",
+  "old": "Aspirin, acetylsalicylic acid, contains which two functional groups?",
+  "new": "Aspirin (acetylsalicylic acid) is shown. Which two functional groups does it contain?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-77",
+  "field": "c[1]",
+  "old": "a phenol and an aldehyde",
+  "new": "a carboxylic acid and a ketone",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-77",
+  "field": "h",
+  "old": "Aspirin is made by reacting the phenol –OH of salicylic acid with an acetyl group. What group forms when an acid joins an –OH?",
+  "new": "Find each C=O. What else is bonded to that carbon: an O–H, or an O bonded to carbon?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-77",
+  "field": "x[1]",
+  "old": "Aspirin has no aldehyde (–CHO). The phenol –OH of salicylic acid was converted to another group when aspirin was made.",
+  "new": "In a ketone the C=O carbon is bonded to two carbons. In aspirin the second C=O carbon is bonded to an O that leads to the ring.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-77",
+  "field": "raw",
+  "old": "\"k\":0",
+  "new": "\"k\":0,\"s\":[{\"skel\":true,\"a\":[[\"C\",3.812,1.287,0,0],[\"C\",2.699,0.282,0,0],[\"O\",3.012,-1.185,0,0],[\"O\",1.272,0.744,0,0],[\"C\",0.158,-0.261,0,0],[\"C\",0.472,-1.728,0,0],[\"C\",-0.642,-2.733,0,0],[\"C\",-2.069,-2.271,0,0],[\"C\",-2.383,-0.804,0,0],[\"C\",-1.269,0.201,0,0],[\"C\",-1.583,1.668,0,0],[\"O\",-0.469,2.673,0,0],[\"OH\",-3.01,2.129,0,0]],\"b\":[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[4,5,2],[5,6,1],[6,7,2],[7,8,1],[8,9,2],[9,10,1],[10,11,2],[10,12,1],[9,4,1]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-86",
+  "field": "c[3]",
+  "old": "propylmethylamine",
+  "new": "methylpropylamine",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-89",
+  "field": "q",
+  "old": "Nylon 6,6, used in sutures, is a polyamide made from hexanedioic acid and 1,6-hexanediamine. What linkage joins the monomers?",
+  "new": "Nylon-6,6, used in sutures, is a polyamide made from hexanedioic acid and 1,6-hexanediamine. What linkage joins the monomers?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-114",
+  "field": "w",
+  "old": "Some remaining double bonds isomerize to the <b>trans</b> form; trans fats raise LDL cholesterol and the risk of heart disease. Hydrogenation makes fats less, not more, unsaturated, and plant oils contain no cholesterol.",
+  "new": "Some remaining double bonds isomerize to the <b>trans</b> form; trans fats raise LDL cholesterol and the risk of heart disease. Hydrogenation makes fats less, not more, unsaturated, and plant oils contain almost no cholesterol.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-141",
+  "field": "q",
+  "old": "A sample of DNA is 20% adenine. What percentage is guanine?",
+  "new": "A sample of double-stranded DNA is 20% adenine. What percentage is guanine?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-147",
+  "field": "q",
+  "old": "Not counting the stop codon, how many mRNA nucleotides are needed to code for a polypeptide of 50 amino acids?",
+  "new": "Not counting the stop codon, how many mRNA nucleotides are needed to code for a protein chain of 50 amino acids?",
+  "why": "In this course a polypeptide has 21 to 40 amino acids; 50 is a protein."
+ },
+ {
+  "id": "3B-151",
+  "field": "w",
+  "old": "NAD<sup>+</sup> accepts a hydride ion (H<sup>−</sup>, a hydrogen with two electrons) from the oxidized substrate, so it is <b>reduced to NADH</b>, which makes it the oxidizing agent. Coenzyme A, not NAD<sup>+</sup>, carries acetyl groups.",
+  "new": "NAD<sup>+</sup> accepts two electrons and an H<sup>+</sup> from the oxidized substrate, so it is <b>reduced to NADH</b>, which makes it the oxidizing agent. Coenzyme A, not NAD<sup>+</sup>, carries acetyl groups.",
+  "why": "The book does not use \"hydride ion\"."
+ },
+ {
+  "id": "3B-175",
+  "field": "w",
+  "old": "Pyruvate → acetyl CoA: 1 NADH = 2.5 ATP. One turn: 3 NADH × 2.5 = 7.5, 1 FADH<sub>2</sub> × 1.5 = 1.5, 1 GTP = 1, total 10. Sum = 2.5 + 10 = <b>12.5 ATP</b>. 13.5 counts the FADH<sub>2</sub> as 2.5; 15 uses the older values of 3 ATP per NADH and 2 per FADH<sub>2</sub>; 25 is for two pyruvates (one glucose).",
+  "new": "Pyruvate → acetyl CoA: 1 NADH = 2.5 ATP. One turn: 3 NADH × 2.5 = 7.5, 1 FADH<sub>2</sub> × 1.5 = 1.5, 1 GTP = 1, total 10. Sum = 2.5 + 10 = <b>12.5 ATP</b>. 13.5 counts the FADH<sub>2</sub> as 2.5; 15 uses the older values of 3 ATP per NADH and 2 per FADH<sub>2</sub>; 25 is for the two pyruvates that come from one glucose.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-175",
+  "field": "x[3]",
+  "old": "25 is the yield for two pyruvates, one whole glucose. The question asks about one pyruvate.",
+  "new": "25 is the yield for the two pyruvates that come from one glucose. The question asks about one pyruvate.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-177",
+  "field": "c[3]",
+  "old": "129",
+  "new": "96",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-177",
+  "field": "w",
+  "old": "16 C → 8 acetyl CoA from 7 cycles. 8 × 10 = 80; 7 NADH × 2.5 = 17.5; 7 FADH<sub>2</sub> × 1.5 = 10.5; activation −2. Net = 80 + 17.5 + 10.5 − 2 = <b>106 ATP</b>. 108 forgets the activation cost; 110 uses 8 cycles instead of 7; 129 uses the older values of 12 ATP per acetyl CoA, 3 per NADH and 2 per FADH<sub>2</sub>.",
+  "new": "16 C → 8 acetyl CoA from 7 cycles. 8 × 10 = 80; 7 NADH × 2.5 = 17.5; 7 FADH<sub>2</sub> × 1.5 = 10.5; activation −2. Net = 80 + 17.5 + 10.5 − 2 = <b>106 ATP</b>. 108 forgets the activation cost; 110 uses 8 cycles instead of 7; 96 counts one acetyl CoA per cycle (7 instead of 8).",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-177",
+  "field": "x[3]",
+  "old": "129 uses the older values of 12 ATP per acetyl CoA, 3 per NADH and 2 per FADH<sub>2</sub>. Use the values in the table.",
+  "new": "96 counts one acetyl CoA per cycle. The last cycle gives two acetyl CoA, so there is one more acetyl CoA than cycles.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-185",
+  "field": "q",
+  "old": "In poorly controlled diabetes, excess glucose in the lens of the eye is converted to sorbitol, which contributes to cataracts. Sorbitol is",
+  "new": "When blood glucose stays high in diabetes, excess glucose in the lens of the eye is converted to sorbitol, which contributes to cataracts. Sorbitol is",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-189",
+  "field": "c[3]",
+  "old": "secondary active transport",
+  "new": "osmosis",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-189",
+  "field": "x[3]",
+  "old": "Secondary active transport uses the energy of another ion's gradient to move a solute against its own gradient. Here glucose simply moves down its gradient.",
+  "new": "Osmosis is the movement of water across a membrane. Here glucose is what moves.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-195",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"table\",\"head\":[\"Amino acid\",\"pI\"],\"rows\":[[\"lysine\",\"9.7\"],[\"glycine\",\"6.0\"],[\"aspartic acid\",\"2.8\"]]}]",
+  "new": "\"f\":[{\"type\":\"table\",\"head\":[\"Amino acid\",\"pI\"],\"rows\":[[\"lysine\",\"9.7\"],[\"glycine\",\"6.0\"],[\"aspartic acid\",\"3.0\"]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-227",
+  "field": "w",
+  "old": "Ethylene glycol has two –OH groups on only two carbons and mixes with water in all proportions: <b>HOCH<sub>2</sub>CH<sub>2</sub>OH</b>. 1-Butanol and diethyl ether dissolve only slightly (about 7 g per 100 mL); pentane is nonpolar and insoluble.",
+  "new": "Ethylene glycol has two –OH groups on only two carbons and mixes with water in all proportions: <b>HOCH<sub>2</sub>CH<sub>2</sub>OH</b>. 1-Butanol and diethyl ether are only moderately soluble (about 7 to 8 g per 100 mL); pentane is nonpolar and insoluble.",
+  "why": "Matches the book: moderately soluble."
+ },
+ {
+  "id": "3B-227",
+  "field": "x[2]",
+  "old": "Diethyl ether has no O–H; its O can only accept hydrogen bonds from water, and its four carbons are nonpolar. It is only slightly soluble.",
+  "new": "Diethyl ether has no O–H; its O can only accept hydrogen bonds from water, and its four carbons are nonpolar. It is only moderately soluble.",
+  "why": "Matches the book: moderately soluble."
+ },
+ {
+  "id": "3B-232",
+  "field": "c[0]",
+  "old": "CH<sub>3</sub>NH<sub>2</sub> + H<sub>2</sub>O → <span class=\"nw\">CH<sub>3</sub>NH<span class=\"ss\"><sup>+</sup><sub>3</sub></span></span> + OH<sup>−</sup>",
+  "new": "CH<sub>3</sub>NH<sub>2</sub> + H<sub>2</sub>O ⇌ <span class=\"nw\">CH<sub>3</sub>NH<span class=\"ss\"><sup>+</sup><sub>3</sub></span></span> + OH<sup>−</sup>",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-232",
+  "field": "c[1]",
+  "old": "CH<sub>3</sub>COOH + H<sub>2</sub>O → CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>",
+  "new": "CH<sub>3</sub>COOH + H<sub>2</sub>O ⇌ CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-232",
+  "field": "c[3]",
+  "old": "HCOOH + H<sub>2</sub>O → HCOO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>",
+  "new": "HCOOH + H<sub>2</sub>O ⇌ HCOO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-234",
+  "field": "c[0]",
+  "old": "151.16 g mol⁻¹",
+  "new": "151.16 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-234",
+  "field": "c[1]",
+  "old": "135.16 g mol⁻¹",
+  "new": "135.16 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-234",
+  "field": "c[2]",
+  "old": "43.03 g mol⁻¹",
+  "new": "43.03 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-234",
+  "field": "c[3]",
+  "old": "137.15 g mol⁻¹",
+  "new": "137.15 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-234",
+  "field": "w",
+  "old": "8(12.01) + 9(1.008) + 1(14.01) + 2(16.00) = 96.08 + 9.072 + 14.01 + 32.00 = <b>151.16 g mol⁻¹</b>. 43.03 comes from adding one of each atom without the subscripts; 135.16 uses only one O; 137.15 leaves out the nitrogen.",
+  "new": "8(12.01) + 9(1.008) + 1(14.01) + 2(16.00) = 96.08 + 9.072 + 14.01 + 32.00 = <b>151.16 g/mol</b>. 43.03 comes from adding one of each atom without the subscripts; 135.16 uses only one O; 137.15 leaves out the nitrogen.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-235",
+  "field": "c[0]",
+  "old": "90.08 g mol⁻¹",
+  "new": "90.08 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-235",
+  "field": "c[1]",
+  "old": "89.07 g mol⁻¹",
+  "new": "89.07 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-235",
+  "field": "c[2]",
+  "old": "88.06 g mol⁻¹",
+  "new": "88.06 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-235",
+  "field": "c[3]",
+  "old": "74.08 g mol⁻¹",
+  "new": "74.08 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-235",
+  "field": "w",
+  "old": "Formula C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>: 3(12.01) + 6(1.008) + 3(16.00) = 36.03 + 6.048 + 48.00 = <b>90.08 g mol⁻¹</b>. Missing one H on an –OH gives 89.07; dropping one O (C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>) gives 74.08.",
+  "new": "Formula C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>: 3(12.01) + 6(1.008) + 3(16.00) = 36.03 + 6.048 + 48.00 = <b>90.08 g/mol</b>. Missing one H on an –OH gives 89.07; dropping one O (C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>) gives 74.08.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-250",
+  "field": "w",
+  "old": "1-Propanethiol has an –SH group: <b>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>SH</b>. CH<sub>3</sub>CH<sub>2</sub>SCH<sub>3</sub> has S between two carbons (a sulfide), CH<sub>3</sub>SSCH<sub>3</sub> is a disulfide, and the –OH compound is an alcohol.",
+  "new": "1-Propanethiol has an –SH group: <b>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>SH</b>. CH<sub>3</sub>CH<sub>2</sub>SCH<sub>3</sub> has S between two carbons (a thioether), CH<sub>3</sub>SSCH<sub>3</sub> is a disulfide, and the –OH compound is an alcohol.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-250",
+  "field": "x[1]",
+  "old": "Here the S is between two carbons with no H on it, so this is a sulfide, the sulfur version of an ether.",
+  "new": "Here the S is between two carbons with no H on it, so this is a thioether, the sulfur version of an ether.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-251",
+  "field": "x[3]",
+  "old": "This has no C=O, so it is a sulfide. Condensation keeps the acid's carbonyl group.",
+  "new": "This has no C=O, so it is a thioether. Condensation keeps the acid's carbonyl group.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-269",
+  "field": "h",
+  "old": "“Eicosa-” means 20. Eicosanoids are made from a 20-carbon fatty acid.",
+  "new": "Prostaglandins are made from arachidonic acid. What kind of molecule is arachidonic acid?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-287",
+  "field": "c[3]",
+  "old": "Deoxyribose is a six-membered ring; ribose has five atoms",
+  "new": "Deoxyribose is a six-membered ring; ribose is a five-membered ring",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-293",
+  "field": "w",
+  "old": "A virus is <b>nucleic acid (DNA or RNA, not both) in a protein coat</b>, and it must use the host cell's ribosomes, enzymes and ATP to reproduce. A retrovirus such as HIV makes DNA from its RNA, the reverse of the statement given.",
+  "new": "A virus is <b>nucleic acid (DNA or RNA, not both) in a protein coat</b>, and it must use the host cell's ribosomes, enzymes and ATP to reproduce. A retrovirus such as HIV makes DNA from its RNA, not RNA from DNA.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-300",
+  "field": "h",
+  "old": "Multiply each mass by its energy value (4, 9, 4 kcal g⁻¹) and add.",
+  "new": "Multiply each mass by its energy value (4, 9, 4 kcal/g) and add.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-300",
+  "field": "w",
+  "old": "(24.0 g × 4 kcal g⁻¹) + (9.0 g × 9 kcal g⁻¹) + (6.0 g × 4 kcal g⁻¹) = 96 + 81 + 24 = <b>201 kcal</b>. Using 4 kcal g⁻¹ for everything gives 156 kcal; switching the fat and protein values gives 186 kcal; leaving out the protein gives 177 kcal.",
+  "new": "(24.0 g × 4 kcal/g) + (9.0 g × 9 kcal/g) + (6.0 g × 4 kcal/g) = 96 + 81 + 24 = <b>201 kcal</b>. Using 4 kcal/g for everything gives 156 kcal; switching the fat and protein values gives 186 kcal; leaving out the protein gives 177 kcal.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-300",
+  "field": "x[1]",
+  "old": "156 kcal uses 4 kcal g⁻¹ for every nutrient. Fat provides 9 kcal g⁻¹.",
+  "new": "156 kcal uses 4 kcal/g for every nutrient. Fat provides 9 kcal/g.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-300",
+  "field": "x[3]",
+  "old": "186 kcal switches the fat and protein values. Fat is the nutrient worth 9 kcal g⁻¹.",
+  "new": "186 kcal switches the fat and protein values. Fat is the nutrient worth 9 kcal/g.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-303",
+  "field": "c[3]",
+  "old": "140 ATP",
+  "new": "124 ATP",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-303",
+  "field": "w",
+  "old": "10 acetyl CoA × 10 = 100; 9 cycles → 9 NADH × 2.5 = 22.5 and 9 FADH<sub>2</sub> × 1.5 = 13.5. Total 136 − 2 (activation) = <b>134 ATP</b>. 136 forgets the activation cost; 138 uses 10 cycles instead of 9.",
+  "new": "10 acetyl CoA × 10 = 100; 9 cycles → 9 NADH × 2.5 = 22.5 and 9 FADH<sub>2</sub> × 1.5 = 13.5. Total 136 − 2 (activation) = <b>134 ATP</b>. 136 forgets the activation cost; 138 uses 10 cycles instead of 9; 124 counts one acetyl CoA per cycle (9 instead of 10).",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-303",
+  "field": "x[3]",
+  "old": "140 uses 10 cycles and also leaves out the 2-ATP activation cost.",
+  "new": "124 counts one acetyl CoA per cycle. The last cycle gives two acetyl CoA, so there is one more acetyl CoA than cycles.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-312",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"path\",\"title\":\"Glycolysis\",\"nodes\":[\"Glucose\",\"Glucose 6-phosphate\",\"Fructose 6-phosphate\",\"Fructose 1,6-bisphosphate\",\"Glyceraldehyde 3-phosphate (×2)\",\"1,3-Bisphosphoglycerate (×2)\",\"3-Phosphoglycerate (×2)\",\"Phosphoenolpyruvate (×2)\",\"Pyruvate (×2)\"],\"ins\":[[\"ATP\"],[],[\"ATP\"],[],[\"2 NAD⁺\"],[\"2 ADP\"],[],[\"2 ADP\"]],\"outs\":[[\"ADP\"],[],[\"ADP\"],[],[\"2 NADH\"],[\"2 ATP\"],[\"2 H₂O\"],[\"2 ATP\"]],\"step\":44}]",
+  "new": "\"f\":[{\"type\":\"path\",\"title\":\"Glycolysis\",\"nodes\":[\"Glucose\",\"Glucose 6-phosphate\",\"Fructose 6-phosphate\",\"Fructose 1,6-bisphosphate\",\"Glyceraldehyde 3-phosphate (×2)\",\"1,3-Bisphosphoglycerate (×2)\",\"3-Phosphoglycerate (×2)\",\"Phosphoenolpyruvate (×2)\",\"Pyruvate (×2)\"],\"ins\":[[\"ATP\"],[],[\"ATP\"],[],[\"2 NAD⁺\"],[\"2 ADP\"],[],[\"2 ADP\"]],\"outs\":[[\"ADP\"],[],[\"ADP\"],[],[\"2 NADH\"],[\"2 ATP\"],[\"2 H₂O\"],[\"2 ATP\"]],\"step\":50}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-317",
+  "field": "c[3]",
+  "old": "197 ATP",
+  "new": "152 ATP",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-317",
+  "field": "w",
+  "old": "24 C → 12 acetyl CoA × 10 = 120 ATP. Cycles = 11 → 11 NADH × 2.5 + 11 FADH<sub>2</sub> × 1.5 = 44 ATP. Total = 120 + 44 − 2 = <b>162 ATP</b>. 164 forgets the activation cost; 166 uses 12 cycles instead of 11; 197 uses the older values of 12 ATP per acetyl CoA, 3 per NADH and 2 per FADH<sub>2</sub>.",
+  "new": "24 C → 12 acetyl CoA × 10 = 120 ATP. Cycles = 11 → 11 NADH × 2.5 + 11 FADH<sub>2</sub> × 1.5 = 44 ATP. Total = 120 + 44 − 2 = <b>162 ATP</b>. 164 forgets the activation cost; 166 uses 12 cycles instead of 11; 152 counts one acetyl CoA per cycle (11 instead of 12).",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-317",
+  "field": "x[3]",
+  "old": "197 uses the older values of 12 ATP per acetyl CoA, 3 per NADH and 2 per FADH<sub>2</sub>. Use the values in the table.",
+  "new": "152 counts one acetyl CoA per cycle. The last cycle gives two acetyl CoA, so there is one more acetyl CoA than cycles.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-323",
+  "field": "w",
+  "old": "0.50 mol × 7.3 kcal mol⁻¹ = <b>3.7 kcal</b> (2 significant figures). 15 kcal comes from multiplying by 2 instead of 0.50; 0.068 kcal comes from dividing 0.50 by 7.3.",
+  "new": "0.50 mol × 7.3 kcal/mol = <b>3.7 kcal</b> (2 significant figures). 15 kcal comes from multiplying by 2 instead of 0.50; 0.068 kcal comes from dividing 0.50 by 7.3.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-343",
+  "field": "w",
+  "old": "The –CH<sub>2</sub>– carbons of fatty acids are <b>highly reduced</b>, so oxidizing them yields more reduced coenzymes and more ATP per gram (about 9 vs 4 kcal g⁻¹). Glucose carbons already carry O. Fat is also stored nearly water-free, while glycogen holds water, which adds mass but no energy.",
+  "new": "The –CH<sub>2</sub>– carbons of fatty acids are <b>highly reduced</b>, so oxidizing them yields more reduced coenzymes and more ATP per gram (about 9 vs 4 kcal/g). Glucose carbons already carry O. Fat is also stored nearly water-free, while glycogen holds water, which adds mass but no energy.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-352",
+  "field": "q",
+  "old": "Octane is a major component of gasoline. When the equation below for its complete combustion is balanced with the smallest whole numbers, what is the coefficient of O<sub>2</sub>?",
+  "new": "Octane is one of the hydrocarbons in gasoline. When the equation below for its complete combustion is balanced with the smallest whole numbers, what is the coefficient of O<sub>2</sub>?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-370",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"table\",\"head\":[\"Compound\",\"Molar mass (g mol<sup>−1</sup>)\",\"Boiling point (°C)\"],\"rows\":[[\"propanal, CH<sub>3</sub>CH<sub>2</sub>CHO\",\"58\",\"48\"],[\"butane\",\"58\",\"−1\"]]}]",
+  "new": "\"f\":[{\"type\":\"table\",\"head\":[\"Compound\",\"Molar mass (g/mol)\",\"Boiling point (°C)\"],\"rows\":[[\"propanal, CH<sub>3</sub>CH<sub>2</sub>CHO\",\"58\",\"49\"],[\"butane\",\"58\",\"−1\"]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-372",
+  "field": "x[3]",
+  "old": "Hydration adds water, giving two –OH groups. Here the reactant adding is ethanol, which brings an –OCH<sub>2</sub>CH<sub>3</sub>.",
+  "new": "Hydration adds water (H and OH). Here the molecule adding is ethanol, which brings an –OCH<sub>2</sub>CH<sub>3</sub> instead of an –OH.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-380",
+  "field": "w",
+  "old": "Aspirin's ester is Ar–O–CO–CH<sub>3</sub>. Hydrolysis breaks that C–O bond: the C=O side becomes acetic acid and the O side becomes the phenol –OH of salicylic acid: <b>salicylic acid and acetic acid</b>. Methanol would come from methyl salicylate, a different ester.",
+  "new": "Aspirin's ester is ring–O–CO–CH<sub>3</sub>. Hydrolysis breaks that C–O bond: the C=O side becomes acetic acid and the O side becomes the phenol –OH of salicylic acid: <b>salicylic acid and acetic acid</b>. Methanol would come from methyl salicylate, a different ester.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-387",
+  "field": "c[3]",
+  "old": "propanamine and H<sub>2</sub>O",
+  "new": "1-propanamine and H<sub>2</sub>O",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-387",
+  "field": "x[3]",
+  "old": "Propanamine has no C=O, and hydrolysis adds water rather than producing it. The amide C–N bond is what breaks.",
+  "new": "1-Propanamine has no C=O, and hydrolysis adds water rather than producing it. The amide C–N bond is what breaks.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-392",
+  "field": "c[3]",
+  "old": "enantiomers",
+  "new": "different compounds, not isomers",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-392",
+  "field": "x[3]",
+  "old": "Enantiomers are mirror images with identical connections. Here the atoms are connected differently.",
+  "new": "Count the atoms: both are C<sub>4</sub>H<sub>8</sub>O. Compounds with the same formula are isomers of some kind.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-393",
+  "field": "q",
+  "old": "A student writes 2-butanol two ways: CH<sub>3</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub> and CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>3</sub>. How are these two formulas related?",
+  "new": "A student writes two condensed formulas: CH<sub>3</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub> and CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>3</sub>. How are these two formulas related?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-408",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"table\",\"head\":[\"Compound\",\"Molar mass (g mol<sup>−1</sup>)\"],\"rows\":[[\"acetic acid\",\"60\"],[\"1-propanol\",\"60\"],[\"propanal\",\"58\"],[\"butane\",\"58\"]]}]",
+  "new": "\"f\":[{\"type\":\"table\",\"head\":[\"Compound\",\"Molar mass (g/mol)\"],\"rows\":[[\"acetic acid\",\"60\"],[\"1-propanol\",\"60\"],[\"propanal\",\"58\"],[\"butane\",\"58\"]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-409",
+  "field": "c[0]",
+  "old": "234.34 g mol⁻¹",
+  "new": "234.34 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-409",
+  "field": "c[1]",
+  "old": "220.33 g mol⁻¹",
+  "new": "220.33 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-409",
+  "field": "c[2]",
+  "old": "218.34 g mol⁻¹",
+  "new": "218.34 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-409",
+  "field": "c[3]",
+  "old": "250.34 g mol⁻¹",
+  "new": "250.34 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-409",
+  "field": "w",
+  "old": "14(12.01) + 22(1.008) + 2(14.01) + 16.00 = 168.14 + 22.176 + 28.02 + 16.00 = <b>234.34 g mol⁻¹</b>. Counting only one N gives 220.33 g mol⁻¹.",
+  "new": "14(12.01) + 22(1.008) + 2(14.01) + 16.00 = 168.14 + 22.176 + 28.02 + 16.00 = <b>234.34 g/mol</b>. Counting only one N gives 220.33 g/mol.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-412",
+  "field": "h",
+  "old": "Ortho = neighbors (1,2), meta = one carbon in between (1,3), para = opposite (1,4).",
+  "new": "Start at carbon 1 and count around the ring to carbon 4. Are the two Cl atoms neighbors, one carbon apart, or directly across the ring?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-420",
+  "field": "q",
+  "old": "A Haworth projection of a D-hexopyranose shows the –OH on C1 pointing up, the –OH on C2 pointing down, the –OH on C3 pointing up and the –OH on C4 pointing up. Which sugar is it?",
+  "new": "A Haworth projection of a D-aldohexose in its six-membered (pyranose) ring shows the –OH on C1 pointing up, the –OH on C2 pointing down, the –OH on C3 pointing up and the –OH on C4 pointing up. Which sugar is it?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-421",
+  "field": "q",
+  "old": "A food-science student heats four sugar solutions with Benedict's reagent (blue Cu<sup>2+</sup>). Which solution forms an orange-red precipitate?",
+  "new": "A food-science student heats four solutions with Benedict's reagent (blue Cu<sup>2+</sup>). Which solution forms a brick-red precipitate?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-426",
+  "field": "w",
+  "old": "Sucrose + H<sub>2</sub>O → glucose + fructose, a 1 : 1 ratio. 34.2 g ÷ 342.3 g mol⁻¹ = 0.0999 mol sucrose → 0.0999 mol glucose × 180.16 g mol⁻¹ = <b>18.0 g</b>. 36.0 g assumes two glucose per sucrose, which is true for maltose, not sucrose.",
+  "new": "Sucrose + H<sub>2</sub>O → glucose + fructose, a 1 : 1 ratio. 34.2 g ÷ 342.3 g/mol = 0.0999 mol sucrose → 0.0999 mol glucose × 180.16 g/mol = <b>18.0 g</b>. 36.0 g assumes two glucose per sucrose, which is true for maltose, not sucrose.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-426",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"table\",\"head\":[\"Substance\",\"Molar mass (g mol<sup>−1</sup>)\"],\"rows\":[[\"sucrose\",\"342.3\"],[\"glucose\",\"180.16\"]]}]",
+  "new": "\"f\":[{\"type\":\"table\",\"head\":[\"Substance\",\"Molar mass (g/mol)\"],\"rows\":[[\"sucrose\",\"342.3\"],[\"glucose\",\"180.16\"]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-428",
+  "field": "q",
+  "old": "Rank by chain length: lauric, myristic, palmitic and stearic acids are saturated and occur in animal fats. Which one stays solid to the highest temperature?",
+  "new": "Lauric, myristic, palmitic and stearic acids are saturated and occur in animal fats. Which one stays solid to the highest temperature?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-431",
+  "field": "q",
+  "old": "A soap maker converts 0.250 mol of olive-oil triacylglycerol into soap. What mass of sodium hydroxide (40.00 g mol⁻¹) does the reaction consume?",
+  "new": "A soap maker converts 0.250 mol of olive-oil triacylglycerol into soap. What mass of sodium hydroxide (40.00 g/mol) does the reaction consume?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-431",
+  "field": "w",
+  "old": "Each triacylglycerol needs 3 NaOH: 0.250 mol × 3 = 0.750 mol NaOH × 40.00 g mol⁻¹ = <b>30.0 g</b>. Using a 1 : 1 ratio gives 10.0 g.",
+  "new": "Each triacylglycerol needs 3 NaOH: 0.250 mol × 3 = 0.750 mol NaOH × 40.00 g/mol = <b>30.0 g</b>. Using a 1 : 1 ratio gives 10.0 g.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-433",
+  "field": "q",
+  "old": "Which lipoprotein carries cholesterol from the liver to the body's tissues, and is linked to plaque buildup in arteries when its level is high?",
+  "new": "Which of these carries cholesterol from the liver to the body's tissues, and is linked to plaque buildup in arteries when its level is high?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-433",
+  "field": "c[2]",
+  "old": "chylomicron",
+  "new": "bile salts",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-433",
+  "field": "c[3]",
+  "old": "VLDL",
+  "new": "lecithin",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-433",
+  "field": "x[2]",
+  "old": "Chylomicrons carry dietary triacylglycerols from the intestine through the lymph, not cholesterol from the liver to tissues.",
+  "new": "Bile salts are made from cholesterol, but they work in the small intestine, where they help digest fats.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-433",
+  "field": "x[3]",
+  "old": "VLDL leaves the liver carrying mostly triacylglycerols. The particle that mainly delivers cholesterol to tissues is a different one.",
+  "new": "Lecithin is a phospholipid found in cell membranes. It is one molecule, not a particle that carries cholesterol.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-447",
+  "field": "c[0]",
+  "old": "189.17 g mol⁻¹",
+  "new": "189.17 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-447",
+  "field": "c[1]",
+  "old": "225.21 g mol⁻¹",
+  "new": "225.21 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-447",
+  "field": "c[2]",
+  "old": "207.19 g mol⁻¹",
+  "new": "207.19 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-447",
+  "field": "c[3]",
+  "old": "243.23 g mol⁻¹",
+  "new": "243.23 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-447",
+  "field": "w",
+  "old": "A tripeptide has 2 peptide bonds, so 2 H<sub>2</sub>O are lost: 3(75.07) − 2(18.02) = 225.21 − 36.04 = <b>189.17 g mol⁻¹</b>. 225.21 forgets the water lost; 207.19 removes only one water; 243.23 adds a water instead of removing them.",
+  "new": "A tripeptide has 2 peptide bonds, so 2 H<sub>2</sub>O are lost: 3(75.07) − 2(18.02) = 225.21 − 36.04 = <b>189.17 g/mol</b>. 225.21 forgets the water lost; 207.19 removes only one water; 243.23 adds a water instead of removing them.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-447",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"table\",\"head\":[\"Substance\",\"Molar mass (g mol<sup>−1</sup>)\"],\"rows\":[[\"glycine\",\"75.07\"],[\"water\",\"18.02\"]]}]",
+  "new": "\"f\":[{\"type\":\"table\",\"head\":[\"Substance\",\"Molar mass (g/mol)\"],\"rows\":[[\"glycine\",\"75.07\"],[\"water\",\"18.02\"]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-456",
+  "field": "q",
+  "old": "Carbonic anhydrase is active only when a Zn<sup>2+</sup> ion is bound in its active site. Without the Zn<sup>2+</sup>, the inactive protein part is called the",
+  "new": "Carbonic anhydrase is active only when a Zn<sup>2+</sup> ion is bound in its active site. What is the Zn<sup>2+</sup> ion called?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-456",
+  "field": "c[0]",
+  "old": "apoenzyme",
+  "new": "a cofactor",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-456",
+  "field": "c[1]",
+  "old": "coenzyme",
+  "new": "a coenzyme",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-456",
+  "field": "c[2]",
+  "old": "substrate",
+  "new": "a substrate",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-456",
+  "field": "c[3]",
+  "old": "isoenzyme",
+  "new": "a zymogen",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-456",
+  "field": "h",
+  "old": "A metal ion helper is a cofactor. What is the name for the protein alone, without its helper?",
+  "new": "In this course, the name of a helper depends on whether it is a metal ion or an organic molecule.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-456",
+  "field": "w",
+  "old": "The protein portion alone is the <b>apoenzyme</b>; adding the cofactor (here the metal ion Zn<sup>2+</sup>) makes the active holoenzyme. A coenzyme is an organic cofactor, often made from a vitamin.",
+  "new": "In this course, an inorganic helper such as the metal ion Zn<sup>2+</sup> is a <b>cofactor</b>. A coenzyme is an organic helper, often made from a vitamin.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-456",
+  "field": "x[1]",
+  "old": "A coenzyme is an organic helper molecule, often made from a vitamin. The question asks for the name of the protein part alone.",
+  "new": "A coenzyme is an organic helper molecule, often made from a vitamin. Zn<sup>2+</sup> is a metal ion.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-456",
+  "field": "x[2]",
+  "old": "The substrate is the molecule the enzyme acts on, not part of the enzyme.",
+  "new": "The substrate is the molecule the enzyme acts on. Zn<sup>2+</sup> stays in the active site and helps.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-456",
+  "field": "x[3]",
+  "old": "Isoenzymes are different forms of an enzyme that catalyze the same reaction. That is not the protein without its metal ion.",
+  "new": "A zymogen is an inactive form of an enzyme that is cut to make it active. It is a protein, not a metal ion.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-465",
+  "field": "c[3]",
+  "old": "114",
+  "new": "54",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-465",
+  "field": "w",
+  "old": "5 acetyl CoA × 10 = 50; 4 cycles give 4 NADH × 2.5 = 10 and 4 FADH<sub>2</sub> × 1.5 = 6. 50 + 10 + 6 − 2 = <b>64 ATP</b>. 66 forgets the activation cost; 68 uses 5 cycles instead of 4; 114 uses 10 acetyl CoA (one per carbon instead of one per two carbons).",
+  "new": "5 acetyl CoA × 10 = 50; 4 cycles give 4 NADH × 2.5 = 10 and 4 FADH<sub>2</sub> × 1.5 = 6. 50 + 10 + 6 − 2 = <b>64 ATP</b>. 66 forgets the activation cost; 68 uses 5 cycles instead of 4; 54 counts one acetyl CoA per cycle (4 instead of 5).",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-465",
+  "field": "x[3]",
+  "old": "114 uses 10 acetyl CoA, one per carbon. Each acetyl CoA carries 2 carbons.",
+  "new": "54 counts one acetyl CoA per cycle. The last cycle gives two acetyl CoA, so there is one more acetyl CoA than cycles.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-466",
+  "field": "q",
+  "old": "A bottle of sports drink provides 120 kcal, all from carbohydrate. Using 4 kcal g⁻¹ for carbohydrate, how many grams of carbohydrate does it contain?",
+  "new": "A bottle of sports drink provides 120 kcal, all from carbohydrate. Using 4 kcal/g for carbohydrate, how many grams of carbohydrate does it contain?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-466",
+  "field": "w",
+  "old": "120 kcal ÷ 4 kcal g⁻¹ = <b>30 g</b> of carbohydrate. 13 g uses 9 kcal g⁻¹, which is the value for fat, and 480 g multiplies instead of dividing.",
+  "new": "120 kcal ÷ 4 kcal/g = <b>30 g</b> of carbohydrate. 13 g uses 9 kcal/g, which is the value for fat, and 480 g multiplies instead of dividing.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-466",
+  "field": "x[1]",
+  "old": "13 g uses 9 kcal g⁻¹, the value for fat. This drink's energy comes from carbohydrate.",
+  "new": "13 g uses 9 kcal/g, the value for fat. This drink's energy comes from carbohydrate.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-480",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"path\",\"title\":\"Glycolysis\",\"nodes\":[\"Glucose\",\"Glucose 6-phosphate\",\"Fructose 6-phosphate\",\"Fructose 1,6-bisphosphate\",\"Glyceraldehyde 3-phosphate (×2)\",\"1,3-Bisphosphoglycerate (×2)\",\"3-Phosphoglycerate (×2)\",\"Phosphoenolpyruvate (×2)\",\"Pyruvate (×2)\"],\"ins\":[[\"ATP\"],[],[\"ATP\"],[],[\"2 NAD⁺\"],[\"2 ADP\"],[],[\"2 ADP\"]],\"outs\":[[\"ADP\"],[],[\"ADP\"],[],[\"2 NADH\"],[\"2 ATP\"],[\"2 H₂O\"],[\"2 ATP\"]],\"step\":44}]",
+  "new": "\"f\":[{\"type\":\"path\",\"title\":\"Glycolysis\",\"nodes\":[\"Glucose\",\"Glucose 6-phosphate\",\"Fructose 6-phosphate\",\"Fructose 1,6-bisphosphate\",\"Glyceraldehyde 3-phosphate (×2)\",\"1,3-Bisphosphoglycerate (×2)\",\"3-Phosphoglycerate (×2)\",\"Phosphoenolpyruvate (×2)\",\"Pyruvate (×2)\"],\"ins\":[[\"ATP\"],[],[\"ATP\"],[],[\"2 NAD⁺\"],[\"2 ADP\"],[],[\"2 ADP\"]],\"outs\":[[\"ADP\"],[],[\"ADP\"],[],[\"2 NADH\"],[\"2 ATP\"],[\"2 H₂O\"],[\"2 ATP\"]],\"step\":50}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-481",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"path\",\"title\":\"Glycolysis\",\"nodes\":[\"Glucose\",\"Glucose 6-phosphate\",\"Fructose 6-phosphate\",\"Fructose 1,6-bisphosphate\",\"Glyceraldehyde 3-phosphate (×2)\",\"1,3-Bisphosphoglycerate (×2)\",\"3-Phosphoglycerate (×2)\",\"Phosphoenolpyruvate (×2)\",\"Pyruvate (×2)\"],\"ins\":[[\"Y\"],[],[\"Y\"],[],[\"2 NAD⁺\"],[\"2 ADP\"],[],[\"2 ADP\"]],\"outs\":[[\"ADP\"],[],[\"ADP\"],[],[\"Z\"],[\"2 ATP\"],[\"2 H₂O\"],[\"2 ATP\"]],\"step\":44}]",
+  "new": "\"f\":[{\"type\":\"path\",\"title\":\"Glycolysis\",\"nodes\":[\"Glucose\",\"Glucose 6-phosphate\",\"Fructose 6-phosphate\",\"Fructose 1,6-bisphosphate\",\"Glyceraldehyde 3-phosphate (×2)\",\"1,3-Bisphosphoglycerate (×2)\",\"3-Phosphoglycerate (×2)\",\"Phosphoenolpyruvate (×2)\",\"Pyruvate (×2)\"],\"ins\":[[\"Y\"],[],[\"Y\"],[],[\"2 NAD⁺\"],[\"2 ADP\"],[],[\"2 ADP\"]],\"outs\":[[\"ADP\"],[],[\"ADP\"],[],[\"Z\"],[\"2 ATP\"],[\"2 H₂O\"],[\"2 ATP\"]],\"step\":50}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-482",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"path\",\"title\":\"Glycolysis\",\"nodes\":[\"Glucose\",\"Glucose 6-phosphate\",\"Fructose 6-phosphate\",\"Fructose 1,6-bisphosphate\",\"Glyceraldehyde 3-phosphate (×2)\",\"1,3-Bisphosphoglycerate (×2)\",\"3-Phosphoglycerate (×2)\",\"Phosphoenolpyruvate (×2)\",\"Pyruvate (×2)\"],\"ins\":[[\"ATP\"],[],[\"ATP\"],[],[\"2 NAD⁺\"],[\"2 ADP\"],[],[\"2 ADP\"]],\"outs\":[[\"ADP\"],[],[\"ADP\"],[],[\"2 NADH\"],[\"2 ATP\"],[\"2 H₂O\"],[\"2 ATP\"]],\"step\":44}]",
+  "new": "\"f\":[{\"type\":\"path\",\"title\":\"Glycolysis\",\"nodes\":[\"Glucose\",\"Glucose 6-phosphate\",\"Fructose 6-phosphate\",\"Fructose 1,6-bisphosphate\",\"Glyceraldehyde 3-phosphate (×2)\",\"1,3-Bisphosphoglycerate (×2)\",\"3-Phosphoglycerate (×2)\",\"Phosphoenolpyruvate (×2)\",\"Pyruvate (×2)\"],\"ins\":[[\"ATP\"],[],[\"ATP\"],[],[\"2 NAD⁺\"],[\"2 ADP\"],[],[\"2 ADP\"]],\"outs\":[[\"ADP\"],[],[\"ADP\"],[],[\"2 NADH\"],[\"2 ATP\"],[\"2 H₂O\"],[\"2 ATP\"]],\"step\":50}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-511",
+  "field": "h",
+  "old": "Oxidation of thiols removes the H from each –SH group and joins the two sulfur atoms.",
+  "new": "Each thiol loses the hydrogen from its S–H group. What can the two sulfur atoms do next?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-511",
+  "field": "w",
+  "old": "Each –SH loses its H and the two S atoms bond: R–SH + HS–R → <b>R–S–S–R</b>, dipropyl disulfide (the same reaction links cysteines in proteins). The sulfide has lost a sulfur atom, and the peroxide replaces S with O.",
+  "new": "Each –SH loses its H and the two S atoms bond: R–SH + HS–R → <b>R–S–S–R</b>, dipropyl disulfide (the same reaction links cysteines in proteins). The thioether has lost a sulfur atom, and the peroxide replaces S with O.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-511",
+  "field": "x[1]",
+  "old": "This sulfide has only one S, so a sulfur atom was lost. Oxidation removes just the H from each –SH.",
+  "new": "This thioether has only one S, so a sulfur atom was lost. Oxidation removes just the H from each –SH.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-515",
+  "field": "w",
+  "old": "Ethanal + 2 ethanol → <b>acetal</b> (two –OCH<sub>2</sub>CH<sub>3</sub> groups on the former carbonyl carbon) + H<sub>2</sub>O. The structure with one OH and one OEt is only the hemiacetal intermediate. Ethyl acetate is an ester, and placing the two OEt groups on different carbons is wrong: both bond to the former carbonyl carbon.",
+  "new": "Ethanal + 2 ethanol → <b>acetal</b> (two –OCH<sub>2</sub>CH<sub>3</sub> groups on the former carbonyl carbon) + H<sub>2</sub>O. The structure with one –OH and one –OCH<sub>2</sub>CH<sub>3</sub> is only the hemiacetal intermediate. Ethyl acetate is an ester, and placing the two –OCH<sub>2</sub>CH<sub>3</sub> groups on different carbons is wrong: both bond to the former carbonyl carbon.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-517",
+  "field": "q",
+  "old": "Acetic acid and isoamyl alcohol react with an acid catalyst (H<sup>+</sup>) to make isoamyl acetate, which smells like bananas. Which structure is the ester formed?",
+  "new": "Acetic acid and isoamyl alcohol react with an acid catalyst (H<sup>+</sup>) to make isoamyl acetate (also called isopentyl acetate), which smells like bananas. Which structure is the ester formed?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-521",
+  "field": "q",
+  "old": "Methyl benzoate, shown, is saponified with NaOH. One product, sodium benzoate, is used as a food preservative. What are the products?",
+  "new": "Methyl benzoate, shown, is saponified with NaOH. One product is used as a food preservative. What are the products?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-522",
+  "field": "x[2]",
+  "old": "This drawing is an amine (N-methylpropylamine) with no C=O. Amidation keeps the acid's carbonyl oxygen.",
+  "new": "This drawing is an amine (methylpropylamine) with no C=O. Amidation keeps the acid's carbonyl oxygen.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-524",
+  "field": "q",
+  "old": "Trimethylamine gives spoiled fish its odor. It reacts with HCl as shown. What is the product?",
+  "new": "Trimethylamine gives spoiled fish its odor. It reacts with HCl. What is the product?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-534",
+  "field": "q",
+  "old": "The ester shown is a solvent with a fruity odor used in some nail-polish removers. What is its name?",
+  "new": "The ester shown is a solvent with a fruity odor used in printing inks and coatings. What is its name?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-540",
+  "field": "w",
+  "old": "Two carbons on one side of the O and three on the other: <b>ethyl propyl ether</b>. Moving the O so it has one carbon on one side gives methyl butyl ether (same formula, wrong structure); diethyl ether has only four carbons; 1-pentanol has an OH at the end, not an O between carbons.",
+  "new": "Two carbons on one side of the O and three on the other: <b>ethyl propyl ether</b>. Moving the O so it has one carbon on one side gives butyl methyl ether (same formula, wrong structure); diethyl ether has only four carbons; 1-pentanol has an OH at the end, not an O between carbons.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-540",
+  "field": "x[1]",
+  "old": "Here the O has one carbon on one side and four on the other (methyl butyl ether). The formula has two carbons on one side and three on the other.",
+  "new": "Here the O has one carbon on one side and four on the other (butyl methyl ether). The formula has two carbons on one side and three on the other.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-558",
+  "field": "w",
+  "old": "Oxygen a has two bonds and two lone pairs, four groups arranged roughly tetrahedrally, so the C–O–C angle is <b>about 109.5°</b> (bent; the real value is a bit larger). Choosing 180° counts only the two bonds and ignores the lone pairs.",
+  "new": "Oxygen a has two bonds and two lone pairs, four groups arranged roughly tetrahedrally, so the C–O–C angle is <b>about 109.5°</b> (bent). Choosing 180° counts only the two bonds and ignores the lone pairs.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-560",
+  "field": "c[0]",
+  "old": "about 109.5° (pyramidal)",
+  "new": "about 109.5° (trigonal pyramidal)",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-560",
+  "field": "h",
+  "old": "This nitrogen has two bonds to carbon, one hidden H and one lone pair. How many groups is that?",
+  "new": "This nitrogen has two bonds to carbon, one H and one lone pair. How many groups is that?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-560",
+  "field": "w",
+  "old": "N a has three bonds (two C and one H) plus one lone pair: four groups, pointing toward the corners of a tetrahedron, so the angle is <b>about 109.5°</b> and the shape around N is pyramidal. 120° trusts the zig-zag drawing and ignores the hidden H and the lone pair.",
+  "new": "N a has three bonds (two C and one H) plus one lone pair: four groups, pointing toward the corners of a tetrahedron, so the angle is <b>about 109.5°</b> (slightly less) and the shape around N is trigonal pyramidal. 120° trusts the zig-zag drawing and ignores the H on N and the lone pair.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-560",
+  "field": "x[1]",
+  "old": "Trigonal planar trusts the zig-zag drawing. This N also has a hidden H and a lone pair; count every group.",
+  "new": "Trigonal planar trusts the zig-zag drawing. This N also has an H and a lone pair; count every group.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-560",
+  "field": "x[2]",
+  "old": "180° would need only two electron groups. N <b>a</b> has two C, one hidden H and a lone pair.",
+  "new": "180° would need only two electron groups. N <b>a</b> has two C, one H and a lone pair.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-568",
+  "field": "w",
+  "old": "Both are five-carbon chains with the OH on C2 (2-pentanol); II is simply drawn from the other end. They are <b>the same compound drawn two ways</b>. Flipping a drawing left-to-right never makes an isomer.",
+  "new": "Both are five-carbon chains with the OH on C2 (2-pentanol); II is simply drawn from the other end. They are <b>the same compound drawn two ways</b>. Turning a drawing around on the page never makes an isomer.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-570",
+  "field": "x[1]",
+  "old": "Turn this drawing around: the branch is on the second carbon from the left end, so it is 2-methylpentane again, the same compound.",
+  "new": "Turn §B around: the branch is on the second carbon from the left end, so it is 2-methylpentane again, the same compound.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-575",
+  "field": "w",
+  "old": "Numbering from the end nearer the C=C puts it at C2 (never \"3-pentene\"). The CH<sub>3</sub> and the CH<sub>2</sub>CH<sub>3</sub> are on opposite sides, so it is <b>trans-2-pentene</b>. Choosing cis comes from looking at the H atoms (not drawn) instead of the carbon chain.",
+  "new": "Numbering from the end nearer the C=C puts it at C2 (never \"3-pentene\"). The CH<sub>3</sub> and the CH<sub>2</sub>CH<sub>3</sub> are on opposite sides, so it is <b>trans-2-pentene</b>. Choosing cis comes from comparing a carbon group on one double-bond carbon with the H (not drawn) on the other. Compare the two carbon groups with each other.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-576",
+  "field": "q",
+  "old": "<i>cis</i>-3-Hexen-1-ol gives freshly cut grass its smell. The hydrocarbon part is drawn below without the OH. What is its name?",
+  "new": "One compound that gives freshly cut grass its smell is an alcohol. Its hydrocarbon part is drawn below without the OH. What is the name of the hydrocarbon drawn?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-581",
+  "field": "c[0]",
+  "old": "180.15 g mol⁻¹",
+  "new": "180.15 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-581",
+  "field": "c[1]",
+  "old": "173.10 g mol⁻¹",
+  "new": "173.10 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-581",
+  "field": "c[2]",
+  "old": "168.14 g mol⁻¹",
+  "new": "168.14 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-581",
+  "field": "c[3]",
+  "old": "94.00 g mol⁻¹",
+  "new": "94.00 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-581",
+  "field": "w",
+  "old": "Counting every carbon and every hidden H gives C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>: 9(12.01) + 8(1.008) + 4(16.00) = <b>180.15 g mol⁻¹</b>. 173.10 g mol⁻¹ counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 168.14 g mol⁻¹ misses one carbon (count every corner and line end); 94 g mol⁻¹ adds atomic numbers instead of atomic masses.",
+  "new": "Counting every carbon and every hidden H gives C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>: 9(12.01) + 8(1.008) + 4(16.00) = <b>180.15 g/mol</b>. 173.10 g/mol counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 168.14 g/mol misses one carbon (count every corner and line end); 94 g/mol adds atomic numbers instead of atomic masses.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-582",
+  "field": "c[0]",
+  "old": "151.16 g mol⁻¹",
+  "new": "151.16 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-582",
+  "field": "c[1]",
+  "old": "144.11 g mol⁻¹",
+  "new": "144.11 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-582",
+  "field": "c[2]",
+  "old": "139.15 g mol⁻¹",
+  "new": "139.15 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-582",
+  "field": "c[3]",
+  "old": "80.00 g mol⁻¹",
+  "new": "163.17 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-582",
+  "field": "w",
+  "old": "Counting every carbon and every hidden H gives C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub>: 8(12.01) + 9(1.008) + 1(14.01) + 2(16.00) = <b>151.16 g mol⁻¹</b>. 144.11 g mol⁻¹ counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 139.15 g mol⁻¹ misses one carbon (count every corner and line end); 80 g mol⁻¹ adds atomic numbers instead of atomic masses.",
+  "new": "Counting every carbon and every hidden H gives C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub>: 8(12.01) + 9(1.008) + 1(14.01) + 2(16.00) = <b>151.16 g/mol</b>. 144.11 g/mol counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 139.15 g/mol misses one carbon (count every corner and line end); 163.17 g/mol counts one carbon too many (9 instead of 8).",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-582",
+  "field": "x[3]",
+  "old": "That is what you get by adding atomic numbers. Use the atomic masses from the table, multiplied by the number of each atom.",
+  "new": "That total has one carbon too many. Count each corner and each line end once, and do not count the O or N atoms as carbons.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-583",
+  "field": "c[0]",
+  "old": "206.27 g mol⁻¹",
+  "new": "206.27 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-583",
+  "field": "c[1]",
+  "old": "189.14 g mol⁻¹",
+  "new": "189.14 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-583",
+  "field": "c[2]",
+  "old": "194.26 g mol⁻¹",
+  "new": "194.26 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-583",
+  "field": "c[3]",
+  "old": "112.00 g mol⁻¹",
+  "new": "112.00 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-583",
+  "field": "w",
+  "old": "Counting every carbon and every hidden H gives C<sub>13</sub>H<sub>18</sub>O<sub>2</sub>: 13(12.01) + 18(1.008) + 2(16.00) = <b>206.27 g mol⁻¹</b>. 189.14 g mol⁻¹ counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 194.26 g mol⁻¹ misses one carbon (count every corner and line end); 112 g mol⁻¹ adds atomic numbers instead of atomic masses.",
+  "new": "Counting every carbon and every hidden H gives C<sub>13</sub>H<sub>18</sub>O<sub>2</sub>: 13(12.01) + 18(1.008) + 2(16.00) = <b>206.27 g/mol</b>. 189.14 g/mol counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 194.26 g/mol misses one carbon (count every corner and line end); 112 g/mol adds atomic numbers instead of atomic masses.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-584",
+  "field": "c[0]",
+  "old": "162.23 g mol⁻¹",
+  "new": "162.23 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-584",
+  "field": "c[1]",
+  "old": "148.12 g mol⁻¹",
+  "new": "148.12 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-584",
+  "field": "c[2]",
+  "old": "150.22 g mol⁻¹",
+  "new": "150.22 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-584",
+  "field": "c[3]",
+  "old": "88.00 g mol⁻¹",
+  "new": "174.24 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-584",
+  "field": "w",
+  "old": "Counting every carbon and every hidden H gives C<sub>10</sub>H<sub>14</sub>N<sub>2</sub>: 10(12.01) + 14(1.008) + 2(14.01) = <b>162.23 g mol⁻¹</b>. 148.12 g mol⁻¹ counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 150.22 g mol⁻¹ misses one carbon (count every corner and line end); 88 g mol⁻¹ adds atomic numbers instead of atomic masses. Both N atoms count, including the ring N that has no H.",
+  "new": "Counting every carbon and every hidden H gives C<sub>10</sub>H<sub>14</sub>N<sub>2</sub>: 10(12.01) + 14(1.008) + 2(14.01) = <b>162.23 g/mol</b>. 148.12 g/mol leaves out every H atom: none is written in this drawing, so all 14 are hidden on the carbons (the most common mistake); 150.22 g/mol misses one carbon (count every corner and line end); 174.24 g/mol counts one carbon too many (11 instead of 10). Both N atoms count; neither one has an H.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-584",
+  "field": "x[3]",
+  "old": "That is what you get by adding atomic numbers. Use the atomic masses from the table, multiplied by the number of each atom.",
+  "new": "That total has one carbon too many. Count each corner and each line end once, and do not count the O or N atoms as carbons.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-585",
+  "field": "c[0]",
+  "old": "153.18 g mol⁻¹",
+  "new": "153.18 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-585",
+  "field": "c[1]",
+  "old": "146.12 g mol⁻¹",
+  "new": "146.12 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-585",
+  "field": "c[2]",
+  "old": "141.17 g mol⁻¹",
+  "new": "141.17 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-585",
+  "field": "c[3]",
+  "old": "82.00 g mol⁻¹",
+  "new": "82.00 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-585",
+  "field": "w",
+  "old": "Counting every carbon and every hidden H gives C<sub>8</sub>H<sub>11</sub>NO<sub>2</sub>: 8(12.01) + 11(1.008) + 1(14.01) + 2(16.00) = <b>153.18 g mol⁻¹</b>. 146.12 g mol⁻¹ counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 141.17 g mol⁻¹ misses one carbon (count every corner and line end); 82 g mol⁻¹ adds atomic numbers instead of atomic masses.",
+  "new": "Counting every carbon and every hidden H gives C<sub>8</sub>H<sub>11</sub>NO<sub>2</sub>: 8(12.01) + 11(1.008) + 1(14.01) + 2(16.00) = <b>153.18 g/mol</b>. 146.12 g/mol counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 141.17 g/mol misses one carbon (count every corner and line end); 82 g/mol adds atomic numbers instead of atomic masses.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-586",
+  "field": "c[0]",
+  "old": "90.08 g mol⁻¹",
+  "new": "90.08 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-586",
+  "field": "c[1]",
+  "old": "86.05 g mol⁻¹",
+  "new": "86.05 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-586",
+  "field": "c[2]",
+  "old": "78.07 g mol⁻¹",
+  "new": "78.07 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-586",
+  "field": "c[3]",
+  "old": "48.00 g mol⁻¹",
+  "new": "102.09 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-586",
+  "field": "w",
+  "old": "Counting every carbon and every hidden H gives C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>: 3(12.01) + 6(1.008) + 3(16.00) = <b>90.08 g mol⁻¹</b>. 86.05 g mol⁻¹ counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 78.07 g mol⁻¹ misses one carbon (count every corner and line end); 48 g mol⁻¹ adds atomic numbers instead of atomic masses.",
+  "new": "Counting every carbon and every hidden H gives C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>: 3(12.01) + 6(1.008) + 3(16.00) = <b>90.08 g/mol</b>. 86.05 g/mol counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 78.07 g/mol misses one carbon (count every corner and line end); 102.09 g/mol counts one carbon too many (4 instead of 3).",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-586",
+  "field": "x[3]",
+  "old": "That is what you get by adding atomic numbers. Use the atomic masses from the table, multiplied by the number of each atom.",
+  "new": "That total has one carbon too many. Count each corner and each line end once, and do not count the O or N atoms as carbons.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-587",
+  "field": "c[0]",
+  "old": "194.20 g mol⁻¹",
+  "new": "194.20 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-587",
+  "field": "c[1]",
+  "old": "136.17 g mol⁻¹",
+  "new": "136.17 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-587",
+  "field": "c[2]",
+  "old": "182.19 g mol⁻¹",
+  "new": "182.19 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-587",
+  "field": "c[3]",
+  "old": "102.00 g mol⁻¹",
+  "new": "102.00 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-587",
+  "field": "w",
+  "old": "8(12.01) + 10(1.008) + 4(14.01) + 2(16.00) = <b>194.20 g mol⁻¹</b>. 136.17 g mol⁻¹ ignores the subscripts on N and O; 182.19 g mol⁻¹ uses 7 carbons instead of 8; 102 g mol⁻¹ adds atomic numbers, not atomic masses.",
+  "new": "8(12.01) + 10(1.008) + 4(14.01) + 2(16.00) = <b>194.20 g/mol</b>. 136.17 g/mol ignores the subscripts on N and O; 182.19 g/mol uses 7 carbons instead of 8; 102 g/mol adds atomic numbers, not atomic masses.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-588",
+  "field": "c[0]",
+  "old": "234.34 g mol⁻¹",
+  "new": "234.34 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-588",
+  "field": "c[1]",
+  "old": "213.17 g mol⁻¹",
+  "new": "213.17 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-588",
+  "field": "c[2]",
+  "old": "222.33 g mol⁻¹",
+  "new": "222.33 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-588",
+  "field": "c[3]",
+  "old": "128.00 g mol⁻¹",
+  "new": "246.35 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-588",
+  "field": "w",
+  "old": "Counting every carbon and every hidden H gives C<sub>14</sub>H<sub>22</sub>N<sub>2</sub>O: 14(12.01) + 22(1.008) + 2(14.01) + 1(16.00) = <b>234.34 g mol⁻¹</b>. 213.17 g mol⁻¹ counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 222.33 g mol⁻¹ misses one carbon (count every corner and line end); 128 g mol⁻¹ adds atomic numbers instead of atomic masses.",
+  "new": "Counting every carbon and every hidden H gives C<sub>14</sub>H<sub>22</sub>N<sub>2</sub>O: 14(12.01) + 22(1.008) + 2(14.01) + 1(16.00) = <b>234.34 g/mol</b>. 213.17 g/mol counts only the H atoms written on O or N and forgets the H atoms hidden on the carbons (the most common mistake); 222.33 g/mol misses one carbon (count every corner and line end); 246.35 g/mol counts one carbon too many (15 instead of 14).",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-588",
+  "field": "x[3]",
+  "old": "That is what you get by adding atomic numbers. Use the atomic masses from the table, multiplied by the number of each atom.",
+  "new": "That total has one carbon too many. Count each corner and each line end once, and do not count the O or N atoms as carbons.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-599",
+  "field": "q",
+  "old": "Diethyl ether (ethoxyethane) is slightly soluble in water. Which picture shows a correct hydrogen bond (dotted line)?",
+  "new": "Diethyl ether (ethoxyethane) is moderately soluble in water. Which picture shows a correct hydrogen bond (dotted line)?",
+  "why": "Matches the book: moderately soluble."
+ },
+ {
+  "id": "3B-606",
+  "field": "q",
+  "old": "Water and N,N-dimethylethylamine (a 3° amine) are shown with a dotted line between them. Is the dotted line a hydrogen bond?",
+  "new": "Water and N,N-dimethylethanamine (a 3° amine) are shown with a dotted line between them. Is the dotted line a hydrogen bond?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-609",
+  "field": "h",
+  "old": "Water can donate its H to any O or N lone pair. Which molecule has no O or N?",
+  "new": "Water can donate its H to a lone pair on O or N. What does a molecule need in order to accept it?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-610",
+  "field": "w",
+  "old": "The <b>3° amine (N,N-dimethylethylamine)</b> has three carbons on N and no N–H, so it cannot donate a hydrogen bond to another molecule of itself. The 1° amine (two N–H) and the 2° amines (one N–H) can. A 3° amine still accepts hydrogen bonds from water through its N lone pair.",
+  "new": "The <b>3° amine (N,N-dimethylethanamine)</b> has three carbons on N and no N–H, so it cannot donate a hydrogen bond to another molecule of itself. The 1° amine (two N–H) and the 2° amines (one N–H) can. A 3° amine still accepts hydrogen bonds from water through its N lone pair.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-610",
+  "field": "x[2]",
+  "old": "This is a 2° amine (N-methylpropylamine). Its one N–H lets molecules hydrogen bond to each other.",
+  "new": "This is a 2° amine (methylpropylamine). Its one N–H lets molecules hydrogen bond to each other.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-614",
+  "field": "w",
+  "old": "Ethanol's O–H lets its molecules <b>hydrogen bond to each other</b>, which takes much more energy to overcome. The two have identical molar masses (46.07 g mol⁻¹), so dispersion cannot explain it. Dimethyl ether is actually polar (bent C–O–C), so it has dipole–dipole attractions, just no hydrogen bonds. Boiling never breaks covalent bonds.",
+  "new": "Ethanol's O–H lets its molecules <b>hydrogen bond to each other</b>, which takes much more energy to overcome. The two have identical molar masses (46.07 g/mol), so dispersion cannot explain it. Dimethyl ether is actually polar (bent C–O–C), so it has dipole–dipole attractions, just no hydrogen bonds. Boiling never breaks covalent bonds.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-615",
+  "field": "w",
+  "old": "Replacing the O–H hydrogen with CH<sub>3</sub> removes the hydrogen-bond donor, so anisole molecules <b>cannot hydrogen bond to each other</b> and anisole boils lower. Molar mass points the other way (anisole 108.14 g mol⁻¹ vs phenol 94.11 g mol⁻¹). Anisole is still polar (dipole–dipole), and both compounds have a benzene ring.",
+  "new": "Replacing the O–H hydrogen with CH<sub>3</sub> removes the hydrogen-bond donor, so anisole molecules <b>cannot hydrogen bond to each other</b> and anisole boils lower. Molar mass points the other way (anisole 108.13 g/mol vs phenol 94.11 g/mol). Anisole is still polar (dipole–dipole), and both compounds have a benzene ring.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-615",
+  "field": "x[1]",
+  "old": "Anisole is actually heavier (108 vs 94 g mol⁻¹), so molar mass would predict the opposite. Look at what the CH<sub>3</sub> replaced.",
+  "new": "Anisole is actually heavier (108 vs 94 g/mol), so molar mass would predict the opposite. Look at what the CH<sub>3</sub> replaced.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-622",
+  "field": "w",
+  "old": "<b>Butanoic acid</b> mixes with water in all proportions: its –COOH group has both a C=O and an O–H, so it accepts and donates hydrogen bonds to water. 1-Butanol (about 77 g L⁻¹) and butanal (about 71 g L⁻¹) are only partly soluble. Butane has no O or N and is nearly insoluble.",
+  "new": "<b>Butanoic acid</b> mixes with water in all proportions: its –COOH group has both a C=O and an O–H, so it accepts and donates hydrogen bonds to water. 1-Butanol (about 77 g/L) and butanal (about 71 g/L) are only partly soluble. Butane has no O or N and is nearly insoluble.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-623",
+  "field": "w",
+  "old": "<b>Hexane</b> has only C and H; it is nonpolar and cannot hydrogen bond with water, so it is essentially insoluble. 1-Hexanol, hexanoic acid and hexylamine each have a polar group that hydrogen bonds with water (all three are slightly soluble, about 6–12 g L⁻¹), even though their six-carbon chains limit how much dissolves.",
+  "new": "<b>Hexane</b> has only C and H; it is nonpolar and cannot hydrogen bond with water, so it is essentially insoluble. 1-Hexanol, hexanoic acid and hexylamine each have a polar group that hydrogen bonds with water (all three are slightly soluble, about 6–12 g/L), even though their six-carbon chains limit how much dissolves.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-624",
+  "field": "w",
+  "old": "Each has one –OH that hydrogen bonds with water, but the nonpolar chain gets longer from methanol (II, miscible) to 1-butanol (IV, about 77 g L⁻¹) to 1-hexanol (I, about 6 g L⁻¹) to 1-octanol (III, about 0.5 g L⁻¹). So <b>II > IV > I > III</b>. The reverse order comes from thinking bigger molecules have \"more\" to attract water; only the –OH does.",
+  "new": "Each has one –OH that hydrogen bonds with water, but the nonpolar chain gets longer from methanol (II, miscible) to 1-butanol (IV, about 77 g/L) to 1-hexanol (I, about 6 g/L) to 1-octanol (III, about 0.5 g/L). So <b>II > IV > I > III</b>. The reverse order comes from thinking bigger molecules have \"more\" to attract water; only the –OH does.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-625",
+  "field": "w",
+  "old": "<b>1,5-Pentanediol</b> has two –OH groups, one at each end, so it hydrogen bonds with water strongly enough to mix in all proportions. 1-Pentanol, with one –OH, dissolves only about 22 g L⁻¹; pentanal (one C=O, no O–H) about 12 g L⁻¹; pentane is insoluble. More polar groups on the same chain beat one polar group.",
+  "new": "<b>1,5-Pentanediol</b> has two –OH groups, one at each end, so it hydrogen bonds with water strongly enough to mix in all proportions. 1-Pentanol, with one –OH, dissolves only about 22 g/L; pentanal (one C=O, no O–H) about 12 g/L; pentane is insoluble. More polar groups on the same chain beat one polar group.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-626",
+  "field": "w",
+  "old": "The three alcohols hydrogen bond with water, and the shorter the chain the better: ethanol (III, miscible) > 1-butanol (IV, about 77 g L⁻¹) > 1-hexanol (I, about 6 g L⁻¹). Hexane (II) cannot hydrogen bond and is nearly insoluble: <b>III > IV > I > II</b>. Ranking IV above III assumes a bigger alcohol dissolves better; the extra CH<sub>2</sub> groups are nonpolar.",
+  "new": "The three alcohols hydrogen bond with water, and the shorter the chain the better: ethanol (III, miscible) > 1-butanol (IV, about 77 g/L) > 1-hexanol (I, about 6 g/L). Hexane (II) cannot hydrogen bond and is nearly insoluble: <b>III > IV > I > II</b>. Ranking IV above III assumes a bigger alcohol dissolves better; the extra CH<sub>2</sub> groups are nonpolar.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-627",
+  "field": "q",
+  "old": "1-Octanol, shown, has an –OH group but is almost insoluble in water (about 0.5 g L⁻¹). Why?",
+  "new": "1-Octanol, shown, has an –OH group but is almost insoluble in water (about 0.5 g/L). Why?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-627",
+  "field": "w",
+  "old": "The –OH does hydrogen bond with water, but the 8-carbon chain is nonpolar and must push water molecules apart without forming hydrogen bonds. <b>The large nonpolar part dominates</b>, so 1-octanol barely dissolves. The –OH works fine at the end of a chain (methanol and ethanol mix completely), and size alone is not the issue: glucose (180 g mol⁻¹) dissolves easily.",
+  "new": "The –OH does hydrogen bond with water, but the 8-carbon chain is nonpolar and must push water molecules apart without forming hydrogen bonds. <b>The large nonpolar part dominates</b>, so 1-octanol barely dissolves. The –OH works fine at the end of a chain (methanol and ethanol mix completely), and size alone is not the issue: glucose (180 g/mol) dissolves easily.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-627",
+  "field": "x[3]",
+  "old": "Size alone does not stop a molecule from dissolving: glucose (180 g mol⁻¹) dissolves easily. What matters is how much of the molecule is nonpolar.",
+  "new": "Size alone does not stop a molecule from dissolving: glucose (180 g/mol) dissolves easily. What matters is how much of the molecule is nonpolar.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-628",
+  "field": "w",
+  "old": "<b>Propylamine</b> mixes with water in all proportions: its –NH<sub>2</sub> both donates and accepts hydrogen bonds. 1-Chloropropane (about 2.7 g L⁻¹) and 1-propanethiol (about 1.9 g L⁻¹) are only slightly soluble because S and Cl do not form useful hydrogen bonds; the –SH looks like –OH but sulfur is not electronegative enough. Butane is nearly insoluble.",
+  "new": "<b>Propylamine</b> mixes with water in all proportions: its –NH<sub>2</sub> both donates and accepts hydrogen bonds. 1-Chloropropane (about 2.7 g/L) and 1-propanethiol (about 1.9 g/L) are only slightly soluble because S and Cl do not form useful hydrogen bonds; the –SH looks like –OH but sulfur is not electronegative enough. Butane is nearly insoluble.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-629",
+  "field": "q",
+  "old": "Benzoic acid is used to preserve liquid medicines and sodas. Which form shown is the <b>most</b> soluble in water?",
+  "new": "Benzoic acid is used to preserve liquid medicines and sodas. Which compound shown is the <b>most</b> soluble in water?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-629",
+  "field": "h",
+  "old": "An ionic compound dissolves by ion–dipole attractions, which are stronger than hydrogen bonds to one –COOH group.",
+  "new": "In water, each ion of an ionic compound is surrounded by water molecules. That attraction is stronger than hydrogen bonds to one –COOH group.",
+  "why": "The book does not use \"ion–dipole\"."
+ },
+ {
+  "id": "3B-629",
+  "field": "w",
+  "old": "<b>Sodium benzoate</b> is an ionic salt: the Na<sup>+</sup> and the –COO<sup>−</sup> group are each surrounded by water molecules, so it dissolves very well (over 500 g L⁻¹). That is why preservatives are added as the salt. Benzoic acid itself dissolves only about 3 g L⁻¹ because its benzene ring is nonpolar; chlorobenzene and toluene (about 0.5 g L⁻¹ each) cannot hydrogen bond with water at all.",
+  "new": "<b>Sodium benzoate</b> is an ionic salt: the Na<sup>+</sup> and the –COO<sup>−</sup> group are each surrounded by water molecules, so it dissolves very well (over 500 g/L). That is why preservatives are added as the salt. Benzoic acid itself dissolves only about 3 g/L because its benzene ring is nonpolar; chlorobenzene and toluene (about 0.5 g/L each) cannot hydrogen bond with water at all.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-630",
+  "field": "q",
+  "old": "Cholesterol, shown, is found in every cell membrane. How is cholesterol best described?",
+  "new": "Cholesterol, shown, is found in the membranes of your cells. How is cholesterol best described?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-631",
+  "field": "w",
+  "old": "Vitamin C (C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>) has <b>four –OH groups and two more O atoms on only six carbons</b>, so it hydrogen bonds extensively with water. Retinol (C<sub>20</sub>H<sub>30</sub>O) has a single –OH at the end of a 20-carbon hydrocarbon, so the nonpolar part wins. Retinol does have an O, and it is actually heavier (286 vs 176 g mol⁻¹); C=C bonds are nonpolar.",
+  "new": "Vitamin C (C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>) has <b>four –OH groups and two more O atoms on only six carbons</b>, so it hydrogen bonds extensively with water. Retinol (C<sub>20</sub>H<sub>30</sub>O) has a single –OH at the end of a 20-carbon hydrocarbon, so the nonpolar part wins. Retinol does have an O, and it is actually heavier (286 vs 176 g/mol); C=C bonds are nonpolar.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-631",
+  "field": "x[2]",
+  "old": "Vitamin C is actually the lighter molecule (176 vs 286 g mol⁻¹). Molar mass is not what controls solubility here.",
+  "new": "Vitamin C is actually the lighter molecule (176 vs 286 g/mol). Molar mass is not what controls solubility here.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-634",
+  "field": "w",
+  "old": "Only the <b>–COOH group</b> has O atoms: its O–H donates and both oxygens accept hydrogen bonds. The benzene ring, the isobutyl group and the CH<sub>3</sub> are all hydrocarbon and nonpolar. Because 12 of its 13 carbons are in nonpolar parts and only one group is polar, ibuprofen dissolves poorly in water (about 0.02 g L⁻¹).",
+  "new": "Only the <b>–COOH group</b> has O atoms: its O–H donates and both oxygens accept hydrogen bonds. The benzene ring, the isobutyl group and the CH<sub>3</sub> are all hydrocarbon and nonpolar. Because 12 of its 13 carbons are in nonpolar parts and only one group is polar, ibuprofen dissolves poorly in water (about 0.02 g/L).",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-637",
+  "field": "c[3]",
+  "old": "Its molar mass is over 1000 g mol⁻¹, too large to dissolve in water.",
+  "new": "Its molar mass is over 1000 g/mol, too large to dissolve in water.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-637",
+  "field": "w",
+  "old": "Propofol (C<sub>12</sub>H<sub>18</sub>O) has a <b>single –OH on a 12-carbon hydrocarbon</b>, and the two bulky isopropyl groups crowd around it, so the molecule is mostly nonpolar. It does have an oxygen that can hydrogen bond, so \"no O or N\" is wrong. It is a neutral molecule (not ionic), and its molar mass is only 178.3 g mol⁻¹.",
+  "new": "Propofol (C<sub>12</sub>H<sub>18</sub>O) has a <b>single –OH on a 12-carbon hydrocarbon</b>, and the two bulky isopropyl groups crowd around it, so the molecule is mostly nonpolar. It does have an oxygen that can hydrogen bond, so \"no O or N\" is wrong. It is a neutral molecule (not ionic), and its molar mass is only 178.3 g/mol.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-637",
+  "field": "x[3]",
+  "old": "Propofol is small: C<sub>12</sub>H<sub>18</sub>O is about 178 g mol⁻¹. Its insolubility comes from its mostly nonpolar structure.",
+  "new": "Propofol is small: C<sub>12</sub>H<sub>18</sub>O is about 178 g/mol. Its insolubility comes from its mostly nonpolar structure.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-638",
+  "field": "q",
+  "old": "Acetaminophen (I) dissolves in water at about 14 g L⁻¹, while ibuprofen (II) dissolves at only about 0.02 g L⁻¹. Which explanation fits their structures?",
+  "new": "Acetaminophen (I) dissolves in water at about 14 g/L, while ibuprofen (II) dissolves at only about 0.02 g/L. Which explanation fits their structures?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-640",
+  "field": "q",
+  "old": "<i>m</i>-Cresol is the preservative that keeps multi-dose insulin vials sterile. It is a phenol with a methyl group on the ring. Which structure is <i>m</i>-cresol?",
+  "new": "<i>m</i>-Cresol is a preservative in many multi-dose insulin vials. It keeps bacteria from growing in the vial. It is a phenol with a methyl group on the ring. Which structure is <i>m</i>-cresol?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-643",
+  "field": "w",
+  "old": "In <b><i>ortho</i>-dichlorobenzene</b> the two C–Cl dipoles are only 60° apart, so they add up to the largest total (about 2.5 D). In the <i>meta</i> isomer they are 120° apart and partly cancel (about 1.7 D), and in <i>para</i> they cancel completely (0 D). Two polar bonds are not automatically more polar than one: chlorobenzene (1.7 D) beats the <i>para</i> isomer.",
+  "new": "In <b><i>ortho</i>-dichlorobenzene</b> the two C–Cl dipoles are only 60° apart, so they add up to the largest total (about 2.5 D; D is the debye, the unit of dipole moment). In the <i>meta</i> isomer they are 120° apart and partly cancel (about 1.7 D), and in <i>para</i> they cancel completely (0 D). Two polar bonds are not automatically more polar than one: chlorobenzene (1.7 D) beats the <i>para</i> isomer.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-643",
+  "field": "x[1]",
+  "old": "In this <i>meta</i> isomer the C–Cl dipoles are 120° apart and partly cancel (about 1.7 D). Is there an isomer whose dipoles point more nearly the same way?",
+  "new": "In this <i>meta</i> isomer the C–Cl dipoles are 120° apart and partly cancel. Is there an isomer whose dipoles point more nearly the same way?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-643",
+  "field": "x[2]",
+  "old": "In this <i>para</i> isomer the two C–Cl dipoles point in exactly opposite directions and cancel completely: 0 D, nonpolar.",
+  "new": "In this <i>para</i> isomer the two C–Cl dipoles point in exactly opposite directions and cancel completely, so it is nonpolar.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-643",
+  "field": "x[3]",
+  "old": "Chlorobenzene's single C–Cl dipole gives about 1.7 D. Two dipoles that point nearly the same way can add up to more than one.",
+  "new": "Chlorobenzene has only one C–Cl dipole. Two dipoles that point nearly the same way can add up to more than one.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-644",
+  "field": "w",
+  "old": "III is <i>ortho</i> (C–F dipoles 60° apart, add strongly, about 2.5 D), I is <i>meta</i> (120°, partly cancel, about 1.6 D), II is <i>para</i> (180°, cancel to 0 D): <b>III > I > II</b>. Ranking <i>para</i> first assumes groups far apart give a bigger dipole, but opposite arrows cancel.",
+  "new": "III is <i>ortho</i> (C–F dipoles 60° apart, add strongly, about 2.5 D; D is the debye, the unit of dipole moment), I is <i>meta</i> (120°, partly cancel, about 1.6 D), II is <i>para</i> (180°, cancel to 0 D): <b>III > I > II</b>. Ranking <i>para</i> first assumes groups far apart give a bigger dipole, but opposite arrows cancel.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-644",
+  "field": "x[1]",
+  "old": "This order is upside down: it puts <i>para</i> first. In <i>para</i> the two C–F dipoles point in opposite directions and cancel to 0 D.",
+  "new": "This order is upside down: it puts <i>para</i> first. In <i>para</i> the two C–F dipoles point in opposite directions and cancel completely.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-644",
+  "field": "x[3]",
+  "old": "<i>Para</i> cannot rank above <i>meta</i>: <i>para</i> dipoles cancel completely (0 D), while <i>meta</i> dipoles only partly cancel.",
+  "new": "<i>Para</i> cannot rank above <i>meta</i>: <i>para</i> dipoles cancel completely, while <i>meta</i> dipoles only partly cancel.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-659",
+  "field": "w",
+  "old": "In <b>1-ethylcyclohexene</b> the ring carbon holding the ethyl group has no H, so H adds to its neighbor and Cl adds to the ethyl-bearing carbon, giving the product shown. In 3- and 4-ethylcyclohexene the C=C carbons have no ethyl group, so the Cl cannot end up on the ethyl-bearing carbon. Vinylcyclohexane puts Cl on the side chain by Markovnikov's rule, giving (1-chloroethyl)cyclohexane.",
+  "new": "In <b>1-ethylcyclohexene</b> the ring carbon holding the ethyl group has no H, so H adds to its neighbor and Cl adds to the ethyl-bearing carbon, giving the product shown. In 3- and 4-ethylcyclohexene the C=C carbons have no ethyl group, so the Cl cannot end up on the ethyl-bearing carbon. 1,2-Dimethylcyclohexene has two methyl groups in place of the ethyl group, so its product is 1-chloro-1,2-dimethylcyclohexane.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-659",
+  "field": "x[2]",
+  "old": "Here the C=C is in the side chain, not the ring. HCl would put the Cl on the side-chain carbon next to the ring, not on a ring carbon.",
+  "new": "This is 1,2-dimethylcyclohexene. It has two methyl groups and no ethyl group, so HCl gives 1-chloro-1,2-dimethylcyclohexane. Count the carbons on each branch of the product shown.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-659",
+  "field": "raw",
+  "old": "\"cs\":[{\"skel\":true,\"a\":[[\"C\",0,-0.443,0,0],[\"C\",1.017,0.66,0,0],[\"C\",2.481,0.33,0,0],[\"C\",3.498,1.432,0,0],[\"C\",4.961,1.102,0,0],[\"C\",5.407,-0.33,0,0],[\"C\",4.39,-1.432,0,0],[\"C\",2.926,-1.102,0,0]],\"b\":[[0,1,1],[1,2,1],[2,3,2],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,2,1]]},{\"skel\":true,\"a\":[[\"C\",0,-0.443,0,0],[\"C\",1.017,0.66,0,0],[\"C\",2.481,0.33,0,0],[\"C\",3.498,1.432,0,0],[\"C\",4.961,1.102,0,0],[\"C\",5.407,-0.33,0,0],[\"C\",4.39,-1.432,0,0],[\"C\",2.926,-1.102,0,0]],\"b\":[[0,1,1],[1,2,1],[2,3,1],[3,4,2],[4,5,1],[5,6,1],[6,7,1],[7,2,1]]},{\"skel\":true,\"a\":[[\"C\",0,-0.443,0,0],[\"C\",1.017,0.66,0,0],[\"C\",2.481,0.33,0,0],[\"C\",3.498,1.432,0,0],[\"C\",4.961,1.102,0,0],[\"C\",5.407,-0.33,0,0],[\"C\",4.39,-1.432,0,0],[\"C\",2.926,-1.102,0,0]],\"b\":[[0,1,2],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,2,1]]},{\"skel\":true,\"a\":[[\"C\",0,-0.443,0,0],[\"C\",1.017,0.66,0,0],[\"C\",2.481,0.33,0,0],[\"C\",3.498,1.432,0,0],[\"C\",4.961,1.102,0,0],[\"C\",5.407,-0.33,0,0],[\"C\",4.39,-1.432,0,0],[\"C\",2.926,-1.102,0,0]],\"b\":[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,2],[6,7,1],[7,2,1]]}]",
+  "new": "\"cs\":[{\"skel\":true,\"a\":[[\"C\",0.0,-0.443,0,0],[\"C\",1.017,0.66,0,0],[\"C\",2.481,0.33,0,0],[\"C\",3.498,1.432,0,0],[\"C\",4.961,1.102,0,0],[\"C\",5.407,-0.33,0,0],[\"C\",4.39,-1.432,0,0],[\"C\",2.926,-1.102,0,0]],\"b\":[[0,1,1],[1,2,1],[2,3,2],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,2,1]]},{\"skel\":true,\"a\":[[\"C\",0.0,-0.443,0,0],[\"C\",1.017,0.66,0,0],[\"C\",2.481,0.33,0,0],[\"C\",3.498,1.432,0,0],[\"C\",4.961,1.102,0,0],[\"C\",5.407,-0.33,0,0],[\"C\",4.39,-1.432,0,0],[\"C\",2.926,-1.102,0,0]],\"b\":[[0,1,1],[1,2,1],[2,3,1],[3,4,2],[4,5,1],[5,6,1],[6,7,1],[7,2,1]]},{\"skel\":true,\"a\":[[\"C\",-1.949,1.5,0,0],[\"C\",-0.65,0.75,0,0],[\"C\",-0.65,-0.75,0,0],[\"C\",-1.949,-1.5,0,0],[\"C\",0.65,-1.5,0,0],[\"C\",1.949,-0.75,0,0],[\"C\",1.949,0.75,0,0],[\"C\",0.65,1.5,0,0]],\"b\":[[0,1,1],[1,2,2],[2,3,1],[2,4,1],[4,5,1],[5,6,1],[6,7,1],[7,1,1]]},{\"skel\":true,\"a\":[[\"C\",0.0,-0.443,0,0],[\"C\",1.017,0.66,0,0],[\"C\",2.481,0.33,0,0],[\"C\",3.498,1.432,0,0],[\"C\",4.961,1.102,0,0],[\"C\",5.407,-0.33,0,0],[\"C\",4.39,-1.432,0,0],[\"C\",2.926,-1.102,0,0]],\"b\":[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,2],[6,7,1],[7,2,1]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-679",
+  "field": "w",
+  "old": "Each –SH loses its H and the two S atoms bond: 2 R–SH + [O] → <b>R–S–S–R</b> + H<sub>2</sub>O, here diisopropyl disulfide (the same S–S link joins cysteines in proteins). The sulfide has lost a sulfur atom, the peroxide has O in place of S, and dipropyl disulfide attaches S to the end carbon instead of the middle one.",
+  "new": "Each –SH loses its H and the two S atoms bond: 2 R–SH + [O] → <b>R–S–S–R</b> + H<sub>2</sub>O, here diisopropyl disulfide (the same S–S link joins cysteines in proteins). The thioether has lost a sulfur atom, the peroxide has O in place of S, and dipropyl disulfide attaches S to the end carbon instead of the middle one.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-718",
+  "field": "w",
+  "old": "One ring H is replaced by –NO<sub>2</sub>: <b>1,4-dichloro-2-nitrobenzene</b> + H<sub>2</sub>O. 4-Chloronitrobenzene has the –NO<sub>2</sub> replacing a Cl instead of an H. –NH<sub>2</sub> is not formed by nitration. Adding H–O and –NO<sub>2</sub> across a ring double bond is addition, which the aromatic ring resists.",
+  "new": "One ring H is replaced by –NO<sub>2</sub>: <b>1,4-dichloro-2-nitrobenzene</b> + H<sub>2</sub>O. 4-Chloronitrobenzene has the –NO<sub>2</sub> replacing a Cl instead of an H. –NH<sub>2</sub> is not formed by nitration. Adding –OH and –NO<sub>2</sub> across a ring double bond is addition, which the aromatic ring resists.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-719",
+  "field": "raw",
+  "old": "\"cs\":[{\"skel\":true,\"a\":[[\"C\",0,2.25,0,0],[\"C\",1.299,1.5,0,0],[\"C\",2.598,2.25,0,0],[\"C\",3.897,1.5,0,0],[\"C\",5.196,2.25,0,0],[\"C\",3.897,0,0,0],[\"C\",5.196,-0.75,0,0],[\"C\",2.598,-0.75,0,0],[\"Cl\",2.598,-2.25,0,0],[\"C\",1.299,0,0,0],[\"C\",0,-0.75,0,0]],\"b\":[[0,1,1],[1,2,2],[2,3,1],[3,4,1],[3,5,2],[5,6,1],[5,7,1],[7,8,1],[7,9,2],[9,10,1],[9,1,1]]},{\"skel\":true,\"a\":[[\"C\",0,2.25,0,0],[\"C\",1.299,1.5,0,0],[\"C\",2.598,2.25,0,0],[\"C\",3.897,1.5,0,0],[\"C\",5.196,2.25,0,0],[\"C\",3.897,0,0,0],[\"C\",5.196,-0.75,0,0],[\"C\",2.598,-0.75,0,0],[\"Cl\",2.598,-2.25,0,0],[\"C\",1.299,0,0,0],[\"C\",0.549,-1.299,0,0],[\"Cl\",-0.201,0,0,0]],\"b\":[[0,1,1],[1,2,2],[2,3,1],[3,4,1],[3,5,2],[5,6,1],[5,7,1],[7,8,1],[7,9,1],[9,10,1],[9,1,1],[9,11,1]]},{\"skel\":true,\"a\":[[\"Cl\",0.5,0.42,0,0],[\"C\",1.732,1.276,0,0],[\"C\",3.089,0.638,0,0],[\"C\",4.321,1.495,0,0],[\"C\",5.678,0.856,0,0],[\"C\",6.91,1.713,0,0],[\"C\",5.804,-0.638,0,0],[\"C\",7.162,-1.277,0,0],[\"C\",4.573,-1.495,0,0],[\"C\",3.215,-0.857,0,0],[\"C\",1.984,-1.713,0,0]],\"b\":[[0,1,1],[1,2,1],[2,3,1],[3,4,2],[4,5,1],[4,6,1],[6,7,1],[6,8,2],[8,9,1],[9,10,1],[9,2,2]]},{\"skel\":true,\"a\":[[\"C\",6,0,0,0],[\"C\",4.5,0,0,0],[\"C\",3.75,-1.299,0,0],[\"C\",4.5,-2.598,0,0],[\"C\",2.25,-1.299,0,0],[\"Cl\",1.5,-2.598,0,0],[\"C\",1.5,0,0,0],[\"C\",0,0,0,0],[\"C\",2.25,1.299,0,0],[\"C\",1.5,2.598,0,0],[\"C\",3.75,1.299,0,0],[\"Cl\",4.5,2.598,0,0]],\"b\":[[0,1,1],[1,2,2],[2,3,1],[2,4,1],[4,5,1],[4,6,2],[6,7,1],[6,8,1],[8,9,1],[8,10,2],[10,11,1],[10,1,1]]}]",
+  "new": "\"cs\":[{\"skel\":true,\"a\":[[\"C\",0.0,2.25,0,0],[\"C\",1.299,1.5,0,0],[\"C\",2.598,2.25,0,0],[\"C\",3.897,1.5,0,0],[\"C\",5.196,2.25,0,0],[\"C\",3.897,0.0,0,0],[\"C\",5.196,-0.75,0,0],[\"C\",2.598,-0.75,0,0],[\"Cl\",2.598,-2.25,0,0],[\"C\",1.299,0.0,0,0],[\"C\",0.0,-0.75,0,0]],\"b\":[[0,1,1],[1,2,2],[2,3,1],[3,4,1],[3,5,2],[5,6,1],[5,7,1],[7,8,1],[7,9,2],[9,10,1],[9,1,1]]},{\"skel\":true,\"a\":[[\"Cl\",0.01,2.659,0,0],[\"C\",0.098,1.162,0,0],[\"C\",-1.155,0.337,0,0],[\"C\",-1.749,1.714,0,0],[\"Cl\",-2.614,-0.009,0,0],[\"C\",-1.067,-1.16,0,0],[\"C\",-2.32,-1.985,0,0],[\"C\",0.273,-1.833,0,0],[\"C\",1.526,-1.008,0,0],[\"C\",2.867,-1.681,0,0],[\"C\",1.439,0.489,0,0],[\"C\",2.692,1.314,0,0]],\"b\":[[0,1,1],[1,2,1],[2,3,1],[2,4,1],[2,5,1],[5,6,1],[5,7,2],[7,8,1],[8,9,1],[8,10,2],[10,11,1],[10,1,1]]},{\"skel\":true,\"a\":[[\"Cl\",0.5,0.42,0,0],[\"C\",1.732,1.276,0,0],[\"C\",3.089,0.638,0,0],[\"C\",4.321,1.495,0,0],[\"C\",5.678,0.856,0,0],[\"C\",6.91,1.713,0,0],[\"C\",5.804,-0.638,0,0],[\"C\",7.162,-1.277,0,0],[\"C\",4.573,-1.495,0,0],[\"C\",3.215,-0.857,0,0],[\"C\",1.984,-1.713,0,0]],\"b\":[[0,1,1],[1,2,1],[2,3,1],[3,4,2],[4,5,1],[4,6,1],[6,7,1],[6,8,2],[8,9,1],[9,10,1],[9,2,2]]},{\"skel\":true,\"a\":[[\"C\",6.0,0.0,0,0],[\"C\",4.5,0.0,0,0],[\"C\",3.75,-1.299,0,0],[\"C\",4.5,-2.598,0,0],[\"C\",2.25,-1.299,0,0],[\"Cl\",1.5,-2.598,0,0],[\"C\",1.5,0.0,0,0],[\"C\",0.0,0.0,0,0],[\"C\",2.25,1.299,0,0],[\"C\",1.5,2.598,0,0],[\"C\",3.75,1.299,0,0],[\"Cl\",4.5,2.598,0,0]],\"b\":[[0,1,1],[1,2,2],[2,3,1],[2,4,1],[4,5,1],[4,6,2],[6,7,1],[6,8,1],[8,9,1],[8,10,2],[10,11,1],[10,1,1]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-745",
+  "field": "c[2]",
+  "old": "Polar acidic",
+  "new": "Acidic",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-745",
+  "field": "c[3]",
+  "old": "Polar basic",
+  "new": "Basic",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-746",
+  "field": "c[0]",
+  "old": "Polar acidic",
+  "new": "Acidic",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-746",
+  "field": "c[3]",
+  "old": "Polar basic",
+  "new": "Basic",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-747",
+  "field": "c[0]",
+  "old": "Polar basic",
+  "new": "Basic",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-747",
+  "field": "c[3]",
+  "old": "Polar acidic",
+  "new": "Acidic",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-748",
+  "field": "c[2]",
+  "old": "Polar acidic",
+  "new": "Acidic",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-748",
+  "field": "c[3]",
+  "old": "Polar basic",
+  "new": "Basic",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-749",
+  "field": "c[2]",
+  "old": "Polar acidic",
+  "new": "Acidic",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-749",
+  "field": "c[3]",
+  "old": "Polar basic",
+  "new": "Basic",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-763",
+  "field": "q",
+  "old": "The triglyceride shown (in \"MCT oil\" supplements) is heated with NaOH (saponification). What are the products?",
+  "new": "The triglyceride shown (in \"MCT oil\" supplements) is heated with excess NaOH (saponification). What are the products?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-764",
+  "field": "raw",
+  "old": "\"s\":[{\"skel\":true,\"a\":[[\"C\",0,1,0,0],[\"C\",0,0,0,0],[\"C\",0,-1,0,0],[\"O\",0.0,2.0,0,0],[\"C\",0.866,2.5,0,0],[\"C\",1.732,2.0,0,0],[\"C\",2.598,2.5,0,0],[\"C\",3.464,2.0,0,0],[\"C\",4.33,2.5,0,0],[\"C\",5.196,2.0,0,0],[\"C\",6.062,2.5,0,0],[\"C\",6.928,2.0,0,0],[\"C\",7.794,2.5,0,0],[\"C\",8.66,2.0,0,0],[\"C\",8.66,1.0,0,0],[\"C\",9.526,0.5,0,0],[\"C\",9.526,-0.5,0,0],[\"C\",10.392,-1.0,0,0],[\"C\",10.392,-2.0,0,0],[\"C\",11.258,-2.5,0,0],[\"C\",11.258,-3.5,0,0],[\"C\",12.124,-4.0,0,0],[\"O\",0.866,3.5,0,0],[\"O\",-0.866,-0.5,0,0],[\"C\",-1.732,-0.0,0,0],[\"C\",-2.598,-0.5,0,0],[\"C\",-3.464,-0.0,0,0],[\"C\",-4.33,-0.5,0,0],[\"C\",-5.196,-0.0,0,0],[\"C\",-6.062,-0.5,0,0],[\"C\",-6.928,-0.0,0,0],[\"C\",-7.794,-0.5,0,0],[\"C\",-8.66,-0.0,0,0],[\"C\",-9.526,-0.5,0,0],[\"C\",-9.526,-1.5,0,0],[\"C\",-10.392,-2.0,0,0],[\"C\",-10.392,-3.0,0,0],[\"C\",-11.258,-3.5,0,0],[\"C\",-11.258,-4.5,0,0],[\"C\",-12.124,-5.0,0,0],[\"C\",-12.124,-6.0,0,0],[\"C\",-12.99,-6.5,0,0],[\"O\",-1.732,1.0,0,0],[\"O\",0.0,-2.0,0,0],[\"C\",0.866,-2.5,0,0],[\"C\",0.866,-3.5,0,0],[\"C\",1.732,-4.0,0,0],[\"C\",1.732,-5.0,0,0],[\"C\",2.598,-5.5,0,0],[\"C\",2.598,-6.5,0,0],[\"C\",3.464,-7.0,0,0],[\"C\",3.464,-8.0,0,0],[\"C\",4.33,-8.5,0,0],[\"C\",4.33,-9.5,0,0],[\"C\",3.464,-10.0,0,0],[\"C\",3.464,-11.0,0,0],[\"C\",2.598,-11.5,0,0],[\"C\",2.598,-12.5,0,0],[\"C\",1.732,-13.0,0,0],[\"C\",1.732,-14.0,0,0],[\"C\",0.866,-14.5,0,0],[\"C\",0.866,-15.5,0,0],[\"O\",1.732,-2.0,0,0]],\"b\":[[0,1,1],[1,2,1],[0,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,10,1],[10,11,1],[11,12,1],[12,13,2],[13,14,1],[14,15,1],[15,16,1],[16,17,1],[17,18,1],[18,19,1],[19,20,1],[20,21,1],[4,22,2],[1,23,1],[23,24,1],[24,25,1],[25,26,1],[26,27,1],[27,28,1],[28,29,1],[29,30,1],[30,31,1],[31,32,1],[32,33,2],[33,34,1],[34,35,1],[35,36,1],[36,37,1],[37,38,1],[38,39,1],[39,40,1],[40,41,1],[24,42,2],[2,43,1],[43,44,1],[44,45,1],[45,46,1],[46,47,1],[47,48,1],[48,49,1],[49,50,1],[50,51,1],[51,52,1],[52,53,2],[53,54,1],[54,55,1],[55,56,1],[56,57,1],[57,58,1],[58,59,1],[59,60,1],[60,61,1],[44,62,2]]}]",
+  "new": "\"s\":[{\"skel\":true,\"a\":[[\"C\",0.5,1,0,0],[\"C\",0,0,0,0],[\"C\",0.5,-1,0,0],[\"O\",0.0,2.0,0,0],[\"C\",0.866,2.5,0,0],[\"C\",1.732,2.0,0,0],[\"C\",2.598,2.5,0,0],[\"C\",3.464,2.0,0,0],[\"C\",4.33,2.5,0,0],[\"C\",5.196,2.0,0,0],[\"C\",6.062,2.5,0,0],[\"C\",6.928,2.0,0,0],[\"C\",7.794,2.5,0,0],[\"C\",8.66,2.0,0,0],[\"C\",8.66,1.0,0,0],[\"C\",9.526,0.5,0,0],[\"C\",9.526,-0.5,0,0],[\"C\",10.392,-1.0,0,0],[\"C\",10.392,-2.0,0,0],[\"C\",11.258,-2.5,0,0],[\"C\",11.258,-3.5,0,0],[\"C\",12.124,-4.0,0,0],[\"O\",0.866,3.5,0,0],[\"O\",-0.866,-0.5,0,0],[\"C\",-1.732,-0.0,0,0],[\"C\",-2.598,-0.5,0,0],[\"C\",-3.464,-0.0,0,0],[\"C\",-4.33,-0.5,0,0],[\"C\",-5.196,-0.0,0,0],[\"C\",-6.062,-0.5,0,0],[\"C\",-6.928,-0.0,0,0],[\"C\",-7.794,-0.5,0,0],[\"C\",-8.66,-0.0,0,0],[\"C\",-9.526,-0.5,0,0],[\"C\",-9.526,-1.5,0,0],[\"C\",-10.392,-2.0,0,0],[\"C\",-10.392,-3.0,0,0],[\"C\",-11.258,-3.5,0,0],[\"C\",-11.258,-4.5,0,0],[\"C\",-12.124,-5.0,0,0],[\"C\",-12.124,-6.0,0,0],[\"C\",-12.99,-6.5,0,0],[\"O\",-1.732,1.0,0,0],[\"O\",0.0,-2.0,0,0],[\"C\",0.866,-2.5,0,0],[\"C\",0.866,-3.5,0,0],[\"C\",1.732,-4.0,0,0],[\"C\",1.732,-5.0,0,0],[\"C\",2.598,-5.5,0,0],[\"C\",2.598,-6.5,0,0],[\"C\",3.464,-7.0,0,0],[\"C\",3.464,-8.0,0,0],[\"C\",4.33,-8.5,0,0],[\"C\",4.33,-9.5,0,0],[\"C\",3.464,-10.0,0,0],[\"C\",3.464,-11.0,0,0],[\"C\",2.598,-11.5,0,0],[\"C\",2.598,-12.5,0,0],[\"C\",1.732,-13.0,0,0],[\"C\",1.732,-14.0,0,0],[\"C\",0.866,-14.5,0,0],[\"C\",0.866,-15.5,0,0],[\"O\",1.732,-2.0,0,0]],\"b\":[[0,1,1],[1,2,1],[0,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,10,1],[10,11,1],[11,12,1],[12,13,2],[13,14,1],[14,15,1],[15,16,1],[16,17,1],[17,18,1],[18,19,1],[19,20,1],[20,21,1],[4,22,2],[1,23,1],[23,24,1],[24,25,1],[25,26,1],[26,27,1],[27,28,1],[28,29,1],[29,30,1],[30,31,1],[31,32,1],[32,33,2],[33,34,1],[34,35,1],[35,36,1],[36,37,1],[37,38,1],[38,39,1],[39,40,1],[40,41,1],[24,42,2],[2,43,1],[43,44,1],[44,45,1],[45,46,1],[46,47,1],[47,48,1],[48,49,1],[49,50,1],[50,51,1],[51,52,1],[52,53,2],[53,54,1],[54,55,1],[55,56,1],[56,57,1],[57,58,1],[58,59,1],[59,60,1],[60,61,1],[44,62,2]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-777",
+  "field": "h",
+  "old": "Compare each chiral carbon. Are both wedges/dashes switched, or only one? Then ask whether the molecule has an internal mirror plane.",
+  "new": "Compare each chiral carbon. Are both wedges/dashes switched, or only one?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-777",
+  "field": "w",
+  "old": "Both wedge/dash bonds are switched, so II is the mirror image of I. This form of 2,3-butanediol has no internal mirror plane, so the mirror image is not superimposable: <b>enantiomers</b>.",
+  "new": "Both wedge/dash bonds are switched, so II is the mirror image of I. No turn or flip of II makes it match I, so the mirror image is not superimposable: <b>enantiomers</b>.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-777",
+  "field": "x[2]",
+  "old": "Identical would require II to be superimposable on I. Ask whether this form of 2,3-butanediol has an internal mirror plane.",
+  "new": "Identical would require II to be superimposable on I. Try turning II on the page and flipping it over: neither makes it match I.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-779",
+  "field": "w",
+  "old": "II is the reflection of I in a vertical mirror: the left–right layout is reversed and the wedges stay wedges. This form of 2,3-dibromobutane has no internal mirror plane, so the reflection is not superimposable: <b>enantiomers</b>.",
+  "new": "II is the reflection of I in a vertical mirror: the left–right layout is reversed and the wedges stay wedges. No turn or flip of II makes it match I, so the reflection is not superimposable: <b>enantiomers</b>.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-779",
+  "field": "x[2]",
+  "old": "II is the mirror image of I. This form of 2,3-dibromobutane has no internal mirror plane, so check whether the reflection can be superimposed.",
+  "new": "II is the mirror image of I. Try turning II on the page and flipping it over: neither makes it match I, so they are not the same compound.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-784",
+  "field": "h",
+  "old": "Both methyls change between wedge and dash. Is this ring compound cis or trans, and does it have an internal mirror plane?",
+  "new": "Both methyls change between wedge and dash. Is the ring compound cis or trans in each drawing? Then compare the two chiral carbons one at a time.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-784",
+  "field": "w",
+  "old": "In I one methyl is a wedge and one is a dash (trans); in II both are switched. The trans isomer has no internal mirror plane, so switching both chiral carbons gives a non-superimposable mirror image: <b>enantiomers</b>.",
+  "new": "In I one methyl is a wedge and one is a dash (trans); in II both are switched. Switching both chiral carbons gives the mirror image, and no turn or flip makes the two trans drawings match: <b>enantiomers</b>.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-784",
+  "field": "x[2]",
+  "old": "This trans compound has no internal mirror plane, so switching both chiral carbons gives a different 3-D arrangement, not the same molecule.",
+  "new": "Switching both chiral carbons of this trans compound gives its mirror image, and no turn or flip makes that match the original, so it is not the same molecule.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-787",
+  "field": "w",
+  "old": "Both are trans (one OH wedge, one dash). After turning II 180° in the page, each OH sits where it does in I but with the opposite wedge/dash. Both chiral carbons are switched and trans-1,2-cyclopentanediol has no mirror plane, so they are <b>enantiomers</b>.",
+  "new": "Both are trans (one OH wedge, one dash). After turning II 180° in the page, each OH sits where it does in I but with the opposite wedge/dash. Both chiral carbons are switched, and no turn or flip makes the two match, so they are <b>enantiomers</b>.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-787",
+  "field": "x[2]",
+  "old": "Both are trans, and trans-1,2-cyclopentanediol has no internal mirror plane. After lining them up, every wedge/dash is opposite, so they are not superimposable.",
+  "new": "Both are trans. After lining them up, every wedge/dash is opposite, so they are mirror images that cannot be superimposed.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-812",
+  "field": "w",
+  "old": "With the inhibitor (curve 2) the rate is lower at low [substrate], but at high [substrate] the two curves approach the <b>same maximum rate</b>. Extra substrate outcompetes the inhibitor for the active site, so it is a <b>competitive inhibitor</b>. A noncompetitive inhibitor would lower the maximum rate at every [substrate]; an irreversible inhibitor would not be reversed by substrate.",
+  "new": "With the inhibitor (curve 2) the rate is lower at low [substrate], but at high [substrate] the two curves approach the <b>same maximum rate</b>. Extra substrate outcompetes the inhibitor for the active site, so it is a <b>competitive inhibitor</b>. A noncompetitive inhibitor would lower the maximum rate, so curve 2 would level off below curve 1; an irreversible inhibitor would not be reversed by substrate.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-812",
+  "field": "x[1]",
+  "old": "A noncompetitive inhibitor lowers the maximum rate at every substrate concentration. Look at where the two curves end up at high [substrate].",
+  "new": "A noncompetitive inhibitor lowers the maximum rate, so its curve stays below curve 1 however much substrate is added. Look at where the two curves end up at high [substrate].",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-819",
+  "field": "w",
+  "old": "Both curves start at the same reactant energy and end at the same product energy, so <b>ΔH is unchanged</b> (−20 kJ mol<sup>−1</sup> either way). The enzyme provides a path with a lower peak: it <b>lowers the activation energy</b>. A catalyst never changes the energy of reactants or products, so it cannot make a reaction more exothermic.",
+  "new": "Both curves start at the same reactant energy and end at the same product energy, so <b>ΔH is unchanged</b> (−20 kJ/mol either way). The enzyme provides a path with a lower peak: it <b>lowers the activation energy</b>. A catalyst never changes the energy of reactants or products, so it cannot make a reaction more exothermic.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-819",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"plot\",\"x\":{\"label\":\"Reaction progress\",\"min\":0,\"max\":10,\"ticks\":[]},\"y\":{\"label\":\"Energy (kJ mol⁻¹)\",\"min\":0,\"max\":130,\"ticks\":[0,20,40,60,80,100,120]},\"series\":[{\"label\":\"1\",\"pts\":[[0,40],[0.1,40],[0.2,40],[0.3,40],[0.4,40],[0.5,40],[0.6,40],[0.7,40],[0.8,40],[0.9,40],[1,40],[1.1,40],[1.2,40],[1.3,40],[1.4,40],[1.5,40],[1.733,40.76],[1.967,43.03],[2.2,46.68],[2.433,51.58],[2.667,57.5],[2.9,64.18],[3.133,71.34],[3.367,78.66],[3.6,85.82],[3.833,92.5],[4.067,98.42],[4.3,103.32],[4.533,106.97],[4.767,109.24],[5,110],[5.233,109.02],[5.467,106.11],[5.7,101.41],[5.933,95.11],[6.167,87.5],[6.4,78.91],[6.633,69.7],[6.867,60.3],[7.1,51.09],[7.333,42.5],[7.567,34.89],[7.8,28.59],[8.033,23.89],[8.267,20.98],[8.5,20],[8.6,20],[8.7,20],[8.8,20],[8.9,20],[9,20],[9.1,20],[9.2,20],[9.3,20],[9.4,20],[9.5,20],[9.6,20],[9.7,20],[9.8,20],[9.9,20],[10,20]],\"labelAt\":30,\"dx\":22,\"dy\":-8},{\"label\":\"2\",\"pts\":[[0,40],[0.1,40],[0.2,40],[0.3,40],[0.4,40],[0.5,40],[0.6,40],[0.7,40],[0.8,40],[0.9,40],[1,40],[1.1,40],[1.2,40],[1.3,40],[1.4,40],[1.5,40],[1.733,40.33],[1.967,41.3],[2.2,42.86],[2.433,44.96],[2.667,47.5],[2.9,50.36],[3.133,53.43],[3.367,56.57],[3.6,59.64],[3.833,62.5],[4.067,65.04],[4.3,67.14],[4.533,68.7],[4.767,69.67],[5,70],[5.233,69.45],[5.467,67.84],[5.7,65.23],[5.933,61.73],[6.167,57.5],[6.4,52.73],[6.633,47.61],[6.867,42.39],[7.1,37.27],[7.333,32.5],[7.567,28.27],[7.8,24.77],[8.033,22.16],[8.267,20.55],[8.5,20],[8.6,20],[8.7,20],[8.8,20],[8.9,20],[9,20],[9.1,20],[9.2,20],[9.3,20],[9.4,20],[9.5,20],[9.6,20],[9.7,20],[9.8,20],[9.9,20],[10,20]],\"labelAt\":30,\"dx\":22,\"dy\":18}],\"mono\":true,\"grid\":true,\"marks\":[[1.2,31,\"reactants\"],[8.6,12,\"products\"]]}]",
+  "new": "\"f\":[{\"type\":\"plot\",\"x\":{\"label\":\"Reaction progress\",\"min\":0,\"max\":10,\"ticks\":[]},\"y\":{\"label\":\"Energy (kJ/mol)\",\"min\":0,\"max\":130,\"ticks\":[0,20,40,60,80,100,120]},\"series\":[{\"label\":\"1\",\"pts\":[[0.0,40.0],[0.1,40.0],[0.2,40.0],[0.3,40.0],[0.4,40.0],[0.5,40.0],[0.6,40.0],[0.7,40.0],[0.8,40.0],[0.9,40.0],[1.0,40.0],[1.1,40.0],[1.2,40.0],[1.3,40.0],[1.4,40.0],[1.5,40.0],[1.733,40.76],[1.967,43.03],[2.2,46.68],[2.433,51.58],[2.667,57.5],[2.9,64.18],[3.133,71.34],[3.367,78.66],[3.6,85.82],[3.833,92.5],[4.067,98.42],[4.3,103.32],[4.533,106.97],[4.767,109.24],[5.0,110.0],[5.233,109.02],[5.467,106.11],[5.7,101.41],[5.933,95.11],[6.167,87.5],[6.4,78.91],[6.633,69.7],[6.867,60.3],[7.1,51.09],[7.333,42.5],[7.567,34.89],[7.8,28.59],[8.033,23.89],[8.267,20.98],[8.5,20.0],[8.6,20.0],[8.7,20.0],[8.8,20.0],[8.9,20.0],[9.0,20.0],[9.1,20.0],[9.2,20.0],[9.3,20.0],[9.4,20.0],[9.5,20.0],[9.6,20.0],[9.7,20.0],[9.8,20.0],[9.9,20.0],[10.0,20.0]],\"labelAt\":30,\"dx\":22,\"dy\":-8},{\"label\":\"2\",\"pts\":[[0.0,40.0],[0.1,40.0],[0.2,40.0],[0.3,40.0],[0.4,40.0],[0.5,40.0],[0.6,40.0],[0.7,40.0],[0.8,40.0],[0.9,40.0],[1.0,40.0],[1.1,40.0],[1.2,40.0],[1.3,40.0],[1.4,40.0],[1.5,40.0],[1.733,40.33],[1.967,41.3],[2.2,42.86],[2.433,44.96],[2.667,47.5],[2.9,50.36],[3.133,53.43],[3.367,56.57],[3.6,59.64],[3.833,62.5],[4.067,65.04],[4.3,67.14],[4.533,68.7],[4.767,69.67],[5.0,70.0],[5.233,69.45],[5.467,67.84],[5.7,65.23],[5.933,61.73],[6.167,57.5],[6.4,52.73],[6.633,47.61],[6.867,42.39],[7.1,37.27],[7.333,32.5],[7.567,28.27],[7.8,24.77],[8.033,22.16],[8.267,20.55],[8.5,20.0],[8.6,20.0],[8.7,20.0],[8.8,20.0],[8.9,20.0],[9.0,20.0],[9.1,20.0],[9.2,20.0],[9.3,20.0],[9.4,20.0],[9.5,20.0],[9.6,20.0],[9.7,20.0],[9.8,20.0],[9.9,20.0],[10.0,20.0]],\"labelAt\":30,\"dx\":22,\"dy\":18}],\"mono\":true,\"grid\":true,\"marks\":[[1.2,31,\"reactants\"],[8.6,12,\"products\"]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-820",
+  "field": "c[0]",
+  "old": "35 kJ mol<sup>−1</sup>",
+  "new": "35 kJ/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-820",
+  "field": "c[1]",
+  "old": "60 kJ mol<sup>−1</sup>",
+  "new": "60 kJ/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-820",
+  "field": "c[2]",
+  "old": "25 kJ mol<sup>−1</sup>",
+  "new": "25 kJ/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-820",
+  "field": "c[3]",
+  "old": "45 kJ mol<sup>−1</sup>",
+  "new": "45 kJ/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-820",
+  "field": "w",
+  "old": "E<sub>a</sub>(no enzyme) = 90 − 30 = 60 kJ mol<sup>−1</sup>; E<sub>a</sub>(enzyme) = 55 − 30 = 25 kJ mol<sup>−1</sup>. The decrease is 60 − 25 = <b>35 kJ mol<sup>−1</sup></b>. 60 and 25 are the two activation energies themselves, not the difference; 45 comes from measuring the catalyzed peak from the products instead of the reactants.",
+  "new": "E<sub>a</sub>(no enzyme) = 90 − 30 = 60 kJ/mol; E<sub>a</sub>(enzyme) = 55 − 30 = 25 kJ/mol. The decrease is 60 − 25 = <b>35 kJ/mol</b>. 60 and 25 are the two activation energies themselves, not the difference; 45 comes from measuring the catalyzed peak from the products instead of the reactants.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-820",
+  "field": "x[1]",
+  "old": "60 kJ mol<sup>−1</sup> is the activation energy without the enzyme. The question asks how much the enzyme lowers it.",
+  "new": "60 kJ/mol is the activation energy without the enzyme. The question asks how much the enzyme lowers it.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-820",
+  "field": "x[2]",
+  "old": "25 kJ mol<sup>−1</sup> is the activation energy with the enzyme. Subtract it from the uncatalyzed activation energy.",
+  "new": "25 kJ/mol is the activation energy with the enzyme. Subtract it from the uncatalyzed activation energy.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-820",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"plot\",\"x\":{\"label\":\"Reaction progress\",\"min\":0,\"max\":10,\"ticks\":[]},\"y\":{\"label\":\"Energy (kJ mol⁻¹)\",\"min\":0,\"max\":100,\"ticks\":[0,10,20,30,40,50,60,70,80,90,100]},\"series\":[{\"label\":\"1\",\"pts\":[[0,30],[0.1,30],[0.2,30],[0.3,30],[0.4,30],[0.5,30],[0.6,30],[0.7,30],[0.8,30],[0.9,30],[1,30],[1.1,30],[1.2,30],[1.3,30],[1.4,30],[1.5,30],[1.733,30.66],[1.967,32.59],[2.2,35.73],[2.433,39.93],[2.667,45],[2.9,50.73],[3.133,56.86],[3.367,63.14],[3.6,69.27],[3.833,75],[4.067,80.07],[4.3,84.27],[4.533,87.41],[4.767,89.34],[5,90],[5.233,89.13],[5.467,86.54],[5.7,82.36],[5.933,76.77],[6.167,70],[6.4,62.36],[6.633,54.18],[6.867,45.82],[7.1,37.64],[7.333,30],[7.567,23.23],[7.8,17.64],[8.033,13.46],[8.267,10.87],[8.5,10],[8.6,10],[8.7,10],[8.8,10],[8.9,10],[9,10],[9.1,10],[9.2,10],[9.3,10],[9.4,10],[9.5,10],[9.6,10],[9.7,10],[9.8,10],[9.9,10],[10,10]],\"labelAt\":30,\"dx\":22,\"dy\":-6},{\"label\":\"2\",\"pts\":[[0,30],[0.1,30],[0.2,30],[0.3,30],[0.4,30],[0.5,30],[0.6,30],[0.7,30],[0.8,30],[0.9,30],[1,30],[1.1,30],[1.2,30],[1.3,30],[1.4,30],[1.5,30],[1.733,30.27],[1.967,31.08],[2.2,32.39],[2.433,34.14],[2.667,36.25],[2.9,38.64],[3.133,41.19],[3.367,43.81],[3.6,46.36],[3.833,48.75],[4.067,50.86],[4.3,52.61],[4.533,53.92],[4.767,54.73],[5,55],[5.233,54.51],[5.467,53.05],[5.7,50.7],[5.933,47.56],[6.167,43.75],[6.4,39.45],[6.633,34.85],[6.867,30.15],[7.1,25.55],[7.333,21.25],[7.567,17.44],[7.8,14.3],[8.033,11.95],[8.267,10.49],[8.5,10],[8.6,10],[8.7,10],[8.8,10],[8.9,10],[9,10],[9.1,10],[9.2,10],[9.3,10],[9.4,10],[9.5,10],[9.6,10],[9.7,10],[9.8,10],[9.9,10],[10,10]],\"labelAt\":30,\"dx\":22,\"dy\":18}],\"mono\":true,\"grid\":true}]",
+  "new": "\"f\":[{\"type\":\"plot\",\"x\":{\"label\":\"Reaction progress\",\"min\":0,\"max\":10,\"ticks\":[]},\"y\":{\"label\":\"Energy (kJ/mol)\",\"min\":0,\"max\":100,\"ticks\":[0,10,20,30,40,50,60,70,80,90,100]},\"series\":[{\"label\":\"1\",\"pts\":[[0.0,30.0],[0.1,30.0],[0.2,30.0],[0.3,30.0],[0.4,30.0],[0.5,30.0],[0.6,30.0],[0.7,30.0],[0.8,30.0],[0.9,30.0],[1.0,30.0],[1.1,30.0],[1.2,30.0],[1.3,30.0],[1.4,30.0],[1.5,30.0],[1.733,30.66],[1.967,32.59],[2.2,35.73],[2.433,39.93],[2.667,45.0],[2.9,50.73],[3.133,56.86],[3.367,63.14],[3.6,69.27],[3.833,75.0],[4.067,80.07],[4.3,84.27],[4.533,87.41],[4.767,89.34],[5.0,90.0],[5.233,89.13],[5.467,86.54],[5.7,82.36],[5.933,76.77],[6.167,70.0],[6.4,62.36],[6.633,54.18],[6.867,45.82],[7.1,37.64],[7.333,30.0],[7.567,23.23],[7.8,17.64],[8.033,13.46],[8.267,10.87],[8.5,10.0],[8.6,10.0],[8.7,10.0],[8.8,10.0],[8.9,10.0],[9.0,10.0],[9.1,10.0],[9.2,10.0],[9.3,10.0],[9.4,10.0],[9.5,10.0],[9.6,10.0],[9.7,10.0],[9.8,10.0],[9.9,10.0],[10.0,10.0]],\"labelAt\":30,\"dx\":22,\"dy\":-6},{\"label\":\"2\",\"pts\":[[0.0,30.0],[0.1,30.0],[0.2,30.0],[0.3,30.0],[0.4,30.0],[0.5,30.0],[0.6,30.0],[0.7,30.0],[0.8,30.0],[0.9,30.0],[1.0,30.0],[1.1,30.0],[1.2,30.0],[1.3,30.0],[1.4,30.0],[1.5,30.0],[1.733,30.27],[1.967,31.08],[2.2,32.39],[2.433,34.14],[2.667,36.25],[2.9,38.64],[3.133,41.19],[3.367,43.81],[3.6,46.36],[3.833,48.75],[4.067,50.86],[4.3,52.61],[4.533,53.92],[4.767,54.73],[5.0,55.0],[5.233,54.51],[5.467,53.05],[5.7,50.7],[5.933,47.56],[6.167,43.75],[6.4,39.45],[6.633,34.85],[6.867,30.15],[7.1,25.55],[7.333,21.25],[7.567,17.44],[7.8,14.3],[8.033,11.95],[8.267,10.49],[8.5,10.0],[8.6,10.0],[8.7,10.0],[8.8,10.0],[8.9,10.0],[9.0,10.0],[9.1,10.0],[9.2,10.0],[9.3,10.0],[9.4,10.0],[9.5,10.0],[9.6,10.0],[9.7,10.0],[9.8,10.0],[9.9,10.0],[10.0,10.0]],\"labelAt\":30,\"dx\":22,\"dy\":18}],\"mono\":true,\"grid\":true}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-821",
+  "field": "h",
+  "old": "Induced fit says the active site is flexible: binding the substrate changes the shape of the active site slightly.",
+  "new": "One description is the older lock-and-key model. Induced fit differs from it in one way: is the active site rigid or flexible?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-822",
+  "field": "h",
+  "old": "Which coenzyme carries acetyl and other acyl groups (as in acetyl CoA) and has pantothenic acid built into it?",
+  "new": "Two of the choices carry hydrogen and one carries amino groups. Which one is left to carry acyl groups?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-825",
+  "field": "q",
+  "old": "A drug irreversibly inhibits enzyme 3 of the pathway shown. Which change in the concentrations of the intermediates is expected?",
+  "new": "A drug irreversibly inhibits enzyme 3 of the pathway shown. Which change in the concentrations of the compounds in the pathway is expected?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-838",
+  "field": "w",
+  "old": "Structure II (oleic acid) has a <b>cis double bond</b> that puts a kink in the chain; kinked chains cannot stack as closely, so the dispersion forces between molecules are weaker and the <b>melting point is lower</b> (oleic 13 °C vs stearic 70 °C). Both acids have 18 carbons, so chain length is not the reason.",
+  "new": "Structure II (oleic acid) has a <b>cis double bond</b> that puts a kink in the chain; kinked chains cannot stack as closely, so the dispersion forces between molecules are weaker and the <b>melting point is lower</b> (oleic 13 °C vs stearic 69 °C). Both acids have 18 carbons, so chain length is not the reason.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-841",
+  "field": "h",
+  "old": "Lipase hydrolyzes every ester bond. Count the carbons in each acyl chain to see how many kinds of fatty acid there are.",
+  "new": "Complete hydrolysis breaks every ester bond. Count the carbons in each acyl chain to see how many kinds of fatty acid there are.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-842",
+  "field": "raw",
+  "old": "\"s\":[{\"skel\":true,\"a\":[[\"C\",0,1,0,0],[\"C\",0,0,0,0],[\"C\",0,-1,0,0],[\"O\",0.0,2.0,0,0],[\"C\",0.866,2.5,0,0],[\"C\",1.732,2.0,0,0],[\"C\",2.598,2.5,0,0],[\"C\",3.464,2.0,0,0],[\"C\",4.33,2.5,0,0],[\"C\",5.196,2.0,0,0],[\"C\",6.062,2.5,0,0],[\"C\",6.928,2.0,0,0],[\"C\",7.794,2.5,0,0],[\"C\",8.66,2.0,0,0],[\"C\",8.66,1.0,0,0],[\"C\",9.526,0.5,0,0],[\"C\",9.526,-0.5,0,0],[\"C\",8.66,-1.0,0,0],[\"C\",8.66,-2.0,0,0],[\"C\",7.794,-2.5,0,0],[\"C\",7.794,-3.5,0,0],[\"C\",6.928,-4.0,0,0],[\"O\",0.866,3.5,0,0],[\"O\",-0.866,-0.5,0,0],[\"C\",-1.732,-0.0,0,0],[\"C\",-2.598,-0.5,0,0],[\"C\",-3.464,-0.0,0,0],[\"C\",-4.33,-0.5,0,0],[\"C\",-5.196,-0.0,0,0],[\"C\",-6.062,-0.5,0,0],[\"C\",-6.928,-0.0,0,0],[\"C\",-7.794,-0.5,0,0],[\"C\",-8.66,-0.0,0,0],[\"C\",-9.526,-0.5,0,0],[\"C\",-10.392,-0.0,0,0],[\"C\",-11.258,-0.5,0,0],[\"C\",-12.124,-0.0,0,0],[\"C\",-12.99,-0.5,0,0],[\"C\",-13.856,-0.0,0,0],[\"C\",-14.722,-0.5,0,0],[\"C\",-15.588,-0.0,0,0],[\"C\",-16.454,-0.5,0,0],[\"O\",-1.732,1.0,0,0],[\"O\",0.0,-2.0,0,0],[\"C\",0.866,-2.5,0,0],[\"C\",0.866,-3.5,0,0],[\"C\",1.732,-4.0,0,0],[\"C\",1.732,-5.0,0,0],[\"C\",2.598,-5.5,0,0],[\"C\",2.598,-6.5,0,0],[\"C\",3.464,-7.0,0,0],[\"C\",3.464,-8.0,0,0],[\"C\",4.33,-8.5,0,0],[\"C\",4.33,-9.5,0,0],[\"C\",3.464,-10.0,0,0],[\"C\",3.464,-11.0,0,0],[\"C\",2.598,-11.5,0,0],[\"C\",2.598,-12.5,0,0],[\"C\",1.732,-13.0,0,0],[\"C\",1.732,-14.0,0,0],[\"C\",0.866,-14.5,0,0],[\"C\",0.866,-15.5,0,0],[\"O\",1.732,-2.0,0,0]],\"b\":[[0,1,1],[1,2,1],[0,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,10,1],[10,11,1],[11,12,1],[12,13,2],[13,14,1],[14,15,1],[15,16,2],[16,17,1],[17,18,1],[18,19,1],[19,20,1],[20,21,1],[4,22,2],[1,23,1],[23,24,1],[24,25,1],[25,26,1],[26,27,1],[27,28,1],[28,29,1],[29,30,1],[30,31,1],[31,32,1],[32,33,1],[33,34,1],[34,35,1],[35,36,1],[36,37,1],[37,38,1],[38,39,1],[39,40,1],[40,41,1],[24,42,2],[2,43,1],[43,44,1],[44,45,1],[45,46,1],[46,47,1],[47,48,1],[48,49,1],[49,50,1],[50,51,1],[51,52,1],[52,53,2],[53,54,1],[54,55,1],[55,56,1],[56,57,1],[57,58,1],[58,59,1],[59,60,1],[60,61,1],[44,62,2]]}]",
+  "new": "\"s\":[{\"skel\":true,\"a\":[[\"C\",0.5,1,0,0],[\"C\",0,0,0,0],[\"C\",0.5,-1,0,0],[\"O\",0.0,2.0,0,0],[\"C\",0.866,2.5,0,0],[\"C\",1.732,2.0,0,0],[\"C\",2.598,2.5,0,0],[\"C\",3.464,2.0,0,0],[\"C\",4.33,2.5,0,0],[\"C\",5.196,2.0,0,0],[\"C\",6.062,2.5,0,0],[\"C\",6.928,2.0,0,0],[\"C\",7.794,2.5,0,0],[\"C\",8.66,2.0,0,0],[\"C\",8.66,1.0,0,0],[\"C\",9.526,0.5,0,0],[\"C\",9.526,-0.5,0,0],[\"C\",8.66,-1.0,0,0],[\"C\",8.66,-2.0,0,0],[\"C\",7.794,-2.5,0,0],[\"C\",7.794,-3.5,0,0],[\"C\",6.928,-4.0,0,0],[\"O\",0.866,3.5,0,0],[\"O\",-0.866,-0.5,0,0],[\"C\",-1.732,-0.0,0,0],[\"C\",-2.598,-0.5,0,0],[\"C\",-3.464,-0.0,0,0],[\"C\",-4.33,-0.5,0,0],[\"C\",-5.196,-0.0,0,0],[\"C\",-6.062,-0.5,0,0],[\"C\",-6.928,-0.0,0,0],[\"C\",-7.794,-0.5,0,0],[\"C\",-8.66,-0.0,0,0],[\"C\",-9.526,-0.5,0,0],[\"C\",-10.392,-0.0,0,0],[\"C\",-11.258,-0.5,0,0],[\"C\",-12.124,-0.0,0,0],[\"C\",-12.99,-0.5,0,0],[\"C\",-13.856,-0.0,0,0],[\"C\",-14.722,-0.5,0,0],[\"C\",-15.588,-0.0,0,0],[\"C\",-16.454,-0.5,0,0],[\"O\",-1.732,1.0,0,0],[\"O\",0.0,-2.0,0,0],[\"C\",0.866,-2.5,0,0],[\"C\",0.866,-3.5,0,0],[\"C\",1.732,-4.0,0,0],[\"C\",1.732,-5.0,0,0],[\"C\",2.598,-5.5,0,0],[\"C\",2.598,-6.5,0,0],[\"C\",3.464,-7.0,0,0],[\"C\",3.464,-8.0,0,0],[\"C\",4.33,-8.5,0,0],[\"C\",4.33,-9.5,0,0],[\"C\",3.464,-10.0,0,0],[\"C\",3.464,-11.0,0,0],[\"C\",2.598,-11.5,0,0],[\"C\",2.598,-12.5,0,0],[\"C\",1.732,-13.0,0,0],[\"C\",1.732,-14.0,0,0],[\"C\",0.866,-14.5,0,0],[\"C\",0.866,-15.5,0,0],[\"O\",1.732,-2.0,0,0]],\"b\":[[0,1,1],[1,2,1],[0,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,10,1],[10,11,1],[11,12,1],[12,13,2],[13,14,1],[14,15,1],[15,16,2],[16,17,1],[17,18,1],[18,19,1],[19,20,1],[20,21,1],[4,22,2],[1,23,1],[23,24,1],[24,25,1],[25,26,1],[26,27,1],[27,28,1],[28,29,1],[29,30,1],[30,31,1],[31,32,1],[32,33,1],[33,34,1],[34,35,1],[35,36,1],[36,37,1],[37,38,1],[38,39,1],[39,40,1],[40,41,1],[24,42,2],[2,43,1],[43,44,1],[44,45,1],[45,46,1],[46,47,1],[47,48,1],[48,49,1],[49,50,1],[50,51,1],[51,52,1],[52,53,2],[53,54,1],[54,55,1],[55,56,1],[56,57,1],[57,58,1],[58,59,1],[59,60,1],[60,61,1],[44,62,2]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-860",
+  "field": "w",
+  "old": "Curve 2 lies to the right: at any O<sub>2</sub> pressure hemoglobin is <b>less saturated</b>, so it holds O<sub>2</sub> less tightly and unloads it more readily where CO<sub>2</sub> and H<sup>+</sup> are high (the Bohr effect), delivering O<sub>2</sub> where it is needed. Curve 2 still reaches high saturation at high O<sub>2</sub> pressure, so hemoglobin is not denatured.",
+  "new": "Curve 2 lies to the right: at any O<sub>2</sub> pressure hemoglobin is <b>less saturated</b>, so it holds O<sub>2</sub> less tightly and unloads it more readily where CO<sub>2</sub> and H<sup>+</sup> are high, delivering O<sub>2</sub> where it is needed. Curve 2 still reaches high saturation at high O<sub>2</sub> pressure, so hemoglobin is not denatured.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-863",
+  "field": "q",
+  "old": "In each panel a red inhibitor molecule or a yellow substrate molecule approaches the same enzyme. Which panel shows <b>noncompetitive</b> inhibition?",
+  "new": "The panels show the same enzyme with yellow molecules and, in some panels, a red inhibitor. Which panel shows <b>noncompetitive</b> inhibition?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-863",
+  "field": "w",
+  "old": "In panel <b>II</b> the red inhibitor is attached away from the active site, and the site has become warped so the substrate can no longer fit: <b>noncompetitive inhibition</b>. In panel I the inhibitor is inside the active site itself, which is competitive inhibition. Panels III and IV contain no inhibitor at all.",
+  "new": "In panel <b>II</b> the red inhibitor is attached away from the active site, and the site has become warped, so it no longer works well: <b>noncompetitive inhibition</b>. In panel I the inhibitor is inside the active site itself, which is competitive inhibition. Panels III and IV contain no inhibitor at all.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-868",
+  "field": "w",
+  "old": "In panel <b>II</b> the inhibitor is in the active site, competing with substrate; flooding the enzyme with substrate means the site is occupied by substrate most of the time, so the rate recovers (<b>competitive inhibition is reversed by excess substrate</b>). In panel III the inhibitor sits on a separate site and warps the active site; substrate cannot bind to the warped site at any concentration, so excess substrate does not help.",
+  "new": "In panel <b>II</b> the inhibitor is in the active site, competing with substrate; flooding the enzyme with substrate means the site is occupied by substrate most of the time, so the rate recovers (<b>competitive inhibition is reversed by excess substrate</b>). In panel III the inhibitor sits on a separate site and warps the active site; the warped site does not work well however much substrate is present, so excess substrate does not help.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-868",
+  "field": "x[3]",
+  "old": "Substrate cannot bind a warped active site, so it cannot force the site back into shape. Adding substrate does not help in panel III.",
+  "new": "Extra substrate cannot force a warped active site back into shape. Adding substrate does not help in panel III.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-872",
+  "field": "q",
+  "old": "A regulator molecule binds to an enzyme at a site that is <i>not</i> the active site. Binding changes the enzyme's shape so that the substrate no longer fits, slowing the reaction. Which panel shows this kind of regulation?",
+  "new": "A regulator molecule binds to an enzyme at a site that is <i>not</i> the active site. Binding changes the enzyme's shape so that the active site no longer works well, slowing the reaction. Which panel shows this kind of regulation?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-872",
+  "field": "w",
+  "old": "Panel <b>III</b> shows a molecule bound at a separate (allosteric) site, with the active site warped so the substrate cannot bind: this is <b>allosteric regulation</b>, the way many pathway end products shut off their own first enzyme. Panel I is the usual wrong choice, but there the molecule is <i>inside</i> the active site, which is competitive inhibition, not binding at a separate site.",
+  "new": "Panel <b>III</b> shows a molecule bound at a separate (allosteric) site, with the active site warped so it no longer works well: this is <b>allosteric regulation</b>, the way many pathway end products shut off their own first enzyme. Panel I is the usual wrong choice, but there the molecule is <i>inside</i> the active site, which is competitive inhibition, not binding at a separate site.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-875",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"plot\",\"mono\":true,\"grid\":true,\"x\":{\"label\":\"[Substrate] (mM)\",\"min\":0,\"max\":20,\"ticks\":[0,4,8,12,16,20]},\"y\":{\"label\":\"Rate (μmol min⁻¹)\",\"min\":0,\"max\":100,\"ticks\":[0,20,40,60,80,100]},\"series\":[{\"pts\":[[0,0],[0.25,4.71],[0.5,8.89],[0.75,12.63],[1,16],[1.25,19.05],[1.5,21.82],[1.75,24.35],[2,26.67],[2.25,28.8],[2.5,30.77],[2.75,32.59],[3,34.29],[3.25,35.86],[3.5,37.33],[3.75,38.71],[4,40],[4.25,41.21],[4.5,42.35],[4.75,43.43],[5,44.44],[5.25,45.41],[5.5,46.32],[5.75,47.18],[6,48],[6.25,48.78],[6.5,49.52],[6.75,50.23],[7,50.91],[7.25,51.56],[7.5,52.17],[7.75,52.77],[8,53.33],[8.25,53.88],[8.5,54.4],[8.75,54.9],[9,55.38],[9.25,55.85],[9.5,56.3],[9.75,56.73],[10,57.14],[10.25,57.54],[10.5,57.93],[10.75,58.31],[11,58.67],[11.25,59.02],[11.5,59.35],[11.75,59.68],[12,60],[12.25,60.31],[12.5,60.61],[12.75,60.9],[13,61.18],[13.25,61.45],[13.5,61.71],[13.75,61.97],[14,62.22],[14.25,62.47],[14.5,62.7],[14.75,62.93],[15,63.16],[15.25,63.38],[15.5,63.59],[15.75,63.8],[16,64],[16.25,64.2],[16.5,64.39],[16.75,64.58],[17,64.76],[17.25,64.94],[17.5,65.12],[17.75,65.29],[18,65.45],[18.25,65.62],[18.5,65.78],[18.75,65.93],[19,66.09],[19.25,66.24],[19.5,66.38],[19.75,66.53],[20,66.67]]}],\"hlines\":[{\"y\":80,\"label\":\"maximum rate\"}]}]",
+  "new": "\"f\":[{\"type\":\"plot\",\"mono\":true,\"grid\":true,\"x\":{\"label\":\"[Substrate] (mM)\",\"min\":0,\"max\":20,\"ticks\":[0,4,8,12,16,20]},\"y\":{\"label\":\"Rate (μmol/min)\",\"min\":0,\"max\":100,\"ticks\":[0,20,40,60,80,100]},\"series\":[{\"pts\":[[0,0],[0.25,4.71],[0.5,8.89],[0.75,12.63],[1,16],[1.25,19.05],[1.5,21.82],[1.75,24.35],[2,26.67],[2.25,28.8],[2.5,30.77],[2.75,32.59],[3,34.29],[3.25,35.86],[3.5,37.33],[3.75,38.71],[4,40],[4.25,41.21],[4.5,42.35],[4.75,43.43],[5,44.44],[5.25,45.41],[5.5,46.32],[5.75,47.18],[6,48],[6.25,48.78],[6.5,49.52],[6.75,50.23],[7,50.91],[7.25,51.56],[7.5,52.17],[7.75,52.77],[8,53.33],[8.25,53.88],[8.5,54.4],[8.75,54.9],[9,55.38],[9.25,55.85],[9.5,56.3],[9.75,56.73],[10,57.14],[10.25,57.54],[10.5,57.93],[10.75,58.31],[11,58.67],[11.25,59.02],[11.5,59.35],[11.75,59.68],[12,60],[12.25,60.31],[12.5,60.61],[12.75,60.9],[13,61.18],[13.25,61.45],[13.5,61.71],[13.75,61.97],[14,62.22],[14.25,62.47],[14.5,62.7],[14.75,62.93],[15,63.16],[15.25,63.38],[15.5,63.59],[15.75,63.8],[16,64],[16.25,64.2],[16.5,64.39],[16.75,64.58],[17,64.76],[17.25,64.94],[17.5,65.12],[17.75,65.29],[18,65.45],[18.25,65.62],[18.5,65.78],[18.75,65.93],[19,66.09],[19.25,66.24],[19.5,66.38],[19.75,66.53],[20,66.67]]}],\"hlines\":[{\"y\":80,\"label\":\"maximum rate\"}]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-881",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"plot\",\"mono\":true,\"x\":{\"label\":\"[Substrate]\",\"min\":0,\"max\":20,\"ticks\":[]},\"y\":{\"label\":\"Reaction rate\",\"min\":0,\"max\":100,\"noTicks\":true},\"series\":[{\"label\":\"1\",\"pts\":[[0,0],[0.5,12.86],[1,22.5],[1.5,30],[2,36],[2.5,40.91],[3,45],[3.5,48.46],[4,51.43],[4.5,54],[5,56.25],[5.5,58.24],[6,60],[6.5,61.58],[7,63],[7.5,64.29],[8,65.45],[8.5,66.52],[9,67.5],[9.5,68.4],[10,69.23],[10.5,70],[11,70.71],[11.5,71.38],[12,72],[12.5,72.58],[13,73.12],[13.5,73.64],[14,74.12],[14.5,74.57],[15,75],[15.5,75.41],[16,75.79],[16.5,76.15],[17,76.5],[17.5,76.83],[18,77.14],[18.5,77.44],[19,77.73],[19.5,78],[20,78.26]],\"labelAt\":24,\"dx\":-8,\"dy\":-16},{\"label\":\"2\",\"pts\":[[0,0],[0.5,1.25],[1,2.5],[1.5,3.75],[2,5],[2.5,6.25],[3,7.5],[3.5,8.75],[4,10],[4.5,11.25],[5,12.5],[5.5,13.75],[6,15],[6.5,16.25],[7,17.5],[7.5,18.75],[8,20],[8.5,21.25],[9,22.5],[9.5,23.75],[10,25],[10.5,26.25],[11,27.5],[11.5,28.75],[12,30],[12.5,31.25],[13,32.5],[13.5,33.75],[14,35],[14.5,36.25],[15,37.5],[15.5,38.75],[16,40],[16.5,41.25],[17,42.5],[17.5,43.75],[18,45],[18.5,46.25],[19,47.5],[19.5,48.75],[20,50]],\"labelAt\":24,\"dx\":16,\"dy\":12}]}]",
+  "new": "\"f\":[{\"type\":\"plot\",\"mono\":true,\"x\":{\"label\":\"[Substrate]\",\"min\":0,\"max\":20,\"ticks\":[]},\"y\":{\"label\":\"Reaction rate\",\"min\":0,\"max\":100,\"noTicks\":true},\"series\":[{\"label\":\"1\",\"pts\":[[0.0,0.0],[0.5,12.86],[1.0,22.5],[1.5,30.0],[2.0,36.0],[2.5,40.91],[3.0,45.0],[3.5,48.46],[4.0,51.43],[4.5,54.0],[5.0,56.25],[5.5,58.24],[6.0,60.0],[6.5,61.58],[7.0,63.0],[7.5,64.29],[8.0,65.45],[8.5,66.52],[9.0,67.5],[9.5,68.4],[10.0,69.23],[10.5,70.0],[11.0,70.71],[11.5,71.38],[12.0,72.0],[12.5,72.58],[13.0,73.12],[13.5,73.64],[14.0,74.12],[14.5,74.57],[15.0,75.0],[15.5,75.41],[16.0,75.79],[16.5,76.15],[17.0,76.5],[17.5,76.83],[18.0,77.14],[18.5,77.44],[19.0,77.73],[19.5,78.0],[20.0,78.26]],\"labelAt\":24,\"dx\":-8,\"dy\":-16},{\"label\":\"2\",\"pts\":[[0.0,0.0],[0.5,0.75],[1.0,1.5],[1.5,2.25],[2.0,3.0],[2.5,3.75],[3.0,4.5],[3.5,5.25],[4.0,6.0],[4.5,6.75],[5.0,7.5],[5.5,8.25],[6.0,9.0],[6.5,9.75],[7.0,10.5],[7.5,11.25],[8.0,12.0],[8.5,12.75],[9.0,13.5],[9.5,14.25],[10.0,15.0],[10.5,15.75],[11.0,16.5],[11.5,17.25],[12.0,18.0],[12.5,18.75],[13.0,19.5],[13.5,20.25],[14.0,21.0],[14.5,21.75],[15.0,22.5],[15.5,23.25],[16.0,24.0],[16.5,24.75],[17.0,25.5],[17.5,26.25],[18.0,27.0],[18.5,27.75],[19.0,28.5],[19.5,29.25],[20.0,30.0]],\"labelAt\":24,\"dx\":16,\"dy\":12}]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-884",
+  "field": "h",
+  "old": "Look at each heteroatom: a C=O bonded to N is an amide; O between two carbons is an ether; OH on the ring is a phenol.",
+  "new": "What is the C=O carbon bonded to? Is each other O bonded to an H or to two carbons, and is it on the ring? Look for multiple bonds too.",
+  "why": "Matches the book, shortened to the game's 30-word limit for hints."
+ },
+ {
+  "id": "3B-890",
+  "field": "h",
+  "old": "Pick the longest chain that includes the OH carbon, then number from the end that gives the OH the lower number.",
+  "new": "Number the longest chain with the OH carbon from the end nearer the OH. If the OH gets the same number from both ends, give the branch the lower number.",
+  "why": "Matches the book, shortened to the game's 30-word limit for hints."
+ },
+ {
+  "id": "3B-890",
+  "field": "w",
+  "old": "The longest chain through the OH carbon has <b>five</b> carbons; numbering from the end nearer the branch puts the OH on C3 and the methyl on C2: <b>2-methyl-3-pentanol</b>. Numbering from the other end gives 4-methyl-3-pentanol (same OH locant, but the substituent gets the higher number, so it is wrong). 3-Ethyl-2-butanol uses a shorter chain, and \"hexanol\" counts six carbons that are not there.",
+  "new": "The longest chain through the OH carbon has <b>five</b> carbons; numbering from the end nearer the branch puts the OH on C3 and the methyl on C2: <b>2-methyl-3-pentanol</b>. Numbering from the other end gives 4-methyl-3-pentanol (same OH locant, but the substituent gets the higher number, so it is wrong). 3-Ethyl-2-butanol has a four-carbon parent and is a different compound (3-methyl-2-pentanol), and \"hexanol\" counts six carbons that are not there.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-890",
+  "field": "x[2]",
+  "old": "This uses a four-carbon chain. A longer chain through the C–OH carbon is possible if you follow the branch.",
+  "new": "This name has a four-carbon parent, and it does not match the drawing: it belongs to a different compound (3-methyl-2-pentanol, with a CH<sub>3</sub> on the C–OH carbon). Here the longest chain through the C–OH carbon has five carbons.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-893",
+  "field": "c[0]",
+  "old": "HBr",
+  "new": "HCl",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-893",
+  "field": "c[2]",
+  "old": "HF",
+  "new": "C<sub>6</sub>H<sub>5</sub>OH",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-893",
+  "field": "h",
+  "old": "Only a short list of inorganic acids ionize completely. Carboxylic acids never do.",
+  "new": "Strong acids ionize completely. Carboxylic acids and phenols do not.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-893",
+  "field": "w",
+  "old": "<b>HBr</b> (like HCl, HI, HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, HClO<sub>4</sub>) ionizes essentially 100% in water, so it is strong. Propanoic acid and benzoic acid are carboxylic acids: carboxylic acids are weak. HF is the tempting one: it is a hydrogen halide, but it is a <i>weak</i> acid, unlike HCl, HBr and HI.",
+  "new": "<b>HCl</b> ionizes essentially 100% in water, so it is a strong acid. Propanoic acid and benzoic acid are carboxylic acids, and phenol is even weaker. All three ionize only slightly, so they are weak acids.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-893",
+  "field": "x[2]",
+  "old": "HF is a hydrogen halide, but unlike HCl, HBr and HI it ionizes only partly: it is a weak acid.",
+  "new": "C<sub>6</sub>H<sub>5</sub>OH is phenol. Phenols are weak acids, even weaker than carboxylic acids.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-895",
+  "field": "w",
+  "old": "Hexanoic acid has an O–H donor and two oxygens; its molecules pair up through two hydrogen bonds each, giving the strongest attractions and the <b>highest melting point</b> (about −3 °C). 1-Hexanol can hydrogen bond, but only one O–H per molecule (−47 °C); hexanal has a polar C=O but no O–H (−56 °C); hexane has only dispersion forces (−95 °C). The same ranking applies to boiling points.",
+  "new": "Hexanoic acid has an O–H donor and two oxygens; its molecules pair up through two hydrogen bonds each, giving the strongest attractions and the <b>highest melting point</b> (about −3 °C). 1-Hexanol can hydrogen bond, but only one O–H per molecule (about −45 °C); hexanal has a polar C=O but no O–H (−56 °C); hexane has only dispersion forces (−95 °C). The same ranking applies to boiling points.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-896",
+  "field": "c[0]",
+  "old": "152.14 g mol<sup>−1</sup>",
+  "new": "152.14 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-896",
+  "field": "c[1]",
+  "old": "148.11 g mol<sup>−1</sup>",
+  "new": "148.11 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-896",
+  "field": "c[2]",
+  "old": "160.21 g mol<sup>−1</sup>",
+  "new": "160.21 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-896",
+  "field": "c[3]",
+  "old": "136.14 g mol<sup>−1</sup>",
+  "new": "136.14 g/mol",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-896",
+  "field": "w",
+  "old": "The formula is C<sub>8</sub>H<sub>8</sub>O<sub>3</sub>: 8(12.01) + 8(1.008) + 3(16.00) = 96.08 + 8.06 + 48.00 = <b>152.14 g mol<sup>−1</sup></b>. Forgetting the four hidden H atoms on the ring gives 148.11; missing one oxygen gives 136.14; doubling the H count gives 160.21.",
+  "new": "The formula is C<sub>8</sub>H<sub>8</sub>O<sub>3</sub>: 8(12.01) + 8(1.008) + 3(16.00) = 96.08 + 8.06 + 48.00 = <b>152.14 g/mol</b>. Forgetting the four hidden H atoms on the ring gives 148.11; missing one oxygen gives 136.14; doubling the H count gives 160.21.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-896",
+  "field": "raw",
+  "old": "\"f\":[{\"type\":\"table\",\"head\":[\"Element\",\"Atomic mass (g mol<sup>−1</sup>)\"],\"rows\":[[\"H\",\"1.008\"],[\"C\",\"12.01\"],[\"O\",\"16.00\"]]}]",
+  "new": "\"f\":[{\"type\":\"table\",\"head\":[\"Element\",\"Atomic mass (g/mol)\"],\"rows\":[[\"H\",\"1.008\"],[\"C\",\"12.01\"],[\"O\",\"16.00\"]]}]",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-910",
+  "field": "x[2]",
+  "old": "Here the S is between two carbons with no H on it, so this is a sulfide.",
+  "new": "Here the S is between two carbons with no H on it, so this is a thioether.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-912",
+  "field": "w",
+  "old": "Condensation of a carboxylic acid with a thiol gives a <b>thioester</b>, CH<sub>3</sub>CH<sub>2</sub>C(=O)–S–CH<sub>3</sub>: the C=O side comes from the acid and the S from the thiol. The ester (C(=O)–O–CH<sub>3</sub>) is the product with an alcohol, not a thiol. The thioester with the groups swapped would have to come from acetic acid and ethanethiol. A sulfide (C–S–C with no C=O) requires losing the carbonyl, which does not happen.",
+  "new": "Condensation of a carboxylic acid with a thiol gives a <b>thioester</b>, CH<sub>3</sub>CH<sub>2</sub>C(=O)–S–CH<sub>3</sub>: the C=O side comes from the acid and the S from the thiol. The ester (C(=O)–O–CH<sub>3</sub>) is the product with an alcohol, not a thiol. The thioester with the groups swapped would have to come from acetic acid and ethanethiol. A thioether (C–S–C with no C=O) requires losing the carbonyl, which does not happen.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-912",
+  "field": "x[3]",
+  "old": "This is a sulfide with no C=O. Condensation keeps the acid's carbonyl group.",
+  "new": "This is a thioether with no C=O. Condensation keeps the acid's carbonyl group.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-916",
+  "field": "q",
+  "old": "The compound shown is a cyclic protecting group used in drug synthesis. Carbon <b>a</b> is bonded to two oxygen atoms. Which term describes it?",
+  "new": "Chemists make rings like the one shown to protect a C=O group during drug synthesis. Carbon <b>a</b> is bonded to the two ring oxygen atoms and to a CH<sub>3</sub> group. Which term describes it?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-917",
+  "field": "q",
+  "old": "In the five-membered ring below, carbon <b>a</b> holds both an OH and a ring oxygen. What kind of carbon is it?",
+  "new": "In the five-membered ring below, carbon <b>a</b> holds an OH, a ring oxygen and a CH<sub>3</sub> group. What kind of carbon is it?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-926",
+  "field": "q",
+  "old": "Which class of biomolecule contains <b>phosphodiester</b> linkages in its backbone and nitrogen-containing amines in its monomers?",
+  "new": "Which class of biomolecule contains <b>phosphodiester</b> linkages in its backbone and heterocyclic amines in its monomers?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-939",
+  "field": "h",
+  "old": "Hydrogen bonds need an O–H or N–H plus an O or N. Charged pairs make salt bridges; hydrocarbon pairs are hydrophobic; two –SH groups make a disulfide.",
+  "new": "Hydrogen bonds need an O–H or N–H plus an O or N. Which pair has those groups but no full charges?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-952",
+  "field": "h",
+  "old": "Break the word apart: gluco- (glucose), neo- (new), -genesis (creation).",
+  "new": "Use the word parts: -lysis means splitting, -genesis means making, neo- means new. Which choice means “making new glucose”?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-972",
+  "field": "q",
+  "old": "A food company hydrogenates 2.0 mol of a cooking oil whose triacylglycerol contains one palmitic acid (16:0), one oleic acid (18:1) and one linoleic acid (18:2). What amount of H<sub>2</sub> is consumed, and how does the melting point change?",
+  "new": "A food company completely hydrogenates 2.0 mol of a cooking oil whose triacylglycerol contains one palmitic acid (16:0), one oleic acid (18:1) and one linoleic acid (18:2). What amount of H<sub>2</sub> is consumed, and how does the melting point change?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-981",
+  "field": "q",
+  "old": "Ammonia (NH<sub>3</sub>) from dairies and fertilizer reacts in Valley air with nitric acid (HNO<sub>3</sub>) from vehicle exhaust, forming tiny particles of ammonium nitrate, NH<sub>4</sub>NO<sub>3</sub>. In this reaction, ammonia acts as",
+  "new": "Ammonia (NH<sub>3</sub>) from dairies and fertilizer reacts in Valley air with nitric acid (HNO<sub>3</sub>) made from the nitrogen oxides in vehicle exhaust, forming tiny particles of ammonium nitrate, NH<sub>4</sub>NO<sub>3</sub>. In this reaction, ammonia acts as",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-984",
+  "field": "q",
+  "old": "Naphthalene (C<sub>10</sub>H<sub>8</sub>, two fused benzene rings, once used in mothballs) is a solid at room temperature, while benzene (C<sub>6</sub>H<sub>6</sub>) is a liquid. What best explains the difference?",
+  "new": "Naphthalene (C<sub>10</sub>H<sub>8</sub>, two fused benzene rings, used in some mothballs) is a solid at room temperature, while benzene (C<sub>6</sub>H<sub>6</sub>) is a liquid. What best explains the difference?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-987",
+  "field": "h",
+  "old": "Uronic acids are the \"other end\" acids: C1 is protected in a ring while the enzyme works.",
+  "new": "Uronic acids are the \"other end\" acids: C1 is bonded to a carrier molecule while the enzyme works.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-992",
+  "field": "c[0]",
+  "old": "Bacteria have already fermented much of the lactose into lactic acid",
+  "new": "Bacteria have already fermented part of the lactose into lactic acid",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-992",
+  "field": "w",
+  "old": "During fermentation, bacteria break down much of the milk's lactose and turn it into lactic acid (which makes yogurt tangy). In cheese, more lactose also leaves with the whey. <b>Less lactose remains</b>, so less reaches the colon undigested.",
+  "new": "During fermentation, bacteria break down part of the milk's lactose and turn it into lactic acid (which makes yogurt tangy). In cheese, more lactose also leaves with the whey. <b>Less lactose remains</b>, so less reaches the colon undigested.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-1020",
+  "field": "q",
+  "old": "Fatty acids are activated as fatty acyl CoA in the cytosol, but β-oxidation happens in the mitochondrial matrix. Which molecule carries the fatty acyl group across the inner mitochondrial membrane?",
+  "new": "Which molecule carries a fatty acyl group across the inner mitochondrial membrane so that it can be oxidized?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-1054",
+  "field": "w",
+  "old": "Ketosis means ketone bodies are accumulating in the blood and urine while the pH is still buffered. When the acidic ketone bodies exceed what the buffers can handle, <b>blood pH drops</b> (to 7.30 or lower in DKA), and the condition is ketoacidosis.",
+  "new": "Ketosis means ketone bodies are accumulating in the blood and urine while the pH is still buffered. When the acidic ketone bodies exceed what the buffers can handle, <b>blood pH drops</b> (below 7.3 in DKA), and the condition is ketoacidosis.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-1057",
+  "field": "q",
+  "old": "Pentane, C<sub>5</sub>H<sub>12</sub>, has three constitutional isomers. How many of them have a longest continuous chain of exactly <b>four</b> carbons?",
+  "new": "Think of all the constitutional isomers with the formula C<sub>5</sub>H<sub>12</sub>. How many of them have a longest continuous chain of exactly <b>four</b> carbons?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-1095",
+  "field": "h",
+  "old": "Human digestive enzymes fit α links only. Which enzyme is needed for a β(1→4) link, and which organisms make it?",
+  "new": "Human amylase fits only the α(1→4) links of starch. Which enzyme is needed for the β(1→4) links of cellulose, and which organisms make it?",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-1095",
+  "field": "w",
+  "old": "Animals do not make an enzyme for the β(1→4) links of cellulose. <b>Microorganisms living in the cow's gut make cellulase</b>, which hydrolyzes cellulose to glucose that the microbes then use, and the cow lives on their products; humans have no such help, so cellulose passes through as fiber.",
+  "new": "Cows and humans do not make an enzyme for the β(1→4) links of cellulose. <b>Microorganisms living in the cow's gut make cellulase</b>, which hydrolyzes cellulose to glucose that the microbes then use, and the cow lives on their products; humans have no such help, so cellulose passes through as fiber.",
+  "why": "Matches the corrected CHEM 3B book (audit 2026-12-25)"
+ },
+ {
+  "id": "3B-859",
+  "field": "q",
+  "old": "Approximate isoelectric points (pI): <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">Aspartic acid</span> <span class=\"qv\">2.8</span></span> <span class=\"qd\"><span class=\"qk\">Glycine</span> <span class=\"qv\">6.0</span></span> <span class=\"qd\"><span class=\"qk\">Lysine</span> <span class=\"qv\">9.7</span></span></span>Which statement best explains the difference?",
+  "new": "Approximate isoelectric points (pI): <span class=\"qdata\"><span class=\"qd\"><span class=\"qk\">Aspartic acid</span> <span class=\"qv\">3.0</span></span> <span class=\"qd\"><span class=\"qk\">Glycine</span> <span class=\"qv\">6.0</span></span> <span class=\"qd\"><span class=\"qk\">Lysine</span> <span class=\"qv\">9.7</span></span></span>Which statement best explains the difference?",
+  "why": "Aspartic acid pI is 3.0 everywhere in the book."
+ },
+ {
+  "id": "3B-861",
+  "field": "w",
+  "old": "From the curve, saturation is about 98% at 100 mmHg (lungs) and about 77% at 40 mmHg (tissue). The difference, roughly 98 − 77 ≈ 21%, or about <b>20%</b>, is the fraction of sites that released O<sub>2</sub>. \"75%\" is the saturation remaining in the tissue, not the amount unloaded; the sigmoid shape means most of the O<sub>2</sub> stays bound until the pressure falls further, as in exercising muscle.",
+  "new": "From the curve, saturation is about 98% at 100 mmHg (lungs) and about 77% at 40 mmHg (tissue). The difference, roughly 98 − 77 ≈ 21%, or about <b>20%</b>, is the fraction of sites that released O<sub>2</sub>. \"75%\" is the saturation remaining in the tissue, not the amount unloaded; the S shape of the curve means most of the O<sub>2</sub> stays bound until the pressure falls further, as in exercising muscle.",
+  "why": "The book says \"S shape\"."
+ },
+ {
+  "id": "3B-910",
+  "field": "w",
+  "old": "Only one structure has an <b>–SH group</b> (1-butanethiol, a skunk-like odorant). The –OH compound is an alcohol; the C–S–C compound is a sulfide (thioether); the S–S compound is a disulfide, the product of oxidizing two thiols.",
+  "new": "Only one structure has an <b>–SH group</b> (1-butanethiol, a skunk-like odorant). The –OH compound is an alcohol; the C–S–C compound is a thioether; the S–S compound is a disulfide, the product of oxidizing two thiols.",
+  "why": "The book uses one word, thioether."
+ },
+ {
+  "id": "3B-1122",
+  "field": "w",
+  "old": "<b>I and III only</b>. I is true: acetic acid is a weak acid, so only a small fraction of its molecules ionize in water. II is false: pH 7.4 is far less acidic than acetic acid's pK<sub>a</sub> (about 4.8), so nearly all of it is present as the acetate ion, CH<sub>3</sub>COO<sup>−</sup>. III is true: acetic acid (118 °C) has an O–H and hydrogen bonds to itself, while methyl acetate (57 °C) has no O–H.",
+  "new": "<b>I and III only</b>. I is true: acetic acid is a weak acid, so only a small fraction of its molecules ionize in water. II is false: at the body's pH of 7.4 a carboxylic acid loses its H<sup>+</sup>, so nearly all of it is present as the acetate ion, CH<sub>3</sub>COO<sup>−</sup>. III is true: acetic acid (118 °C) has an O–H and hydrogen bonds to itself, while methyl acetate (57 °C) has no O–H.",
+  "why": "CHEM 3B does not use pKa."
+ },
+ {
+  "id": "3B-1122",
+  "field": "x[2]",
+  "old": "Statement II is false. At pH 7.4, well above acetic acid's pKa of about 4.8, nearly all of it is ionized as acetate.",
+  "new": "Statement II is false. At the body's pH of 7.4, a carboxylic acid loses its H<sup>+</sup>, so nearly all of it is ionized as acetate.",
+  "why": "CHEM 3B does not use pKa."
+ },
+ {
+  "id": "3B-1141",
+  "field": "h",
+  "old": "Lower pK<sub>a</sub> means stronger acid. Recall the typical pK<sub>a</sub> of a carboxylic acid, a phenol and an alcohol.",
+  "new": "Which class of compound reacts with NaHCO<sub>3</sub>? Which class reacts with NaOH but not with NaHCO<sub>3</sub>? Which reacts with neither?",
+  "why": "CHEM 3B does not use pKa."
+ },
+ {
+  "id": "3B-1141",
+  "field": "w",
+  "old": "Approximate pK<sub>a</sub> values: acetic acid 4.8, phenol 10, ethanol 16 (lower pK<sub>a</sub> = stronger acid). Carboxylic acids are the strongest of the three, phenols are weak acids, and alcohols are barely acidic: <b>acetic acid > phenol > ethanol</b>.",
+  "new": "Carboxylic acids are the strongest acids of the three: they react even with the weak base NaHCO<sub>3</sub>. Phenols are weaker and need NaOH. Alcohols are barely acidic and react with neither: <b>acetic acid > phenol > ethanol</b>.",
+  "why": "CHEM 3B does not use pKa."
+ },
+ {
+  "id": "3B-1141",
+  "field": "x[3]",
+  "old": "This order is upside down. Compare pK<sub>a</sub> values: the lower the pK<sub>a</sub>, the stronger the acid.",
+  "new": "This order is upside down. Alcohols are the weakest acids of the three, and carboxylic acids are the strongest.",
+  "why": "CHEM 3B does not use pKa."
+ },
+ {
+  "id": "3B-1142",
+  "field": "w",
+  "old": "I is true: phenol (pK<sub>a</sub> about 10) is much more acidic than an alcohol (pK<sub>a</sub> about 16–18). II is false: only phenol is acidic enough to be deprotonated by aqueous NaOH. III is true: any O–H group can hydrogen bond with water. Answer: <b>I and III only</b>.",
+  "new": "I is true: phenol is much more acidic than an alcohol. II is false: only phenol is acidic enough to be deprotonated by aqueous NaOH. III is true: any O–H group can hydrogen bond with water. Answer: <b>I and III only</b>.",
+  "why": "CHEM 3B does not use pKa."
+ },
+ {
+  "id": "3B-1143",
+  "field": "x[1]",
+  "old": "An alcohol has its –OH on an sp<sup>3</sup> carbon of an alkyl group. Here the –OH carbon is part of the aromatic ring.",
+  "new": "An alcohol has its –OH on a carbon with four single bonds. Here the –OH carbon is part of the aromatic ring.",
+  "why": "CHEM 3B counts electron groups and does not use sp², sp³ or sp."
+ },
+ {
+  "id": "3B-1157",
+  "field": "q",
+  "old": "Which statements about benzene are correct?<br>I. All six carbons are sp<sup>2</sup> and the ring is flat.<br>II. With Br<sub>2</sub> and FeBr<sub>3</sub> it undergoes substitution, not addition.<br>III. Its formula, C<sub>6</sub>H<sub>6</sub>, shows that it is a saturated hydrocarbon.",
+  "new": "Which statements about benzene are correct?<br>I. Each carbon is bonded to three atoms, and the ring is flat.<br>II. With Br<sub>2</sub> and FeBr<sub>3</sub> it undergoes substitution, not addition.<br>III. Its formula, C<sub>6</sub>H<sub>6</sub>, shows that it is a saturated hydrocarbon.",
+  "why": "CHEM 3B counts electron groups and does not use sp², sp³ or sp."
+ },
+ {
+  "id": "3B-1157",
+  "field": "x[1]",
+  "old": "Statement III is false: C<sub>6</sub>H<sub>6</sub> has six fewer H atoms than the saturated ring C<sub>6</sub>H<sub>12</sub>. Statement I was also left out, yet every ring carbon is sp<sup>2</sup>.",
+  "new": "Statement III is false: C<sub>6</sub>H<sub>6</sub> has six fewer H atoms than the saturated ring C<sub>6</sub>H<sub>12</sub>. Statement I was also left out, yet every ring carbon is bonded to three atoms and the ring is flat.",
+  "why": "CHEM 3B counts electron groups and does not use sp², sp³ or sp."
+ },
+ {
+  "id": "3B-1157",
+  "field": "x[3]",
+  "old": "Statement I is also true: each ring carbon is sp<sup>2</sup>, with three bonding groups and one p orbital, and the ring is flat.",
+  "new": "Statement I is also true: each ring carbon is bonded to two carbons and one H, and the ring is flat.",
+  "why": "CHEM 3B counts electron groups and does not use sp², sp³ or sp."
+ },
+ {
+  "id": "3B-1162",
+  "field": "h",
+  "old": "Benzene is a flat regular hexagon of sp<sup>2</sup> carbons.",
+  "new": "Benzene is a flat regular hexagon, and each carbon has three groups around it.",
+  "why": "CHEM 3B counts electron groups and does not use sp², sp³ or sp."
+ },
+ {
+  "id": "3B-1162",
+  "field": "w",
+  "old": "A flat regular hexagon has interior angles of <b>120°</b>, the angle of sp<sup>2</sup> carbon.",
+  "new": "A flat regular hexagon has interior angles of <b>120°</b>, the angle for a carbon with three groups around it.",
+  "why": "CHEM 3B counts electron groups and does not use sp², sp³ or sp."
+ },
+ {
+  "id": "3B-1162",
+  "field": "x[1]",
+  "old": "109.5° is the tetrahedral angle of sp<sup>3</sup> carbon, as in cyclohexane, which is not flat.",
+  "new": "109.5° is the tetrahedral angle for a carbon with four groups, as in cyclohexane, which is not flat.",
+  "why": "CHEM 3B counts electron groups and does not use sp², sp³ or sp."
+ },
+ {
+  "id": "3B-1162",
+  "field": "x[2]",
+  "old": "180° is the angle of a straight line (sp carbon), as in an alkyne.",
+  "new": "180° is the angle of a straight line, as at the triple bond of an alkyne.",
+  "why": "CHEM 3B counts electron groups and does not use sp², sp³ or sp."
+ },
+ {
+  "id": "3B-1216",
+  "field": "x[1]",
+  "old": "Tetrahedral needs four electron groups, as in an sp<sup>3</sup> carbon with four single bonds.",
+  "new": "Tetrahedral needs four electron groups, as in a carbon with four single bonds.",
+  "why": "CHEM 3B counts electron groups and does not use sp², sp³ or sp."
+ },
+ {
+  "id": "3B-1161",
+  "field": "raw",
+  "old": "\"src\":\"aromatic-2026-12\"",
+  "new": "\"src\":\"aromatic-2026-12\",\"off\":1",
+  "why": "Retired: CHEM 3B does not teach hybridization (Dr. Dan, 2026-12-26). The question keeps its place so no id moves."
+ }
+]
